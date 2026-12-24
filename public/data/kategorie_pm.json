@@ -1,0 +1,39 @@
+{
+  "defaultExcludedLetters": [
+    "Ą",
+    "Ę",
+    "Ń",
+    "Ó",
+    "Q",
+    "V",
+    "X",
+    "Y",
+    "Ź"
+  ],
+  "sets": [
+    {
+      "id": "klasyczne",
+      "name": "Klasyczne",
+      "categories": [
+        "Państwo",
+        "Miasto",
+        "Imię",
+        "Zwierzę",
+        "Roślina",
+        "Rzecz"
+      ]
+    },
+    {
+      "id": "imprezowe",
+      "name": "Imprezowe",
+      "categories": [
+        "Film / Serial",
+        "Gra",
+        "Jedzenie",
+        "Zawód",
+        "Marka",
+        "Część ciała"
+      ]
+    }
+  ]
+}

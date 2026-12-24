@@ -1,0 +1,10 @@
+{
+  "packs": [
+    {
+      "id": "flagi_europy",
+      "name": "Flagi Europy",
+      "file": "obrazki/flagi_europy.json",
+      "count": 10
+    }
+  ]
+}

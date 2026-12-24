@@ -1,0 +1,126 @@
+{
+  "id": "codzienne",
+  "name": "Codzienne",
+  "words": [
+    {
+      "word": "Szczoteczka do zębów",
+      "pair": "Grzebień"
+    },
+    {
+      "word": "Telefon",
+      "pair": "Tablet"
+    },
+    {
+      "word": "Klucze",
+      "pair": "Kłódka"
+    },
+    {
+      "word": "Parasol",
+      "pair": "Peleryna"
+    },
+    {
+      "word": "Plecak",
+      "pair": "Torebka"
+    },
+    {
+      "word": "Okulary",
+      "pair": "Lornetka"
+    },
+    {
+      "word": "Zegarek",
+      "pair": "Budzik"
+    },
+    {
+      "word": "Lodówka",
+      "pair": "Zamrażarka"
+    },
+    {
+      "word": "Pralka",
+      "pair": "Zmywarka"
+    },
+    {
+      "word": "Odkurzacz",
+      "pair": "Miotła"
+    },
+    {
+      "word": "Poduszka",
+      "pair": "Kołdra"
+    },
+    {
+      "word": "Ręcznik",
+      "pair": "Szlafrok"
+    },
+    {
+      "word": "Łyżka",
+      "pair": "Widelec"
+    },
+    {
+      "word": "Kubek",
+      "pair": "Szklanka"
+    },
+    {
+      "word": "Krzesło",
+      "pair": "Fotel"
+    },
+    {
+      "word": "Biurko",
+      "pair": "Stół"
+    },
+    {
+      "word": "Lampa",
+      "pair": "Świeczka"
+    },
+    {
+      "word": "Lustro",
+      "pair": "Okno"
+    },
+    {
+      "word": "Rower",
+      "pair": "Hulajnoga"
+    },
+    {
+      "word": "Autobus",
+      "pair": "Tramwaj"
+    },
+    {
+      "word": "Winda",
+      "pair": "Schody ruchome"
+    },
+    {
+      "word": "Portfel",
+      "pair": "Skarbonka"
+    },
+    {
+      "word": "Długopis",
+      "pair": "Ołówek"
+    },
+    {
+      "word": "Zeszyt",
+      "pair": "Notes"
+    },
+    {
+      "word": "Słuchawki",
+      "pair": "Głośnik"
+    },
+    {
+      "word": "Pilot",
+      "pair": "Pad"
+    },
+    {
+      "word": "Ładowarka",
+      "pair": "Powerbank"
+    },
+    {
+      "word": "Kapcie",
+      "pair": "Klapki"
+    },
+    {
+      "word": "Mydło",
+      "pair": "Szampon"
+    },
+    {
+      "word": "Nożyczki",
+      "pair": "Nóż"
+    }
+  ]
+}

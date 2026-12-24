@@ -1,0 +1,24 @@
+{
+  "categories": [
+    {
+      "id": "gry",
+      "name": "Gry",
+      "file": "categories/gry.json"
+    },
+    {
+      "id": "filmy",
+      "name": "Filmy i seriale",
+      "file": "categories/filmy.json"
+    },
+    {
+      "id": "jedzenie",
+      "name": "Jedzenie",
+      "file": "categories/jedzenie.json"
+    },
+    {
+      "id": "codzienne",
+      "name": "Codzienne",
+      "file": "categories/codzienne.json"
+    }
+  ]
+}

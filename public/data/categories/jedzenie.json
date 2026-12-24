@@ -1,0 +1,126 @@
+{
+  "id": "jedzenie",
+  "name": "Jedzenie",
+  "words": [
+    {
+      "word": "Pizza",
+      "pair": "Zapiekanka"
+    },
+    {
+      "word": "Pierogi",
+      "pair": "Uszka"
+    },
+    {
+      "word": "Bigos",
+      "pair": "Kapuśniak"
+    },
+    {
+      "word": "Schabowy",
+      "pair": "Mielony"
+    },
+    {
+      "word": "Rosół",
+      "pair": "Bulion"
+    },
+    {
+      "word": "Żurek",
+      "pair": "Barszcz biały"
+    },
+    {
+      "word": "Kebab",
+      "pair": "Gyros"
+    },
+    {
+      "word": "Sushi",
+      "pair": "Onigiri"
+    },
+    {
+      "word": "Hamburger",
+      "pair": "Hot dog"
+    },
+    {
+      "word": "Frytki",
+      "pair": "Chipsy"
+    },
+    {
+      "word": "Naleśniki",
+      "pair": "Placki"
+    },
+    {
+      "word": "Jajecznica",
+      "pair": "Omlet"
+    },
+    {
+      "word": "Pączek",
+      "pair": "Oponka"
+    },
+    {
+      "word": "Sernik",
+      "pair": "Szarlotka"
+    },
+    {
+      "word": "Lody",
+      "pair": "Sorbet"
+    },
+    {
+      "word": "Czekolada",
+      "pair": "Nutella"
+    },
+    {
+      "word": "Spaghetti",
+      "pair": "Lasagne"
+    },
+    {
+      "word": "Oscypek",
+      "pair": "Mozzarella"
+    },
+    {
+      "word": "Kiełbasa",
+      "pair": "Parówka"
+    },
+    {
+      "word": "Gołąbki",
+      "pair": "Papryka faszerowana"
+    },
+    {
+      "word": "Kopytka",
+      "pair": "Kluski śląskie"
+    },
+    {
+      "word": "Makowiec",
+      "pair": "Piernik"
+    },
+    {
+      "word": "Kanapka",
+      "pair": "Tost"
+    },
+    {
+      "word": "Sałatka",
+      "pair": "Surówka"
+    },
+    {
+      "word": "Arbuz",
+      "pair": "Melon"
+    },
+    {
+      "word": "Banan",
+      "pair": "Mango"
+    },
+    {
+      "word": "Pomidor",
+      "pair": "Papryka"
+    },
+    {
+      "word": "Ogórek kiszony",
+      "pair": "Kapusta kiszona"
+    },
+    {
+      "word": "Kawa",
+      "pair": "Herbata"
+    },
+    {
+      "word": "Kompot",
+      "pair": "Sok"
+    }
+  ]
+}

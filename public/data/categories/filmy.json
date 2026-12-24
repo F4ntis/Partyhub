@@ -1,0 +1,126 @@
+{
+  "id": "filmy",
+  "name": "Filmy i seriale",
+  "words": [
+    {
+      "word": "Titanic",
+      "pair": "Posejdon"
+    },
+    {
+      "word": "Shrek",
+      "pair": "Fiona"
+    },
+    {
+      "word": "Gwiezdne Wojny",
+      "pair": "Star Trek"
+    },
+    {
+      "word": "Harry Potter",
+      "pair": "Władca Pierścieni"
+    },
+    {
+      "word": "Matrix",
+      "pair": "Incepcja"
+    },
+    {
+      "word": "Kiler",
+      "pair": "Vabank"
+    },
+    {
+      "word": "Miś",
+      "pair": "Rejs"
+    },
+    {
+      "word": "Seksmisja",
+      "pair": "Kingsajz"
+    },
+    {
+      "word": "Kevin sam w domu",
+      "pair": "Grinch"
+    },
+    {
+      "word": "Król Lew",
+      "pair": "Madagaskar"
+    },
+    {
+      "word": "Toy Story",
+      "pair": "Auta"
+    },
+    {
+      "word": "Avengers",
+      "pair": "Liga Sprawiedliwości"
+    },
+    {
+      "word": "Batman",
+      "pair": "Spider-Man"
+    },
+    {
+      "word": "Joker",
+      "pair": "Venom"
+    },
+    {
+      "word": "Gra o tron",
+      "pair": "Ród smoka"
+    },
+    {
+      "word": "Breaking Bad",
+      "pair": "Narcos"
+    },
+    {
+      "word": "Przyjaciele",
+      "pair": "Jak poznałem waszą matkę"
+    },
+    {
+      "word": "Stranger Things",
+      "pair": "Dark"
+    },
+    {
+      "word": "Ranczo",
+      "pair": "Plebania"
+    },
+    {
+      "word": "Kiepscy",
+      "pair": "Miodowe lata"
+    },
+    {
+      "word": "Ojciec chrzestny",
+      "pair": "Chłopcy z ferajny"
+    },
+    {
+      "word": "Szczęki",
+      "pair": "Piranie"
+    },
+    {
+      "word": "Park Jurajski",
+      "pair": "King Kong"
+    },
+    {
+      "word": "Rocky",
+      "pair": "Creed"
+    },
+    {
+      "word": "Terminator",
+      "pair": "RoboCop"
+    },
+    {
+      "word": "Obcy",
+      "pair": "Predator"
+    },
+    {
+      "word": "Forrest Gump",
+      "pair": "Zielona mila"
+    },
+    {
+      "word": "Piraci z Karaibów",
+      "pair": "Wyspa skarbów"
+    },
+    {
+      "word": "Kraina lodu",
+      "pair": "Zaplątani"
+    },
+    {
+      "word": "Squid Game",
+      "pair": "Igrzyska śmierci"
+    }
+  ]
+}

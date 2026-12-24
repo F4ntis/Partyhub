@@ -1,0 +1,116 @@
+{
+  "id": "flagi_europy",
+  "items": [
+    {
+      "file": "images/flagi_europy/e1e312f2db.svg",
+      "answer": "Ukraina",
+      "aliases": [
+        "Ukraine"
+      ],
+      "hint": "Nazwa zaczyna się na „U” i ma 7 liter",
+      "license": "CC0 1.0",
+      "author": "PartyHub PL",
+      "sourceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "file": "images/flagi_europy/23ca06117b.svg",
+      "answer": "Węgry",
+      "aliases": [
+        "Hungary"
+      ],
+      "hint": "Nazwa zaczyna się na „W” i ma 5 liter",
+      "license": "CC0 1.0",
+      "author": "PartyHub PL",
+      "sourceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "file": "images/flagi_europy/1312ebaa3c.svg",
+      "answer": "Polska",
+      "aliases": [
+        "Poland"
+      ],
+      "hint": "Nazwa zaczyna się na „P” i ma 6 liter",
+      "license": "CC0 1.0",
+      "author": "PartyHub PL",
+      "sourceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "file": "images/flagi_europy/9cc55dab66.svg",
+      "answer": "Niemcy",
+      "aliases": [
+        "Germany"
+      ],
+      "hint": "Nazwa zaczyna się na „N” i ma 6 liter",
+      "license": "CC0 1.0",
+      "author": "PartyHub PL",
+      "sourceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "file": "images/flagi_europy/25a135d2b8.svg",
+      "answer": "Francja",
+      "aliases": [
+        "France"
+      ],
+      "hint": "Nazwa zaczyna się na „F” i ma 7 liter",
+      "license": "CC0 1.0",
+      "author": "PartyHub PL",
+      "sourceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "file": "images/flagi_europy/5f48d871d5.svg",
+      "answer": "Belgia",
+      "aliases": [
+        "Belgium"
+      ],
+      "hint": "Nazwa zaczyna się na „B” i ma 6 liter",
+      "license": "CC0 1.0",
+      "author": "PartyHub PL",
+      "sourceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "file": "images/flagi_europy/6d301bb5fc.svg",
+      "answer": "Litwa",
+      "aliases": [
+        "Lithuania"
+      ],
+      "hint": "Nazwa zaczyna się na „L” i ma 5 liter",
+      "license": "CC0 1.0",
+      "author": "PartyHub PL",
+      "sourceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "file": "images/flagi_europy/fce8a97758.svg",
+      "answer": "Holandia",
+      "aliases": [
+        "Niderlandy",
+        "Królestwo Niderlandów"
+      ],
+      "hint": "Nazwa zaczyna się na „H” i ma 8 liter",
+      "license": "CC0 1.0",
+      "author": "PartyHub PL",
+      "sourceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "file": "images/flagi_europy/1ee1aabc5b.svg",
+      "answer": "Austria",
+      "aliases": [
+        "Österreich"
+      ],
+      "hint": "Nazwa zaczyna się na „A” i ma 7 liter",
+      "license": "CC0 1.0",
+      "author": "PartyHub PL",
+      "sourceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "file": "images/flagi_europy/c2bb249fe1.svg",
+      "answer": "Włochy",
+      "aliases": [
+        "Italia"
+      ],
+      "hint": "Nazwa zaczyna się na „W” i ma 6 liter",
+      "license": "CC0 1.0",
+      "author": "PartyHub PL",
+      "sourceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ]
+}

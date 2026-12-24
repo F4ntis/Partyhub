@@ -1,0 +1,126 @@
+{
+  "id": "gry",
+  "name": "Gry",
+  "words": [
+    {
+      "word": "Minecraft",
+      "pair": "Terraria"
+    },
+    {
+      "word": "Wiedźmin",
+      "pair": "Skyrim"
+    },
+    {
+      "word": "Tetris",
+      "pair": "Puyo Puyo"
+    },
+    {
+      "word": "FIFA",
+      "pair": "eFootball"
+    },
+    {
+      "word": "Fortnite",
+      "pair": "PUBG"
+    },
+    {
+      "word": "The Sims",
+      "pair": "Animal Crossing"
+    },
+    {
+      "word": "Mario Kart",
+      "pair": "Crash Team Racing"
+    },
+    {
+      "word": "Pac-Man",
+      "pair": "Snake"
+    },
+    {
+      "word": "Counter-Strike",
+      "pair": "Valorant"
+    },
+    {
+      "word": "League of Legends",
+      "pair": "Dota 2"
+    },
+    {
+      "word": "GTA",
+      "pair": "Mafia"
+    },
+    {
+      "word": "Among Us",
+      "pair": "Mafia towarzyska"
+    },
+    {
+      "word": "Pokémon",
+      "pair": "Digimon"
+    },
+    {
+      "word": "Cyberpunk 2077",
+      "pair": "Deus Ex"
+    },
+    {
+      "word": "Szachy",
+      "pair": "Warcaby"
+    },
+    {
+      "word": "Monopoly",
+      "pair": "Eurobiznes"
+    },
+    {
+      "word": "Uno",
+      "pair": "Makao"
+    },
+    {
+      "word": "Scrabble",
+      "pair": "Kalambury literowe"
+    },
+    {
+      "word": "Rocket League",
+      "pair": "Mecz samochodowy"
+    },
+    {
+      "word": "Stardew Valley",
+      "pair": "Harvest Moon"
+    },
+    {
+      "word": "Portal",
+      "pair": "Half-Life"
+    },
+    {
+      "word": "Zelda",
+      "pair": "Elden Ring"
+    },
+    {
+      "word": "Dark Souls",
+      "pair": "Sekiro"
+    },
+    {
+      "word": "Roblox",
+      "pair": "Garry's Mod"
+    },
+    {
+      "word": "Heroes III",
+      "pair": "Cywilizacja"
+    },
+    {
+      "word": "Gwint",
+      "pair": "Hearthstone"
+    },
+    {
+      "word": "Clash Royale",
+      "pair": "Brawl Stars"
+    },
+    {
+      "word": "Saper",
+      "pair": "Pasjans"
+    },
+    {
+      "word": "Sudoku",
+      "pair": "Krzyżówka"
+    },
+    {
+      "word": "Poker",
+      "pair": "Blackjack"
+    }
+  ]
+}
