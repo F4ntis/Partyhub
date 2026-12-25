@@ -1,0 +1,25 @@
+#Komiksy|Jaki to komiks lub postać z komiksu?
+0|Asteriks;Asterix|🛡️🐗 Mały Gal i magiczny napój
+0|Kaczor Donald;Donald|🦆👕 Marynarska bluza
+0|Garfield|🐱🍝😴 Nienawidzi poniedziałków
+0|Batman|🦇🌃
+0|Spider-Man;Spiderman|🕷️🕸️
+1|Kajko i Kokosz|Dwaj słowiańscy woje z Mirmiłowa
+1|Tytus, Romek i A'Tomek;Tytus Romek i Atomek;Tytus|🐒 Uczłowieczanie szympansa
+1|Tintin|🗞️🐕 Młody reporter z czubem i pies Miluś
+1|Lucky Luke|🤠 Strzela szybciej niż jego cień
+1|Thorgal|⚔️🌟 Wiking z gwiazd, mąż Aaricii
+1|Fistaszki;Peanuts;Snoopy|🐶🏠 Charlie Brown
+1|Hellboy|😈✊ Czerwony demon z kamienną ręką
+2|Kapitan Żbik|👮 Milicjant z komiksów z czasów PRL
+2|Jeż Jerzy;Jerzy|🦔🛹 Polski komiksowy skater
+2|Calvin i Hobbes|👦🐯 Chłopiec i jego tygrys
+2|Watchmen;Strażnicy|🙂🩸⏰
+2|Sin City|🌃⚫⚪🔴 Miasto grzechu Franka Millera
+2|Sandman;Piaskun|⏳👁️ Władca snów Neila Gaimana
+2|Funky Koval|🚀🕵️ Polski kosmiczny detektyw
+3|Persepolis|👧🇮🇷 Dorastanie w czasie rewolucji w Iranie
+3|Maus|🐭🐱 Komiks Spiegelmana z nagrodą Pulitzera
+3|Valerian;Valérian|🛸 Agent czasoprzestrzenny i Laureline
+3|Yans|🏙️ Bohater z przyszłości rysowany przez Rosińskiego
+3|Blacksad|🐈‍⬛🕵️ Koci detektyw w stylu noir

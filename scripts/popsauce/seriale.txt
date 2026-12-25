@@ -1,0 +1,41 @@
+#Seriale i TV|Jaki to serial lub program?
+0|Gra o tron;Game of Thrones|🐉👑⚔️❄️
+0|Stranger Things|🚲🔦👧🙃
+0|Breaking Bad|👨‍🏫⚗️🚐💎
+0|Squid Game|🦑🔴🟩🔺
+0|Przyjaciele;Friends|☕🛋️👫👫👫
+0|Dom z papieru;Money Heist;La casa de papel|🎭🔴💶🏦
+0|Wednesday|🖤👧🖐️🏫
+0|Kiepscy;Świat według Kiepskich|🛋️🍺 Ferdek i Paździoch na klatce
+0|Ranczo|🌾 Amerykanka w Wilkowyjach
+0|Milionerzy|❓💰 Pytania i trzy koła ratunkowe
+0|Familiada|👨‍👩‍👧 Dwie rodziny i ankietowani
+1|The Office;Biuro|📎🏢 Szef Michael i sprzedaż papieru
+1|The Walking Dead|🧟🤠🚶
+1|Sherlock|🔎🎻🇬🇧
+1|Czarnobyl;Chernobyl|☢️🏭 Miniserial o katastrofie z 1986 roku
+1|Wiedźmin;The Witcher|⚔️🐺🪙
+1|Dr House;House|🩺💊🦯
+1|Jak poznałem waszą matkę;How I Met Your Mother|👨‍👦☂️🟨📖
+1|Teoria wielkiego podrywu;The Big Bang Theory|🤓⚛️🛋️ Sheldon
+1|Koło fortuny|🎡🔤 Zgadywanie haseł po literze
+1|Jeden z dziesięciu|🔟 Teleturniej wiedzy prowadzony przez lata przez Tadeusza Sznuka
+1|1670|🌾🤵 Komedia o szlachcicu z Adamczychy
+1|Rodzinka.pl|🏠👦👦👦 Boscy i trzej synowie
+1|M jak miłość|❤️ Saga rodu Mostowiaków
+1|Czterej pancerni i pies|🚜🐕 Załoga czołgu Rudy
+2|Narcos|🇨🇴💵 Pablo Escobar
+2|Peaky Blinders|🧢🔪🐎 Gang z Birmingham
+2|Dark|🕳️⏳ Niemiecka miejscowość i pętle czasu
+2|Czarne lustro;Black Mirror|📱🪞 Antologia o mrocznej stronie technologii
+2|Lost;Zagubieni|✈️🏝️🔢
+2|Skazany na śmierć;Prison Break|⛓️🗺️ Tatuaż z planem więzienia
+2|Alternatywy 4|🏢 Blok na Ursynowie i gospodarz Anioł
+2|Stawka większa niż życie|🕵️ Agent o pseudonimie J-23
+2|Ojciec Mateusz|⛪🚲🔍 Ksiądz detektyw z Sandomierza
+2|Ślepnąc od świateł|💊🌃 Dostawca w nocnej Warszawie
+3|Zmiennicy|🚕 Taksówka numer 1313 i dwoje kierowców
+3|Wojna domowa|👦👵 Komedia o nastolatku z lat sześćdziesiątych
+3|Miodowe lata|🚋 Karol Krawczyk i Tadek Norek
+3|Twin Peaks|☕🌲🦉 Kto zabił Laurę Palmer?
+3|Severance;Rozdzielenie|🧠🏢 Pamięć podzielona na pracę i dom

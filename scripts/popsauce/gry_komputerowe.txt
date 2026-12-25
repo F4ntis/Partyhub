@@ -1,0 +1,42 @@
+#Gry komputerowe|Jaka to gra?
+0|Minecraft|⛏️🟫🧟💥
+0|Fortnite|🪂🏗️🔫🌀
+0|The Sims;Simsy|💚💎🏠👨‍👩‍👧
+0|Tetris|🟦🟨🟥 Spadające klocki
+0|Super Mario;Mario;Super Mario Bros|🍄🧱🐢👨‍🔧
+0|Grand Theft Auto;GTA;GTA V|🚗💰👮🌴
+0|Counter-Strike;CS;CS2;Counter Strike|💣🔫 Terroryści kontra antyterroryści
+0|League of Legends;LoL|🗺️⚔️ Pięciu na pięciu, Nexus i Baron
+0|Roblox|🧱👤 Platforma z grami tworzonymi przez graczy
+0|Wiedźmin 3;Wiedźmin;The Witcher 3|⚔️⚔️🐺 Szukanie Ciri
+0|Among Us|🚀🔪📢 Kto jest sus?
+0|FIFA;EA FC;EA Sports FC|⚽🎮🏆
+1|Pac-Man;Pacman|🟡👻🍒
+1|Valorant|🎯🧙 Taktyczna strzelanka z agentami
+1|Cyberpunk 2077;Cyberpunk|🌃🦾 Night City i Johnny Silverhand
+1|Red Dead Redemption 2;RDR2;Red Dead Redemption|🤠🐎 Arthur Morgan
+1|The Last of Us|🍄🧟👨‍👧
+1|Call of Duty;CoD|🎖️🔫 Modern Warfare i Black Ops
+1|Elden Ring|💍🌳⚔️ Zmatowieniec
+1|The Legend of Zelda;Zelda|🗡️🛡️🔺 Link ratuje księżniczkę
+1|Rocket League|🚗⚽
+1|Angry Birds|🐦😠🐷
+1|Skyrim;The Elder Scrolls V|🐲🏔️ Fus Ro Dah
+1|World of Warcraft;WoW|🐉 Horda i Przymierze online
+1|Stardew Valley|🌽🐔🎣 Farma po dziadku
+2|Portal;Portal 2|🔵🟠🍰
+2|Half-Life;Half Life|🔬🦀 Gordon Freeman
+2|Dying Light|🌆🧟🏃 Polska gra o parkourze nocą
+2|Gothic|⛏️🔮 Kolonia karna za magiczną barierą
+2|Heroes III;Heroes of Might and Magic III;Heroes 3|🏰🐉 Turowe bitwy na heksach i Erathia
+2|This War of Mine|🏚️🥫 Cywile próbują przetrwać oblężenie
+2|Hollow Knight|🐞⚔️ Robaczy rycerz w podziemnym królestwie
+2|Terraria|⛏️🌳👁️ Dwuwymiarowy sandbox z bossami
+2|Fall Guys|🫘🏃👑
+2|Hades|🔥💀 Zagreus ucieka z podziemi
+2|Dota 2;Dota|🗼 Roshan i Ancient
+3|Disco Elysium|🕵️🍾 Detektyw z amnezją i głosy w głowie
+3|Celeste|🏔️🍓👧 Trudna wspinaczka
+3|Outer Wilds|🪐⏰☀️ Układ słoneczny w pętli 22 minut
+3|Factorio|🏭⚙️ Fabryka musi rosnąć
+3|Frostpunk|❄️🔥🏙️ Miasto wokół generatora

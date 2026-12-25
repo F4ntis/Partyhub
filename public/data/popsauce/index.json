@@ -1,0 +1,100 @@
+{
+ "packs": [
+  {
+   "id": "flagi",
+   "name": "Flagi",
+   "file": "popsauce/flagi.json",
+   "count": 194
+  },
+  {
+   "id": "panstwa",
+   "name": "Kontury państw",
+   "file": "popsauce/panstwa.json",
+   "count": 162
+  },
+  {
+   "id": "stolice",
+   "name": "Stolice",
+   "file": "popsauce/stolice.json",
+   "count": 83
+  },
+  {
+   "id": "marki",
+   "name": "Marki",
+   "file": "popsauce/marki.json",
+   "count": 71
+  },
+  {
+   "id": "pokemony",
+   "name": "Pokémony",
+   "file": "popsauce/pokemony.json",
+   "count": 73
+  },
+  {
+   "id": "filmy_animowane",
+   "name": "Filmy animowane",
+   "file": "popsauce/filmy_animowane.json",
+   "count": 44
+  },
+  {
+   "id": "kreskowki",
+   "name": "Kreskówki",
+   "file": "popsauce/kreskowki.json",
+   "count": 35
+  },
+  {
+   "id": "seriale",
+   "name": "Seriale i TV",
+   "file": "popsauce/seriale.json",
+   "count": 40
+  },
+  {
+   "id": "gry_komputerowe",
+   "name": "Gry komputerowe",
+   "file": "popsauce/gry_komputerowe.json",
+   "count": 41
+  },
+  {
+   "id": "gry_planszowe",
+   "name": "Gry planszowe",
+   "file": "popsauce/gry_planszowe.json",
+   "count": 32
+  },
+  {
+   "id": "komiksy",
+   "name": "Komiksy",
+   "file": "popsauce/komiksy.json",
+   "count": 24
+  },
+  {
+   "id": "superbohaterowie",
+   "name": "Superbohaterowie",
+   "file": "popsauce/superbohaterowie.json",
+   "count": 35
+  },
+  {
+   "id": "internet_memy",
+   "name": "Internet i memy",
+   "file": "popsauce/internet_memy.json",
+   "count": 35
+  },
+  {
+   "id": "sport",
+   "name": "Sport",
+   "file": "popsauce/sport.json",
+   "count": 38
+  },
+  {
+   "id": "owoce_warzywa",
+   "name": "Owoce i warzywa",
+   "file": "popsauce/owoce_warzywa.json",
+   "count": 45
+  },
+  {
+   "id": "cytaty",
+   "name": "Cytaty i przysłowia",
+   "file": "popsauce/cytaty.json",
+   "count": 39
+  }
+ ]
+}

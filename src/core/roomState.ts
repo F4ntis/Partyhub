@@ -27,6 +27,8 @@ export const defaultSettings = (): RoomSettings => ({
   bombAllowNoDiacritics: false,
   imageMode: 'text',
   popsauceScoring: 'speed-rank',
+  popsauceTarget: 100,
+  popsauceLevel: 'all',
   bombMode: 'normal',
   pokerStack: 1000,
   pokerBlind: 10,
@@ -262,7 +264,7 @@ export class RoomHost {
     if (Array.isArray(patch.selectedCategories)) {
       s.selectedCategories = [...new Set(patch.selectedCategories.map((c) => String(c).replace(/[\p{Cc}\p{Cf}]/gu, '').trim().slice(0, 30)))]
         .filter(Boolean)
-        .slice(0, 12);
+        .slice(0, 30);
     }
     if (Number.isInteger(patch.roundsCount)) s.roundsCount = Math.min(15, Math.max(1, patch.roundsCount!));
     if ([1, 2, 3].includes(patch.impostorCount!)) {
@@ -276,6 +278,8 @@ export class RoomHost {
     if (typeof patch.bombAllowNoDiacritics === 'boolean') s.bombAllowNoDiacritics = patch.bombAllowNoDiacritics;
     if (patch.imageMode === 'text' || patch.imageMode === 'abcd') s.imageMode = patch.imageMode;
     if (patch.popsauceScoring === 'speed-rank' || patch.popsauceScoring === 'first-only') s.popsauceScoring = patch.popsauceScoring;
+    if ([30, 50, 100, 150, 200, 300].includes(patch.popsauceTarget!)) s.popsauceTarget = patch.popsauceTarget!;
+    if (['all', 'mainstream', 'easy', 'medium', 'hard'].includes(patch.popsauceLevel!)) s.popsauceLevel = patch.popsauceLevel!;
     if (patch.bombMode === 'easy' || patch.bombMode === 'normal' || patch.bombMode === 'hard') s.bombMode = patch.bombMode;
     if ([500, 1000, 2000].includes(patch.pokerStack!)) s.pokerStack = patch.pokerStack!;
     if ([5, 10, 25].includes(patch.pokerBlind!)) s.pokerBlind = patch.pokerBlind!;
@@ -301,8 +305,8 @@ export class RoomHost {
       this.plugin?.destroy();
       this.plugin = plugin;
       this.activeGame = def.id;
-      // Żetony zaczynają się od nowa z każdym stołem; pozostałe wyniki sumują się w sesji.
-      if (def.id === 'poker-holdem') this.stats.delete(def.id);
+      // Żetony i PopSauce (gra do celu) zaczynają od zera; pozostałe wyniki sumują się w sesji.
+      if (def.id === 'poker-holdem' || def.id === 'popsauce-jklm') this.stats.delete(def.id);
       this.players.forEach((p) => (p.ready = false));
       this.commit();
     } catch (e) {

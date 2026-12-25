@@ -11,6 +11,9 @@ export interface PackIndex {
 }
 interface Item {
   type?: 'image' | 'quote';
+  pack?: string;
+  level?: number;
+  pokemon?: number;
   file?: string;
   text?: string;
   question?: string;
@@ -27,6 +30,9 @@ interface Pub {
   quote: { text: string; question: string } | null;
   hint: string | null;
   options: string[] | null;
+  question: string | null;
+  target: number;
+  skips: [number, number];
   solved: [string, number][];
   credit: Pick<Item, 'answer' | 'license' | 'author' | 'sourceUrl'> | null;
 }
@@ -34,6 +40,7 @@ interface Priv {
   solved: boolean;
   wrong: number;
   locked: boolean;
+  skipped: boolean;
 }
 
 class PopSauce extends BasePlugin<Pub, Priv> {
@@ -47,25 +54,29 @@ class PopSauce extends BasePlugin<Pub, Priv> {
   private wrong = new Map<string, number>();
   private cooldown = new Map<string, number>();
   private hinted = false;
+  private skipped = new Set<string>();
+  private totals = new Map<string, number>();
 
   protected setup(pool: unknown): void {
     this.items = pool as Item[];
     this.deck = shuffle(this.items);
-    this.rounds = Math.min(this.settings.roundsCount, this.deck.length);
+    this.rounds = 0; // gra trwa do zdobycia celu punktowego
     this.startRound(1);
   }
 
   private startRound(round: number): void {
-    if (round > this.rounds) return this.setPhase('scoreboard');
+    if ([...this.totals.values()].some((v) => v >= this.settings.popsauceTarget)) return this.setPhase('scoreboard');
     this.roundNo = round;
+    if (!this.deck.length) this.deck = shuffle(this.items);
     this.item = this.deck.pop()!;
     this.solved = [];
     this.ready.clear();
     this.wrong.clear();
     this.cooldown.clear();
+    this.skipped.clear();
     this.hinted = false;
     // Błędne opcje z tego samego rodzaju rund, żeby nie zdradzały odpowiedzi.
-    const kind = this.items.filter((i) => i.type === this.item.type);
+    const kind = this.items.filter((i) => i.pack === this.item.pack);
     const others = shuffle([...new Set(kind.map((i) => i.answer))].filter((a) => a !== this.item.answer)).slice(0, 3);
     this.options = this.settings.imageMode === 'abcd' ? shuffle([this.item.answer, ...others]) : null;
     this.setPhase('preload', TIMES.preload);
@@ -99,6 +110,12 @@ class PopSauce extends BasePlugin<Pub, Priv> {
       if (this.present().every((id) => this.ready.has(id))) this.setPhase('playing', TIMES.playing);
       return true;
     }
+    if (this.phase === 'playing' && action === 'skip') {
+      if (this.skipped.has(playerId) || this.solved.some(([id]) => id === playerId)) return false;
+      this.skipped.add(playerId);
+      this.checkAllDone();
+      return true;
+    }
     if (this.phase !== 'playing' || action !== 'guess' || this.solved.some(([id]) => id === playerId)) return false;
     if (this.options && this.wrong.has(playerId)) return false; // ABCD: jedna próba
     const now = performance.now();
@@ -109,8 +126,9 @@ class PopSauce extends BasePlugin<Pub, Priv> {
       const value = [15, 10, 7][this.solved.length] ?? 4;
       this.solved.push([playerId, value]);
       this.award(playerId, { points: value });
+      this.totals.set(playerId, (this.totals.get(playerId) ?? 0) + value);
       if (this.settings.popsauceScoring === 'first-only') this.setPhase('reveal', TIMES.reveal);
-      else this.checkAllSolved();
+      else this.checkAllDone();
     } else {
       this.cooldown.set(playerId, now + COOLDOWN_MS);
       this.wrong.set(playerId, (this.wrong.get(playerId) ?? 0) + 1);
@@ -118,22 +136,27 @@ class PopSauce extends BasePlugin<Pub, Priv> {
     return true;
   }
 
-  private checkAllSolved(): void {
-    const done = (id: string) => this.solved.some(([s]) => s === id) || (!!this.options && this.wrong.has(id));
+  /** Koniec rundy, gdy każdy obecny zgadł, zużył próbę ABCD albo chce pominąć. */
+  private checkAllDone(): void {
+    const done = (id: string) => this.solved.some(([s]) => s === id) || this.skipped.has(id) || (!!this.options && this.wrong.has(id));
     if (this.phase === 'playing' && this.present().every(done)) this.setPhase('reveal', TIMES.reveal);
   }
 
   override onPlayerLeave(playerId: string): void {
     super.onPlayerLeave(playerId);
-    this.checkAllSolved();
+    this.checkAllDone();
   }
 
   getPublicView(): Pub {
-    const { file, answer, license, author, sourceUrl, hint } = this.item;
+    const { file, pokemon, question, answer, license, author, sourceUrl, hint } = this.item;
+    const waiting = this.present().filter((id) => !this.solved.some(([s]) => s === id));
     return {
       stage: this.phase as Pub['stage'],
-      file: file ?? null,
-      quote: this.item.type === 'quote' ? { text: this.item.text!, question: this.item.question! } : null,
+      file: pokemon ? `pokemon:${pokemon}` : (file ?? null),
+      quote: this.item.type === 'quote' ? { text: this.item.text!, question: question! } : null,
+      question: question ?? null,
+      target: this.settings.popsauceTarget,
+      skips: [waiting.filter((id) => this.skipped.has(id)).length, waiting.length],
       hint: this.phase === 'playing' && this.hinted ? (hint ?? null) : null,
       options: this.options,
       solved: this.solved,
@@ -143,12 +166,17 @@ class PopSauce extends BasePlugin<Pub, Priv> {
 
   getPrivateView(playerId: string): Priv {
     const wrong = this.wrong.get(playerId) ?? 0;
-    return { solved: this.solved.some(([id]) => id === playerId), wrong, locked: !!this.options && wrong > 0 };
+    return { solved: this.solved.some(([id]) => id === playerId), wrong, locked: !!this.options && wrong > 0, skipped: this.skipped.has(playerId) };
   }
 }
 
 /** Host przesyła tylko ścieżkę; przyjmujemy wyłącznie lokalne pliki z data/images. */
-const safeImage = (file: string): string | null => (/^images\/[\w-]+\/[\w-]+\.(webp|svg)$/.test(file) ? dataUrl(file) : null);
+const safeImage = (file: string): string | null => {
+  const poke = /^pokemon:(\d{1,4})$/.exec(file);
+  // Jedyny zewnętrzny adres: publiczne repozytorium PokeAPI (numer wstawiamy sami).
+  if (poke) return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${poke[1]}.png`;
+  return /^images\/[\w-]+\/[\w-]+\.(webp|svg)$/.test(file) ? dataUrl(file) : null;
+};
 
 function view(): GameView {
   const img = h('img', { class: 'quiz-img', alt: 'Zagadka obrazkowa' });
@@ -181,8 +209,11 @@ function view(): GameView {
         input.value = '';
         const src = pub.file ? safeImage(pub.file) : null;
         img.hidden = !src;
-        quote.hidden = !pub.quote;
-        quote.replaceChildren(...(pub.quote ? [h('figcaption', { class: 'muted' }, pub.quote.question), h('blockquote', {}, pub.quote.text)] : []));
+        quote.hidden = !pub.question;
+        // Krótkie rebusy z emoji pokazujemy duże.
+        const big = pub.quote && Array.from(pub.quote.text).length <= 14 ? 'huge' : '';
+        quote.replaceChildren(...(pub.question ? [h('figcaption', { class: 'muted' }, pub.question)] : []),
+          ...(pub.quote ? [h('blockquote', { class: big }, pub.quote.text)] : []));
         if (!src) ctx.imageReady(round);
         else {
           img.src = src;
@@ -200,12 +231,16 @@ function view(): GameView {
       if (typing && wasHidden) input.focus();
       keyed(status, [pub, priv], () => [
         pub.stage === 'preload' && h('p', { class: 'big' }, 'Przygotuj się…'),
+        h('p', { class: 'center muted' }, `Gramy do ${pub.target} pkt`),
         pub.hint && h('p', { class: 'center' }, `💡 ${pub.hint}`),
         pub.stage === 'playing' && priv.solved && h('p', { class: 'big ok' }, '✔ Trafione!'),
         pub.stage === 'playing' && priv.wrong > 0 && !priv.solved && h('p', { class: 'center warn' }, 'Nie tym razem.'),
         pub.stage === 'playing' && pub.options &&
           h('div', { class: 'grid' }, pub.options.map((o) =>
             h('button', { disabled: priv.solved || priv.locked, onClick: () => ctx.action('guess', { text: o }) }, o))),
+        pub.stage === 'playing' && !priv.solved &&
+          h('button', { type: 'button', class: priv.skipped ? 'selected' : '', disabled: priv.skipped, onClick: () => ctx.action('skip') },
+            `⏭ Pomiń (${pub.skips[0]}/${pub.skips[1]})`),
         pub.credit && [
           h('p', { class: 'big' }, pub.credit.answer),
           h('p', { class: 'center muted' }, `${pub.credit.author} · ${pub.credit.license} · `,
@@ -220,20 +255,24 @@ function view(): GameView {
 export const popsauce: GameDef = {
   id: 'popsauce-jklm',
   name: 'PopSauce',
-  blurb: 'Obrazki i cytaty — kto pierwszy zgadnie?',
+  blurb: 'Obrazki, rebusy i cytaty — kto pierwszy zgadnie?',
   score: points,
   icon: '⚡',
   theme: 'g-blue',
-  rules: ['Zgadnij, co jest na obrazku lub dokończ cytat.', 'Punkty za szybkość: 15, 10, 7, 4 — albo tylko pierwszy (+15).', 'W połowie czasu pojawia się podpowiedź.'],
+  rules: ['Zgadnij, co jest na obrazku, rozwiąż rebus lub dokończ cytat.', 'Punkty za szybkość: 15, 10, 7, 4 — albo tylko pierwszy (+15).', 'W połowie czasu jest podpowiedź. Gdy wszyscy klikną „Pomiń”, leci następne.', 'Wygrywa się po dojściu do ustalonej liczby punktów.'],
   minPlayers: 1,
   defaultRounds: 10,
-  defaultCategories: ['flagi_europy', 'cytaty'],
+  defaultCategories: ['flagi', 'marki', 'filmy_animowane', 'gry_komputerowe', 'internet_memy', 'owoce_warzywa'],
   load: async (s) => {
-    const index = await fetchJson<PackIndex>('obrazki/index.json');
+    const index = await fetchJson<PackIndex>('popsauce/index.json');
     const packs = index.packs.filter((p) => s.selectedCategories.includes(p.id));
-    if (!packs.length) throw new Error('Wybierz przynajmniej jedną paczkę.');
+    if (!packs.length) throw new Error('Wybierz przynajmniej jedną kategorię.');
     const lists = await Promise.all(packs.map((p) => fetchJson<{ items: Item[] }>(p.file)));
-    return lists.flatMap((l) => l.items);
+    const fits: Record<typeof s.popsauceLevel, number[]> = { all: [0, 1, 2, 3], mainstream: [0], easy: [0, 1], medium: [2], hard: [3] };
+    const items = lists.flatMap((l, i) => l.items.map((item) => ({ ...item, pack: packs[i].id })))
+      .filter((item) => fits[s.popsauceLevel].includes(item.level ?? 1));
+    if (!items.length) throw new Error('W tych kategoriach nie ma haseł na wybranym poziomie.');
+    return items;
   },
   create: () => new PopSauce(),
   view

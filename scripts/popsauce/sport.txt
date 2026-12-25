@@ -1,0 +1,39 @@
+#Sport|Jaka to dyscyplina lub impreza?
+0|Piłka nożna;Futbol|⚽🥅
+0|Koszykówka|🏀🗑️
+0|Siatkówka|🏐 Trzy odbicia i atak przez siatkę
+0|Tenis|🎾 Gem, set, mecz
+0|Skoki narciarskie|🎿🛫 Belka, próg i telemark
+0|Boks|🥊
+0|Pływanie|🏊
+0|Kolarstwo|🚴
+0|Żużel|🏍️🏁 Motocykle bez hamulców w lewo
+1|Piłka ręczna;Szczypiorniak|🤾
+1|Hokej na lodzie;Hokej|🏒🧊
+1|Golf|⛳🏌️
+1|Formuła 1;F1|🏎️🍾
+1|Łucznictwo|🏹🎯
+1|Szermierka|🤺
+1|Rzut młotem|⛓️⚫ Kula na lince z koła
+1|Skok o tyczce|🤸📏 Długi kij i poprzeczka
+1|Bilard|🎱
+1|Dart;Rzutki|🎯 180 punktów w trzech rzutach
+1|Igrzyska olimpijskie;Olimpiada|🔥⭕⭕⭕⭕⭕
+1|Kajakarstwo|🛶
+2|Badminton|🏸 Lotka
+2|Rugby|🏉
+2|Baseball|⚾🧢
+2|Curling|🥌🧹
+2|Biathlon|⛷️🔫 Bieg i strzelnica
+2|Tenis stołowy;Ping-pong|🏓
+2|Triathlon|🏊🚴🏃
+2|Snowboard;Snowboarding|🏂
+2|Wspinaczka sportowa;Wspinaczka|🧗
+2|Tour de France|🚴🟨🇫🇷
+2|Super Bowl|🏈🏆 Finał z przerwą pełną reklam
+3|Krykiet|🏏
+3|Lacrosse|🥍
+3|Pięciobój nowoczesny;Pięciobój|5️⃣ Szermierka, pływanie, laser-run i przeszkody
+3|Bobsleje;Bobslej|🛷 Załoga w sankach z osłoną w lodowej rynnie
+3|Polo|🐎🏑
+3|Sumo|🤼 Japońskie zapasy na glinianym kręgu

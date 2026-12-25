@@ -1,0 +1,36 @@
+#Superbohaterowie|Który to superbohater lub złoczyńca?
+0|Batman|🦇🌃💰
+0|Spider-Man;Spiderman|🕷️🕸️🧑‍🎓
+0|Superman|🦸‍♂️🔵🔴 Słaby punkt: kryptonit
+0|Iron Man;Ironman|🤖❤️💡 Tony Stark
+0|Hulk|🟢💪😡
+0|Kapitan Ameryka;Captain America|🛡️⭐🇺🇸
+0|Thor|🔨⚡
+0|Joker|🃏🤡💜
+1|Wonder Woman|👸⚔️🪢 Lasso prawdy
+1|Flash|⚡🏃🔴
+1|Czarna Pantera;Black Panther|🐆👑 Wakanda
+1|Wolverine;Rosomak|🔪🔪🔪 Szpony i regeneracja
+1|Deadpool|🔴⚔️🌮 Gada do widza
+1|Aquaman|🔱🌊👑
+1|Thanos|🟣🧤💎 Pstryknięcie palcami
+1|Czarna Wdowa;Black Widow|🕷️👩‍🦰 Natasza Romanow
+1|Loki|🐍👑 Bóg psot
+1|Venom|⚫👅🦷
+1|Doktor Strange;Doctor Strange|🧙‍♂️🧣⏳
+2|Zielona Latarnia;Green Lantern|💍🟢
+2|Catwoman;Kobieta Kot|🐈‍⬛👩💎
+2|Harley Quinn|🤡🔨👱‍♀️
+2|Ant-Man;Antman|🐜📏
+2|Groot|🌳 Zna tylko jedno zdanie o sobie
+2|Magneto|🧲🪖
+2|Daredevil|👨‍⚖️🕶️😈 Niewidomy prawnik
+2|Robin|🐦 Młody pomocnik w masce z Gotham
+2|Hawkeye;Sokole Oko|🏹👁️
+2|Cyborg|🦾👨 Pół człowiek, pół maszyna z Ligi Sprawiedliwości
+3|Rorschach|🎭⚫⚪ Maska z ruchomymi plamami
+3|Silver Surfer;Srebrny Surfer|🏄‍♂️🌌
+3|Shazam|⚡👦➡️🦸 Magiczne słowo zmienia chłopca
+3|Blade|🧛🗡️🕶️ Łowca wampirów
+3|Nightcrawler|🔵💨 Teleportujący się mutant z ogonem
+3|Green Arrow;Zielona Strzała|🏹🟢

@@ -238,7 +238,7 @@ export function startApp(root: HTMLElement): void {
 
     const g = game!;
     keyed(g.head, [state.roundIndex, state.totalRounds], () => [
-      h('strong', {}, `${GAMES[id].icon} ${GAMES[id].name}`), h('div', { class: 'muted' }, state.totalRounds ? `Runda ${state.roundIndex}/${state.totalRounds}` : `Rozdanie ${state.roundIndex}`),
+      h('strong', {}, `${GAMES[id].icon} ${GAMES[id].name}`), h('div', { class: 'muted' }, state.totalRounds ? `Runda ${state.roundIndex}/${state.totalRounds}` : `${id === 'popsauce-jklm' ? 'Pytanie' : 'Rozdanie'} ${state.roundIndex}`),
       s.isHost && h('button', { class: 'small', onClick: () => { if (confirm('Przerwać grę i wrócić do lobby?')) s.send({ type: 'BACK_TO_LOBBY' }); } }, 'Zakończ')
     ]);
     g.board.update(state.players, s.playerId, id);

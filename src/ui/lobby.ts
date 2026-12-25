@@ -23,7 +23,7 @@ async function loadCatalog(): Promise<Catalog> {
   };
   const [a, b, c] = await Promise.all([
     get<{ categories: Catalog['categories'] }>('index.json', { categories: [] }),
-    get<PackIndex>('obrazki/index.json', { packs: [] }),
+    get<PackIndex>('popsauce/index.json', { packs: [] }),
     get<PmSets>('kategorie_pm.json', { sets: [] })
   ]);
   return { categories: a.categories, packs: b.packs, pm: c.sets };
@@ -120,8 +120,12 @@ export function lobbyView(session: Session): { el: HTMLElement; update(state: Pu
         ];
       case 'popsauce-jklm':
         return [
-          cats('Rundy', catalog.packs),
-          rounds([5, 10, 15]),
+          cats('Kategorie', catalog.packs),
+          group('Szybki wybór', choice('Wszystkie', s.selectedCategories.length === catalog.packs.length, () => set({ selectedCategories: catalog.packs.map((p) => p.id) })),
+            choice('Żadne', !s.selectedCategories.length, () => set({ selectedCategories: [] }))),
+          group('Poziom', ...([['all', 'Wszystkie'], ['mainstream', 'Mainstream'], ['easy', 'Łatwy'], ['medium', 'Średni'], ['hard', 'Trudny']] as const).map(([v, l]) =>
+            choice(l, s.popsauceLevel === v, () => set({ popsauceLevel: v })))),
+          group('Gramy do (pkt)', ...[30, 50, 100, 150, 200, 300].map((n) => choice(String(n), s.popsauceTarget === n, () => set({ popsauceTarget: n })))),
           group('Punktacja', choice('Wg szybkości', s.popsauceScoring === 'speed-rank', () => set({ popsauceScoring: 'speed-rank' })),
             choice('Tylko pierwszy', s.popsauceScoring === 'first-only', () => set({ popsauceScoring: 'first-only' }))),
           group('Odpowiedzi', choice('Wpisywanie', s.imageMode === 'text', () => set({ imageMode: 'text' })),

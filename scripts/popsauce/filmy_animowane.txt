@@ -1,0 +1,45 @@
+#Filmy animowane|Jaki to film animowany?
+0|Shrek|🧅👹🫏🏰
+0|Król Lew;The Lion King|🦁👑🌅
+0|Kraina lodu;Frozen|❄️👭⛄🏔️
+0|Gdzie jest Nemo;Finding Nemo|🐠🔍🌊🦈
+0|Toy Story|🤠🚀🧸📦
+0|Auta;Cars;Samochody|🏎️🏁🚜
+0|Ratatuj;Ratatouille|🐀👨‍🍳🗼
+0|Odlot;Up|🎈🏠👴
+0|Minionki;Minions|🟡👓🍌
+0|Epoka lodowcowa;Ice Age|🦣🦥🐅🌰
+0|Madagaskar;Madagascar|🦁🦓🦒🦛🏝️
+0|Kung Fu Panda|🐼🥋🥟
+1|WALL-E;Wall E;Walle|🤖🌱🚀🗑️
+1|Zwierzogród;Zootopia|🐰👮🦊🏙️
+1|W głowie się nie mieści;Inside Out|😄😢😡🧠
+1|Jak wytresować smoka;How to Train Your Dragon|🐉🛡️👦
+1|Potwory i spółka;Monsters Inc|👹🚪👧
+1|Iniemamocni;The Incredibles|👨‍👩‍👧‍👦🦸🔴
+1|Piękna i Bestia;Beauty and the Beast|🌹📚👸🐻
+1|Aladyn;Aladdin|🧞🪔🐒🕌
+1|Mała syrenka;The Little Mermaid|🧜‍♀️🦀🔱
+1|Księga dżungli;The Jungle Book|🐻🐍👦🌴
+1|Zaplątani;Tangled|👱‍♀️🏯🍳🦎
+1|Coco|💀🎸🌼
+1|Vaiana;Moana|🌊⛵🐓🌺
+1|Jak ukraść księżyc;Despicable Me|🌙🦹👧👧👧
+2|Spirited Away;W krainie bogów;Spirited Away W krainie bogów|👧🐉♨️👻
+2|Herkules;Hercules|💪⚡🏛️
+2|Mulan|⚔️👩🐉🏯
+2|Pinokio;Pinocchio|🤥👃🪵🐋
+2|Dumbo|🐘👂🎪
+2|Bambi|🦌🌲🐰
+2|Sing|🐨🎤🎭
+2|Ralph Demolka;Wreck-It Ralph|🎮👊🍬🏎️
+2|Luca|🛵🇮🇹🐟👦
+2|Co w duszy gra;Soul|🎹👻🐈
+2|Nasze magiczne Encanto;Encanto|🏡🦋✨👨‍👩‍👧
+3|Mój sąsiad Totoro;Totoro|🌳☂️🚌🐱
+3|Ruchomy zamek Hauru;Howl's Moving Castle|🏰🦵🔥🧙
+3|Koralina;Coraline|🔘👀🚪🐈‍⬛
+3|Stalowy gigant;The Iron Giant|🤖🔩👦🌲
+3|Gnijąca panna młoda;Corpse Bride|💀👰💍🦋
+3|Klaus|📮❄️🎅🪓
+3|Atlantyda;Atlantis|🌊🏛️🔷🗺️

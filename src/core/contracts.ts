@@ -61,6 +61,8 @@ export interface RoomSettings {
   bombAllowNoDiacritics: boolean;
   imageMode: 'text' | 'abcd';
   popsauceScoring: 'speed-rank' | 'first-only';
+  popsauceTarget: number;
+  popsauceLevel: 'all' | 'mainstream' | 'easy' | 'medium' | 'hard';
   bombMode: 'easy' | 'normal' | 'hard';
   pokerStack: 500 | 1000 | 2000;
   pokerBlind: 5 | 10 | 25;

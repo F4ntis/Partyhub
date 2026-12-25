@@ -1,0 +1,33 @@
+#Gry planszowe|Jaka to gra planszowa lub towarzyska?
+0|Szachy;Chess|♟️♞♛
+0|Monopoly;Eurobiznes|🎲🏠🏨💵
+0|Scrabble|🔤🟫 Układanie słów z płytek
+0|Uno|🃏🔴🔵 Karta +4
+0|Chińczyk|🎲🔴🟢 Pionki wracają do domku po szóstce
+0|Warcaby|⚫⚪ Bicie przez przeskok
+0|Jenga|🧱🗼 Wyciąganie klocków z wieży
+0|Domino|🁣 Kostki z kropkami układane w węża
+1|Catan;Osadnicy z Catanu|🐑🌾🧱🌲
+1|Dixit|🐰🖼️ Skojarzenia do bajkowych kart
+1|Cluedo;Clue|🔪🕯️🔍 Kto, czym i gdzie
+1|Ryzyko;Risk|🌍🪖🎲 Podbój kontynentów
+1|Twister|🤸🟢🔴 Lewa noga na niebieskie
+1|Tabu|🚫🗣️ Opisywanie bez zakazanych słów
+1|Statki|🚢💥 B5 — pudło
+1|Kalambury|🤫🎭 Pokazywanie haseł bez słów
+1|Dobble|👀🔵 Jeden wspólny symbol na dwóch kartach
+1|Tajniacy;Codenames|🕵️🔤 Dwie drużyny i jednowyrazowe podpowiedzi
+2|Carcassonne|🏰🛣️🧩 Kafelki i drewniane ludziki
+2|Wsiąść do pociągu;Ticket to Ride|🚂🗺️ Trasy z wagoników
+2|Pandemia;Pandemic|🦠🌍 Wspólna walka z chorobami
+2|Splendor|💎🪙 Żetony klejnotów i karty
+2|Eksplodujące kotki;Exploding Kittens|🐱💣
+2|Mafia;Wilkołaki|🌙🔪 Miasto zasypia
+2|Reversi;Othello|⚫⚪🔄 Odwracanie pionków
+2|Go|⚫⚪ Azjatycka gra o terytorium na przecięciach linii
+3|Terraformacja Marsa;Terraforming Mars|🔴🌱🚀
+3|Gloomhaven|🗡️🌑 Wielka kampania w pudle
+3|Wingspan;Na skrzydłach|🐦🥚 Rezerwat ptaków
+3|Azul|🔷🧩 Portugalskie płytki
+3|Agricola|🐖🌾👨‍🌾 Rozbudowa gospodarstwa
+3|7 cudów świata;7 Wonders|7️⃣🏛️ Draft kart i budowa cywilizacji

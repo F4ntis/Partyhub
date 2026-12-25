@@ -231,3 +231,5 @@ input[type='range'] { padding: 0; border: 0; accent-color: var(--primary); }
   .play-poker-holdem .ptable:not(.crowded) { height: min(360px, 46dvh); min-height: 310px; }
   .play-poker-holdem .phand .pcard { width: 46px; height: 62px; font-size: 1.3rem; }
 }
+
+.quote blockquote.huge { font-size: clamp(2.4rem, 14vw, 4rem); line-height: 1.3; }

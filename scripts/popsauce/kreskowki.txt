@@ -1,0 +1,36 @@
+#Kreskówki|Jaka to kreskówka?
+0|SpongeBob Kanciastoporty;SpongeBob|🧽🍍🌊🍔
+0|Tom i Jerry|🐱🐭🔨
+0|Scooby-Doo;Scooby Doo|🐕🔍👻🚐
+0|Smerfy;Smurfs|🔵🍄🧙‍♂️🐈
+0|Świnka Peppa;Peppa|🐷👧🥾💦
+0|Psi Patrol;Paw Patrol|🐶🚒👮🚁
+0|Simpsonowie;The Simpsons;Simpsons|🟡👨‍👩‍👧‍👦🍩
+0|Bolek i Lolek|Dwaj bracia z Bielska-Białej i ich przygody
+0|Reksio|🐕 Łaciaty piesek z polskiego podwórka
+0|Kubuś Puchatek;Winnie the Pooh|🐻🍯🐷🐯
+1|Pingwiny z Madagaskaru|🐧🐧🐧🐧 Tajni agenci z zoo
+1|Phineas i Ferb|☀️🔺🟩 Wakacje pełne wynalazków i dziobak agent
+1|Pora na przygodę;Adventure Time|🗡️👦🐶 Świat po wojnie grzybowej
+1|Atomówki;Powerpuff Girls|👧👧👧⚗️
+1|Johnny Bravo|💪😎💇 Blondyn podrywacz
+1|Laboratorium Dextera;Dexter|🧪👦👓 Siostra Dee Dee psuje eksperymenty
+1|Wodogrzmoty Małe;Gravity Falls|🌲📔🔺 Bliźniaki na wakacjach u wujka
+1|Rick i Morty|👴🧪👦🛸
+1|Kaczor Donald;Kacze opowieści;DuckTales|🦆💰🏊 Skarbiec pełen monet
+1|Krecik;Krtek|Czeski bohater z łopatką, który prawie nie mówi
+1|Muminki|⛄🏡 Białe trolle z Doliny
+1|Pszczółka Maja;Maja|🐝🌼 Przyjaciel Gucio
+1|Wojownicze Żółwie Ninja;Żółwie Ninja;TMNT|🐢🐢🐢🐢🍕
+2|Kot Filemon;Filemon|🐱 Młody biały kotek i stary czarny Bonifacy
+2|Zaczarowany ołówek|✏️ Chłopiec rysuje rzeczy, które stają się prawdziwe
+2|Koziołek Matołek|🐐 Wędruje do Pacanowa
+2|Kurczak i Krowa;Krowa i Kurczak|🐔🐄 Rodzeństwo i goły diabeł
+2|Ed Edd i Eddy|Trzej chłopcy o prawie tym samym imieniu i łamacze szczęk
+2|Chojrak tchórzliwy pies;Chojrak|🐕😱🏚️ Na odludziu u Muriel i Eustachego
+2|Niesamowity świat Gumballa;Gumball|🐱🐟 Niebieski kot i jego brat z nogami
+2|Steven Universe|💎👦 Kryształowe Klejnoty
+2|Świat według Ludwiczka;Ludwiczek|Okrągłogłowy chłopiec i jego wielki tata
+3|Porwanie Baltazara Gąbki|🐉 Smok Wawelski i kucharz Bartolini szukają profesora
+3|Pomysłowy Dobromir|💡 Chłopiec, któremu nad głową podskakuje piłeczka pomysłu
+3|Sąsiedzi;Pat i Mat|🔨🔧 Dwaj majsterkowicze, którym wszystko się sypie
