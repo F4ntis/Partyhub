@@ -5,13 +5,16 @@ export const RTC_CONFIG: RTCConfiguration = {
   iceServers: [
     { urls: 'stun:stun.l.google.com:19302' },
     { urls: 'stun:stun1.l.google.com:19302' },
-    { urls: 'stun:global.stun.twilio.com:3478' }
+    { urls: 'stun:global.stun.twilio.com:3478' },
+    // Przekaźniki PeerJS (domyślne w bibliotece). Potrzebne, gdy router w jednym Wi-Fi
+    // blokuje ruch między urządzeniami albo nie wraca na własny adres publiczny.
+    { urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478'], username: 'peerjs', credential: 'peerjsp' }
   ]
 };
 
 export const ROOM_PREFIX = 'pyknijmy-v1-';
 export const MAX_PACKET_BYTES = 8 * 1024;
-const CONNECT_TIMEOUT_MS = 12_000;
+const CONNECT_TIMEOUT_MS = 25_000; // zestawienie przez przekaźnik trwa dłużej
 
 export type ConnectFailure = 'NAT_TIMEOUT' | 'NOT_FOUND' | 'NETWORK';
 
