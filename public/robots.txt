@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://f4ntis.github.io/Pyknijmy/sitemap.xml
