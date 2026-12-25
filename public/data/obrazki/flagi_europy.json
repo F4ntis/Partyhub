@@ -111,6 +111,114 @@
       "license": "CC0 1.0",
       "author": "PartyHub PL",
       "sourceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "file": "images/flagi_europy/2b6e24402c.svg",
+      "answer": "Szwecja",
+      "aliases": [
+        "Sweden"
+      ],
+      "hint": "Nazwa zaczyna się na „S” i ma 7 liter",
+      "license": "CC0 1.0",
+      "author": "PartyHub PL",
+      "sourceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "file": "images/flagi_europy/bebf62af1d.svg",
+      "answer": "Dania",
+      "aliases": [
+        "Denmark"
+      ],
+      "hint": "Nazwa zaczyna się na „D” i ma 5 liter",
+      "license": "CC0 1.0",
+      "author": "PartyHub PL",
+      "sourceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "file": "images/flagi_europy/032dbfd69a.svg",
+      "answer": "Finlandia",
+      "aliases": [
+        "Finland"
+      ],
+      "hint": "Nazwa zaczyna się na „F” i ma 9 liter",
+      "license": "CC0 1.0",
+      "author": "PartyHub PL",
+      "sourceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "file": "images/flagi_europy/7f9558dbec.svg",
+      "answer": "Norwegia",
+      "aliases": [
+        "Norway"
+      ],
+      "hint": "Nazwa zaczyna się na „N” i ma 8 liter",
+      "license": "CC0 1.0",
+      "author": "PartyHub PL",
+      "sourceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "file": "images/flagi_europy/042d6b61c3.svg",
+      "answer": "Islandia",
+      "aliases": [
+        "Iceland"
+      ],
+      "hint": "Nazwa zaczyna się na „I” i ma 8 liter",
+      "license": "CC0 1.0",
+      "author": "PartyHub PL",
+      "sourceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "file": "images/flagi_europy/9573891c1d.svg",
+      "answer": "Estonia",
+      "aliases": [],
+      "hint": "Nazwa zaczyna się na „E” i ma 7 liter",
+      "license": "CC0 1.0",
+      "author": "PartyHub PL",
+      "sourceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "file": "images/flagi_europy/eafe43fa8e.svg",
+      "answer": "Bułgaria",
+      "aliases": [
+        "Bulgaria"
+      ],
+      "hint": "Nazwa zaczyna się na „B” i ma 8 liter",
+      "license": "CC0 1.0",
+      "author": "PartyHub PL",
+      "sourceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "file": "images/flagi_europy/873e857de8.svg",
+      "answer": "Łotwa",
+      "aliases": [
+        "Latvia"
+      ],
+      "hint": "Nazwa zaczyna się na „Ł” i ma 5 liter",
+      "license": "CC0 1.0",
+      "author": "PartyHub PL",
+      "sourceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "file": "images/flagi_europy/cc49997e61.svg",
+      "answer": "Szwajcaria",
+      "aliases": [
+        "Switzerland"
+      ],
+      "hint": "Nazwa zaczyna się na „S” i ma 10 liter",
+      "license": "CC0 1.0",
+      "author": "PartyHub PL",
+      "sourceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "file": "images/flagi_europy/677cf3a6d7.svg",
+      "answer": "Grecja",
+      "aliases": [
+        "Greece"
+      ],
+      "hint": "Nazwa zaczyna się na „G” i ma 6 liter",
+      "license": "CC0 1.0",
+      "author": "PartyHub PL",
+      "sourceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     }
   ]
 }

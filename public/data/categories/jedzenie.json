@@ -121,6 +121,86 @@
     {
       "word": "Kompot",
       "pair": "Sok"
+    },
+    {
+      "word": "Zupa pomidorowa",
+      "pair": "Zupa ogórkowa"
+    },
+    {
+      "word": "Barszcz czerwony",
+      "pair": "Chłodnik"
+    },
+    {
+      "word": "Kotlet de volaille",
+      "pair": "Kordon bleu"
+    },
+    {
+      "word": "Placki ziemniaczane",
+      "pair": "Frytki belgijskie"
+    },
+    {
+      "word": "Kisiel",
+      "pair": "Budyń"
+    },
+    {
+      "word": "Drożdżówka",
+      "pair": "Rogal"
+    },
+    {
+      "word": "Chleb",
+      "pair": "Bułka"
+    },
+    {
+      "word": "Masło",
+      "pair": "Margaryna"
+    },
+    {
+      "word": "Ketchup",
+      "pair": "Musztarda"
+    },
+    {
+      "word": "Majonez",
+      "pair": "Sos czosnkowy"
+    },
+    {
+      "word": "Śledź",
+      "pair": "Makrela"
+    },
+    {
+      "word": "Ryż",
+      "pair": "Kasza"
+    },
+    {
+      "word": "Truskawka",
+      "pair": "Malina"
+    },
+    {
+      "word": "Jabłko",
+      "pair": "Gruszka"
+    },
+    {
+      "word": "Cytryna",
+      "pair": "Limonka"
+    },
+    {
+      "word": "Orzech",
+      "pair": "Migdał"
+    },
+    {
+      "word": "Popcorn",
+      "pair": "Paluszki"
+    },
+    {
+      "word": "Baklawa",
+      "pair": "Chałwa"
+    },
+    {
+      "word": "Taco",
+      "pair": "Burrito"
+    },
+    {
+      "word": "Ramen",
+      "pair": "Pho"
     }
   ]
 }

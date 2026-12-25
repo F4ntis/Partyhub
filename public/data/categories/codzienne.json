@@ -121,6 +121,86 @@
     {
       "word": "Nożyczki",
       "pair": "Nóż"
+    },
+    {
+      "word": "Czajnik",
+      "pair": "Termos"
+    },
+    {
+      "word": "Mikrofalówka",
+      "pair": "Piekarnik"
+    },
+    {
+      "word": "Żelazko",
+      "pair": "Suszarka"
+    },
+    {
+      "word": "Telewizor",
+      "pair": "Monitor"
+    },
+    {
+      "word": "Kanapa",
+      "pair": "Łóżko"
+    },
+    {
+      "word": "Szafa",
+      "pair": "Komoda"
+    },
+    {
+      "word": "Dywan",
+      "pair": "Wycieraczka"
+    },
+    {
+      "word": "Zasłona",
+      "pair": "Roleta"
+    },
+    {
+      "word": "Wiadro",
+      "pair": "Miska"
+    },
+    {
+      "word": "Gąbka",
+      "pair": "Ścierka"
+    },
+    {
+      "word": "Młotek",
+      "pair": "Śrubokręt"
+    },
+    {
+      "word": "Drabina",
+      "pair": "Stołek"
+    },
+    {
+      "word": "Latarka",
+      "pair": "Zapalniczka"
+    },
+    {
+      "word": "Termometr",
+      "pair": "Waga"
+    },
+    {
+      "word": "Kalendarz",
+      "pair": "Notatnik"
+    },
+    {
+      "word": "Zapałki",
+      "pair": "Świeczka"
+    },
+    {
+      "word": "Walizka",
+      "pair": "Torba podróżna"
+    },
+    {
+      "word": "Czapka",
+      "pair": "Kapelusz"
+    },
+    {
+      "word": "Rękawiczki",
+      "pair": "Skarpetki"
+    },
+    {
+      "word": "Pasek",
+      "pair": "Szelki"
     }
   ]
 }

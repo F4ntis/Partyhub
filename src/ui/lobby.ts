@@ -35,10 +35,14 @@ export function lobbyView(session: Session): { el: HTMLElement; update(state: Pu
   const isHost = session.isHost;
 
   const link = `${location.origin}${location.pathname}#/lobby?code=${session.roomCode}`;
-  const copy = h('button', { type: 'button' }, 'Kopiuj link');
+  const copy = h('button', { type: 'button' }, '🔗 Kopiuj link');
   copy.addEventListener('click', () => {
     void navigator.clipboard?.writeText(link).then(() => (copy.textContent = 'Skopiowano ✔'));
   });
+  const share = typeof navigator.share === 'function' &&
+    h('button', { class: 'primary', type: 'button', onClick: () => void navigator.share({ title: 'PartyHub', text: `Dołącz do gry! Kod: ${session.roomCode}`, url: link }).catch(() => {}) }, '📤 Zaproś znajomych');
+  const heading = h('h2', {}, 'Gracze');
+  const rules = h('div', { class: 'rules-box' });
 
   const nick = textInput({ maxlength: 18, 'aria-label': 'Twój nick', enterkeyhint: 'done' });
   const nickForm = h('form', { class: 'row' }, nick, h('button', { type: 'submit' }, 'Zmień nick'));
@@ -64,11 +68,12 @@ export function lobbyView(session: Session): { el: HTMLElement; update(state: Pu
 
   const el = h('main', { class: 'page stack' },
     h('section', { class: 'card stack center' },
-      h('div', { class: 'muted' }, 'Kod pokoju'), h('div', { class: 'code' }, session.roomCode), copy,
+      h('div', { class: 'muted' }, 'Kod pokoju'), h('div', { class: 'code' }, session.roomCode), h('div', { class: 'wrap middle' }, share, copy),
       isHost && h('p', { class: 'muted' }, 'Nie minimalizuj karty podczas gry — to Twój telefon prowadzi pokój.')),
-    h('section', { class: 'card stack' }, h('h2', {}, 'Gracze'), players, nickForm, colors),
-    h('section', { class: 'card stack' }, h('h2', {}, 'Gra'), games, options, customForm),
+    h('section', { class: 'card stack' }, heading, players, nickForm, h('div', { class: 'muted' }, 'Twój kolor'), colors),
+    h('section', { class: 'card stack' }, h('h2', {}, isHost ? 'Wybierz grę' : 'Gra wybrana przez Hosta'), games, rules, options, customForm),
     start);
+  start.className = 'startbar';
 
   const set = (settings: Partial<RoomSettings>) => session.send({ type: 'UPDATE_SETTINGS', settings });
 
@@ -139,9 +144,12 @@ export function lobbyView(session: Session): { el: HTMLElement; update(state: Pu
         disabled: taken.includes(i),
         onClick: () => session.send({ type: 'PICK_COLOR', colorIndex: i })
       }, me?.colorIndex === i ? '✔' : '')));
+    heading.textContent = `Gracze (${state.players.length}/15)`;
     keyed(games, s.gameId, () => (Object.keys(GAMES) as GameId[]).map((id) =>
-      h('button', { type: 'button', class: `game${s.gameId === id ? ' selected' : ''}`, disabled: !isHost, onClick: () => set({ gameId: id }) },
-        h('strong', {}, GAMES[id].name), h('span', { class: 'muted' }, GAMES[id].blurb))));
+      h('button', { type: 'button', class: `game ${GAMES[id].theme}${s.gameId === id ? ' selected' : ''}`, 'aria-pressed': String(s.gameId === id), disabled: !isHost, onClick: () => set({ gameId: id }) },
+        h('span', { class: 'game-icon', 'aria-hidden': 'true' }, GAMES[id].icon),
+        h('span', { class: 'game-text' }, h('strong', {}, GAMES[id].name), h('span', {}, GAMES[id].blurb)))));
+    keyed(rules, s.gameId, () => [h('ul', {}, GAMES[s.gameId].rules.map((r) => h('li', {}, r)))]);
     keyed(options, [s, catalog], () => settingsControls(s));
     customForm.hidden = !(isHost && s.gameId === 'panstwa-miasta');
     const def = GAMES[s.gameId];
@@ -149,7 +157,7 @@ export function lobbyView(session: Session): { el: HTMLElement; update(state: Pu
     keyed(start, [s.gameId, count], () => [
       isHost
         ? h('button', { class: 'primary', disabled: count < def.minPlayers, onClick: () => session.send({ type: 'START_GAME' }) },
-            count < def.minPlayers ? `Potrzeba min. ${def.minPlayers} graczy` : 'Start!')
+            count < def.minPlayers ? `Potrzeba min. ${def.minPlayers} graczy` : `Start! ${def.icon}`)
         : h('p', { class: 'center muted' }, 'Czekamy, aż Host wystartuje grę…')
     ]);
   }

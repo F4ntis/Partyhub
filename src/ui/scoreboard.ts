@@ -3,6 +3,20 @@ import { chip, h, keyed } from './dom';
 
 const ranked = (players: PlayerPublic[]) => [...players].sort((a, b) => b.score - a.score || a.slot - b.slot);
 
+const MEDALS = ['🥇', '🥈', '🥉'];
+
+export function podium(players: PlayerPublic[]): HTMLElement {
+  const top = ranked(players).slice(0, 3);
+  // Kolejność na podium: 2. – 1. – 3.
+  return h('div', { class: 'podium' }, [1, 0, 2].filter((i) => top[i]).map((i) =>
+    h('div', { class: `step s${i + 1}` }, h('div', { class: 'medal' }, MEDALS[i]), chip(top[i]), h('strong', { class: 'points' }, `${top[i].score} pkt`))));
+}
+
+export function confetti(): HTMLElement {
+  return h('div', { class: 'confetti', 'aria-hidden': 'true' }, Array.from({ length: 40 }, (_, i) =>
+    h('i', { class: `c${i % 15}`, style: `left:${(i * 37) % 100}%;animation-delay:${(i % 10) * 0.15}s;animation-duration:${2.4 + (i % 5) * 0.3}s` })));
+}
+
 export function rankingList(players: PlayerPublic[]): HTMLElement {
   return h('ol', { class: 'ranking' }, ranked(players).map((p, i) =>
     h('li', {}, h('span', { class: 'place' }, `${i + 1}.`), chip(p), h('strong', { class: 'points' }, p.score))));

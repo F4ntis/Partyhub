@@ -94,6 +94,10 @@ export interface GameDef {
   id: GameId;
   name: string;
   blurb: string;
+  icon: string;
+  /** Kolor przewodni (klasa .g-*). */
+  theme: string;
+  rules: string[];
   minPlayers: number;
   defaultRounds: number;
   defaultCategories: string[];

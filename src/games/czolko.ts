@@ -113,12 +113,17 @@ class Czolko extends BasePlugin<Pub, Priv> {
 
 function view(): GameView {
   const el = h('div', { class: 'stack' });
+  let buzzed = 0;
   return {
     el,
     update(ctx) {
       const pub = ctx.state.gamePublic as Pub;
       const priv = ctx.priv as Priv;
       const mine = pub.guesserId === ctx.me;
+      if (mine && pub.stage === 'preload' && buzzed !== ctx.state.roundIndex) {
+        buzzed = ctx.state.roundIndex;
+        navigator.vibrate?.(200);
+      }
       keyed(el, [pub, priv, ctx.isHost], () => {
         const who = h('div', { class: 'center' }, 'Zgaduje: ', chip(playerOf(ctx.state, pub.guesserId)));
         if (pub.stage === 'preload') return [who, h('p', { class: 'big' }, mine ? 'Przygotuj się — Ty zgadujesz!' : 'Za chwilę zobaczysz hasło')];
@@ -137,7 +142,7 @@ function view(): GameView {
               ctx.isHost ? 'Pomiń (0 pkt)' : `Pomiń (${pub.votesSkip}/${pub.needed})`));
         return [
           who,
-          h('div', { class: 'card center' },
+          h('div', { class: `card center${mine ? ' guesser' : ''}` },
             h('div', { class: 'muted' }, priv.category ?? ''),
             h('div', { class: 'word' }, mine ? '❓' : (priv.word ?? '…')),
             h('p', { class: 'muted' }, mine ? 'Zadawaj pytania i zgaduj na głos.' : 'Podpowiadaj, ale nie mów hasła!')),
@@ -153,9 +158,12 @@ export const czolko: GameDef = {
   id: 'czolko',
   name: 'Czołko',
   blurb: 'Jeden zgaduje, reszta widzi hasło i pomaga.',
+  icon: '🙈',
+  theme: 'g-violet',
+  rules: ['Jedna osoba zgaduje i nie widzi hasła.', 'Reszta podpowiada — bez wypowiadania hasła.', 'Za każde odgadnięte hasło +1 pkt. Tura trwa 60 s.'],
   minPlayers: 2,
   defaultRounds: 1,
-  defaultCategories: ['gry', 'filmy', 'jedzenie', 'codzienne'],
+  defaultCategories: ['gry', 'filmy', 'jedzenie', 'codzienne', 'zwierzeta', 'sport', 'miejsca', 'zawody'],
   load: (s) => loadWords(s.selectedCategories),
   create: () => new Czolko(),
   view

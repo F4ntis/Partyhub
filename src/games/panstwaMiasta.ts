@@ -202,7 +202,12 @@ function view(): GameView {
           el.dataset.key = '';
           const stop = h('button', { class: 'primary', type: 'button', disabled: true }, 'STOP');
           const banner = h('p', { class: 'center warn', 'data-role': 'stopper' });
-          const check = () => (stop.disabled = values().some((v) => !v.trim()) || !banner.hasAttribute('data-free'));
+          const progress = h('p', { class: 'center muted' });
+          const check = () => {
+            const filled = values().filter((v) => v.trim()).length;
+            progress.textContent = `Wypełnione: ${filled}/${inputs.length}`;
+            stop.disabled = filled < inputs.length || !banner.hasAttribute('data-free');
+          };
           inputs = pub.categories.map((c, i) =>
             textInput({ maxlength: 40, value: priv.answers[i] ?? '', 'aria-label': c, enterkeyhint: 'next', onInput: () => { dirty = true; check(); },
               onKeydown: (e: KeyboardEvent) => e.key === 'Enter' && inputs[i + 1]?.focus() }));
@@ -212,7 +217,7 @@ function view(): GameView {
           });
           banner.setAttribute('data-free', '');
           el.replaceChildren(letter, banner,
-            ...pub.categories.map((c, i) => h('label', { class: 'field' }, h('span', {}, c), inputs[i])), stop);
+            ...pub.categories.map((c, i) => h('label', { class: 'field' }, h('span', {}, c), inputs[i])), progress, stop);
           check();
           clearInterval(flusher);
           // Szkice co 400 ms, a tuż przed końcem czasu — częściej.
@@ -282,6 +287,9 @@ export const panstwaMiasta: GameDef = {
   id: 'panstwa-miasta',
   name: 'Państwa-Miasta',
   blurb: 'Litera, kategorie i wyścig z czasem.',
+  icon: '🌍',
+  theme: 'g-teal',
+  rules: ['Wypełnij kategorie słowami na wylosowaną literę.', 'Po wypełnieniu wszystkich możesz wcisnąć STOP — zostaje 10 s.', 'Unikalne 10 pkt, powtórzone 5, jedyne w kategorii 15.'],
   minPlayers: 2,
   defaultRounds: 3,
   defaultCategories: ['Państwo', 'Miasto', 'Imię', 'Zwierzę', 'Roślina', 'Rzecz'],

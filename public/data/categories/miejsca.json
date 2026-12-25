@@ -1,0 +1,126 @@
+{
+  "id": "miejsca",
+  "name": "Miejsca",
+  "words": [
+    {
+      "word": "Szkoła",
+      "pair": "Uczelnia"
+    },
+    {
+      "word": "Szpital",
+      "pair": "Przychodnia"
+    },
+    {
+      "word": "Kino",
+      "pair": "Teatr"
+    },
+    {
+      "word": "Muzeum",
+      "pair": "Galeria sztuki"
+    },
+    {
+      "word": "Biblioteka",
+      "pair": "Księgarnia"
+    },
+    {
+      "word": "Restauracja",
+      "pair": "Bar mleczny"
+    },
+    {
+      "word": "Sklep",
+      "pair": "Targ"
+    },
+    {
+      "word": "Lotnisko",
+      "pair": "Dworzec"
+    },
+    {
+      "word": "Plaża",
+      "pair": "Basen"
+    },
+    {
+      "word": "Góry",
+      "pair": "Wyżyna"
+    },
+    {
+      "word": "Las",
+      "pair": "Park"
+    },
+    {
+      "word": "Pustynia",
+      "pair": "Step"
+    },
+    {
+      "word": "Zoo",
+      "pair": "Cyrk"
+    },
+    {
+      "word": "Kościół",
+      "pair": "Katedra"
+    },
+    {
+      "word": "Zamek",
+      "pair": "Pałac"
+    },
+    {
+      "word": "Stadion",
+      "pair": "Hala sportowa"
+    },
+    {
+      "word": "Apteka",
+      "pair": "Drogeria"
+    },
+    {
+      "word": "Bank",
+      "pair": "Kantor"
+    },
+    {
+      "word": "Poczta",
+      "pair": "Paczkomat"
+    },
+    {
+      "word": "Hotel",
+      "pair": "Schronisko"
+    },
+    {
+      "word": "Kemping",
+      "pair": "Ogródek działkowy"
+    },
+    {
+      "word": "Stacja benzynowa",
+      "pair": "Myjnia"
+    },
+    {
+      "word": "Więzienie",
+      "pair": "Komisariat"
+    },
+    {
+      "word": "Wesele",
+      "pair": "Studniówka"
+    },
+    {
+      "word": "Akademik",
+      "pair": "Internat"
+    },
+    {
+      "word": "Biuro",
+      "pair": "Coworking"
+    },
+    {
+      "word": "Piwnica",
+      "pair": "Strych"
+    },
+    {
+      "word": "Balkon",
+      "pair": "Taras"
+    },
+    {
+      "word": "Wyspa",
+      "pair": "Półwysep"
+    },
+    {
+      "word": "Jaskinia",
+      "pair": "Kopalnia"
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 # PartyHub PL
 
 Gry imprezowe online dla 2–15 osób: Czołko, Impostor, Państwa-Miasta, Bomba, Zgadnij z obrazka.
+
+Strona: https://f4ntis.github.io/Partyhub/
 Bez backendu — Host prowadzi pokój w swojej przeglądarce (WebRTC przez PeerJS).
 
 ## Publikacja na GitHub Pages

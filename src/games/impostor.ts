@@ -191,9 +191,12 @@ export const impostor: GameDef = {
   id: 'impostor',
   name: 'Impostor',
   blurb: 'Wszyscy znają hasło — poza impostorem.',
+  icon: '🕵️',
+  theme: 'g-red',
+  rules: ['Załoga zna hasło, impostor go nie zna.', 'Po kolei mówicie po jednej podpowiedzi.', 'Potem tajne głosowanie. Złapany impostor = +10 pkt, ukryty = +15 pkt dla niego.'],
   minPlayers: 3,
   defaultRounds: 3,
-  defaultCategories: ['gry', 'filmy', 'jedzenie', 'codzienne'],
+  defaultCategories: ['gry', 'filmy', 'jedzenie', 'codzienne', 'zwierzeta', 'sport', 'miejsca', 'zawody'],
   load: (s) => loadWords(s.selectedCategories),
   create: () => new Impostor(),
   view

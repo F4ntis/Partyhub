@@ -121,6 +121,82 @@
     {
       "word": "Poker",
       "pair": "Blackjack"
+    },
+    {
+      "word": "Diablo",
+      "pair": "Path of Exile"
+    },
+    {
+      "word": "Overwatch",
+      "pair": "Team Fortress"
+    },
+    {
+      "word": "Far Cry",
+      "pair": "Just Cause"
+    },
+    {
+      "word": "Need for Speed",
+      "pair": "Forza"
+    },
+    {
+      "word": "Tekken",
+      "pair": "Mortal Kombat"
+    },
+    {
+      "word": "Resident Evil",
+      "pair": "Silent Hill"
+    },
+    {
+      "word": "Assassin's Creed",
+      "pair": "Prince of Persia"
+    },
+    {
+      "word": "Subway Surfers",
+      "pair": "Temple Run"
+    },
+    {
+      "word": "Candy Crush",
+      "pair": "Bejeweled"
+    },
+    {
+      "word": "Angry Birds",
+      "pair": "Cut the Rope"
+    },
+    {
+      "word": "Warcraft",
+      "pair": "StarCraft"
+    },
+    {
+      "word": "Kółko i krzyżyk",
+      "pair": "Statki"
+    },
+    {
+      "word": "Jenga",
+      "pair": "Bierki"
+    },
+    {
+      "word": "Twister",
+      "pair": "Kalambury"
+    },
+    {
+      "word": "Domino",
+      "pair": "Mahjong"
+    },
+    {
+      "word": "Chińczyk",
+      "pair": "Grzybobranie"
+    },
+    {
+      "word": "Osadnicy z Catanu",
+      "pair": "Carcassonne"
+    },
+    {
+      "word": "Dixit",
+      "pair": "Tajniacy"
+    },
+    {
+      "word": "Kingdom Come",
+      "pair": "Mount and Blade"
     }
   ]
 }

@@ -1,12 +1,14 @@
 import { normalizePL } from '../core/normalize';
 import { chip, h, keyed, textInput } from '../ui/dom';
+import { createDictionary, type Dictionary } from './slownik';
 import { BasePlugin, dataUrl, fetchJson, playerOf, shuffle, type GameDef, type GameView, type ViewContext } from './common';
 
 // Spec podaje 100 ms, ale 10 pakietów/s + wysłanie słowa przekracza limit 12/s. 120 ms zostawia zapas.
 const TYPING_THROTTLE_MS = 120;
 
 interface Pool {
-  words: string[];
+  words: string;
+  rules: string;
   subs: Record<'2' | '3', Record<string, number>>;
 }
 interface Pub {
@@ -23,7 +25,7 @@ interface Pub {
 
 class Bomba extends BasePlugin<Pub, null> {
   id = 'bomba-jklm' as const;
-  private words = new Set<string>();
+  private words!: Dictionary;
   private subs: string[] = [];
   private used = new Set<string>();
   private lives = new Map<string, number>();
@@ -41,8 +43,8 @@ class Bomba extends BasePlugin<Pub, null> {
   private norm = (s: string) => normalizePL(s, this.settings.bombAllowNoDiacritics);
 
   protected setup(pool: unknown): void {
-    const { words, subs } = pool as Pool;
-    this.words = new Set(words.map(this.norm));
+    const { words, rules, subs } = pool as Pool;
+    this.words = createDictionary(words, rules, this.norm);
     const lengths = this.settings.selectedCategories.filter((c): c is '2' | '3' => c === '2' || c === '3');
     this.subs = [...new Set((lengths.length ? lengths : (['2'] as const)).flatMap((l) => Object.keys(subs[l] ?? {})).map(this.norm))];
     if (!this.subs.length) throw new Error('Brak podciągów dla wybranej długości.');
@@ -170,6 +172,12 @@ class Bomba extends BasePlugin<Pub, null> {
   }
 }
 
+/** Wyróżnia wymagane litery w wpisywanym słowie. */
+function marked(text: string, sub: string): (Node | string)[] {
+  const at = sub ? text.toLocaleLowerCase('pl-PL').indexOf(sub) : -1;
+  return at < 0 ? [text] : [text.slice(0, at), h('mark', {}, text.slice(at, at + sub.length)), text.slice(at + sub.length)];
+}
+
 function view(): GameView {
   const top = h('div', { class: 'stack' });
   const input = textInput({ maxlength: 40, placeholder: 'Wpisz słowo…', 'aria-label': 'Słowo' });
@@ -209,7 +217,10 @@ function view(): GameView {
         clearTimeout(pending);
         pending = 0;
         input.value = '';
-        if (myTurn) input.focus();
+        if (myTurn) {
+          input.focus();
+          navigator.vibrate?.(200);
+        }
       }
       keyed(top, [pub, myTurn], () => {
         const lives = h('div', { class: 'grid' }, pub.lives.map(([id, n]) =>
@@ -221,9 +232,10 @@ function view(): GameView {
             h('ol', { class: 'list' }, pub.ranking.map((id) => h('li', {}, chip(playerOf(ctx.state, id)))))];
         }
         return [
-          h('div', { class: 'center' }, myTurn ? h('strong', {}, 'Twoja kolej!') : ['Teraz: ', chip(playerOf(ctx.state, pub.activeId))]),
+          h('div', { class: 'center' }, myTurn ? h('div', { class: 'your-turn' }, '🔥 Twoja kolej!') : ['Teraz: ', chip(playerOf(ctx.state, pub.activeId))]),
+          h('div', { class: 'bomb', 'aria-hidden': 'true' }, '💣'),
           h('div', { class: 'letter' }, pub.sub.toLocaleUpperCase('pl-PL')),
-          !myTurn && h('p', { class: 'center typing' }, pub.typing || '…'),
+          !myTurn && h('p', { class: 'center typing' }, pub.typing ? marked(pub.typing, pub.sub) : '…'),
           pub.reject && h('p', { class: 'center warn' }, `✖ ${pub.reject.reason}`),
           h('p', { class: 'center muted' }, pub.lastWord ? `Ostatnie słowo: ${pub.lastWord}` : '', pub.explosions ? ` · wybuchy: ${pub.explosions}` : ''),
           lives
@@ -238,13 +250,24 @@ export const bomba: GameDef = {
   id: 'bomba-jklm',
   name: 'Bomba',
   blurb: 'Wpisz słowo z podanymi literami, zanim wybuchnie.',
+  icon: '💣',
+  theme: 'g-orange',
+  rules: ['Wpisz słowo zawierające podane litery.', 'Odmiany też się liczą (np. był, myłem, psami).', 'Nie zdążysz — tracisz serce. Wygrywa ostatni.'],
   minPlayers: 2,
   defaultRounds: 1,
   defaultCategories: ['2'],
   load: async () => {
-    const [res, subs] = await Promise.all([fetch(dataUrl('bomb/slownik_pl.txt')), fetchJson<Pool['subs']>('bomb/podciagi_pl.json')]);
-    if (!res.ok) throw new Error('Brak słownika.');
-    return { words: (await res.text()).split(/\r?\n/).filter(Boolean), subs } satisfies Pool;
+    const text = async (path: string) => {
+      const res = await fetch(dataUrl(path));
+      if (!res.ok) throw new Error('Brak słownika.');
+      return res.text();
+    };
+    const [words, rules, subs] = await Promise.all([
+      text('bomb/slownik_pl.txt'),
+      text('bomb/reguly_pl.txt'),
+      fetchJson<Pool['subs']>('bomb/podciagi_pl.json')
+    ]);
+    return { words, rules, subs } satisfies Pool;
   },
   create: () => new Bomba(),
   view

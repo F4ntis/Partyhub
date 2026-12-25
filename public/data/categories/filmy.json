@@ -121,6 +121,74 @@
     {
       "word": "Squid Game",
       "pair": "Igrzyska śmierci"
+    },
+    {
+      "word": "Znachor",
+      "pair": "Chłopi"
+    },
+    {
+      "word": "Sami swoi",
+      "pair": "Nie ma mocnych"
+    },
+    {
+      "word": "Dzień świra",
+      "pair": "Chłopaki nie płaczą"
+    },
+    {
+      "word": "Avatar",
+      "pair": "Diuna"
+    },
+    {
+      "word": "Gladiator",
+      "pair": "Troja"
+    },
+    {
+      "word": "Szeregowiec Ryan",
+      "pair": "Dunkierka"
+    },
+    {
+      "word": "Interstellar",
+      "pair": "Grawitacja"
+    },
+    {
+      "word": "Zmierzch",
+      "pair": "Pamiętniki wampirów"
+    },
+    {
+      "word": "Sherlock",
+      "pair": "Doktor House"
+    },
+    {
+      "word": "Dom z papieru",
+      "pair": "Skazany na śmierć"
+    },
+    {
+      "word": "Simpsonowie",
+      "pair": "Głowa rodziny"
+    },
+    {
+      "word": "Smerfy",
+      "pair": "Gumisie"
+    },
+    {
+      "word": "Bolek i Lolek",
+      "pair": "Reksio"
+    },
+    {
+      "word": "Epoka lodowcowa",
+      "pair": "Dinozaur"
+    },
+    {
+      "word": "Gdzie jest Nemo",
+      "pair": "Rybki z ferajny"
+    },
+    {
+      "word": "Minionki",
+      "pair": "Pingwiny z Madagaskaru"
+    },
+    {
+      "word": "The Office",
+      "pair": "Brooklyn 9-9"
     }
   ]
 }

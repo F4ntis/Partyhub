@@ -19,6 +19,26 @@
       "id": "codzienne",
       "name": "Codzienne",
       "file": "categories/codzienne.json"
+    },
+    {
+      "id": "zwierzeta",
+      "name": "Zwierzęta",
+      "file": "categories/zwierzeta.json"
+    },
+    {
+      "id": "sport",
+      "name": "Sport",
+      "file": "categories/sport.json"
+    },
+    {
+      "id": "miejsca",
+      "name": "Miejsca",
+      "file": "categories/miejsca.json"
+    },
+    {
+      "id": "zawody",
+      "name": "Zawody",
+      "file": "categories/zawody.json"
     }
   ]
 }

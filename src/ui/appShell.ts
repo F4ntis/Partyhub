@@ -8,13 +8,14 @@ import { GAMES } from '../games';
 import { h, keyed, textInput } from './dom';
 import { errorScreen } from './errors';
 import { lobbyView } from './lobby';
-import { rankingList, scoreboard } from './scoreboard';
+import { confetti, podium, rankingList, scoreboard } from './scoreboard';
 
 export function startApp(root: HTMLElement): void {
   let session: Session | null = null;
   let host: { room: RoomHost; peer: HostPeer } | null = null;
   let screen = '';
   let frame = 0;
+  let known = new Set<string>();
   let lobby: ReturnType<typeof lobbyView> | null = null;
   let game: { view: GameView; board: ReturnType<typeof scoreboard>; head: HTMLElement; timer: HTMLElement; banner: HTMLElement } | null = null;
 
@@ -91,8 +92,12 @@ export function startApp(root: HTMLElement): void {
       if (needNick()) join(c);
     });
     return h('main', { class: 'page narrow stack' },
-      h('h1', { class: 'center' }, '🎉 PartyHub'),
-      h('p', { class: 'center muted' }, 'Gry imprezowe dla 2–15 osób. Bez kont i instalowania.'),
+      h('header', { class: 'hero' },
+        h('img', { src: `${import.meta.env.BASE_URL}icon.svg`, alt: '', width: 96, height: 96 }),
+        h('h1', {}, 'PartyHub'),
+        h('p', {}, 'Gry imprezowe dla 2–15 osób. Bez kont i instalowania.')),
+      h('div', { class: 'game-strip' }, Object.values(GAMES).map((g) =>
+        h('span', { class: `tag ${g.theme}` }, `${g.icon} ${g.name}`))),
       h('section', { class: 'card stack' }, h('label', { class: 'field' }, h('span', {}, 'Twój nick'), nick), joinForm),
       h('section', { class: 'card stack' }, h('label', { class: 'field' }, h('span', {}, 'Hasło do nowego pokoju'), password), create),
       h('footer', { class: 'muted center' }, 'Słownik: dictionary-pl (sjp.pl), licencje GPL-3.0 / LGPL-3.0 / MPL-2.0 · Font: Nunito (OFL)'));
@@ -161,6 +166,9 @@ export function startApp(root: HTMLElement): void {
 
     if (state.phase === 'lobby') {
       replaceRoute(`#/lobby?code=${s.roomCode}`);
+      const joined = state.players.filter((p) => screen === 'lobby' && !known.has(p.id));
+      if (joined.length) notify(`${joined.map((p) => p.nick).join(', ')} dołącza do pokoju 👋`);
+      known = new Set(state.players.map((p) => p.id));
       show('lobby', () => (lobby = lobbyView(s)).el);
       lobby!.update(state);
       return;
@@ -171,7 +179,9 @@ export function startApp(root: HTMLElement): void {
     if (state.phase === 'scoreboard') {
       screen = '';
       show('final', () => h('main', { class: 'page narrow stack' },
+        confetti(),
         h('h1', { class: 'center' }, '🏆 Wyniki'),
+        podium(state.players),
         h('section', { class: 'card' }, rankingList(state.players)),
         s.isHost
           ? h('div', { class: 'row' },
@@ -187,25 +197,43 @@ export function startApp(root: HTMLElement): void {
       const head = h('div');
       const timer = h('div', { class: 'timer', 'aria-label': 'Pozostały czas' });
       const banner = h('div', { class: 'banner', hidden: !s.isHost }, 'Nie minimalizuj karty podczas gry');
+      const fill = h('i');
+      const bar = h('div', { class: 'timebar', 'aria-hidden': 'true' }, fill);
+      let stageKey = '';
+      let total = 1;
       game = { view, board, head, timer, banner };
       const tickTimer = () => {
         const ms = s.remainingMs();
         const hidden = id === 'bomba-jklm' && s.state?.phase === 'playing';
         const text = hidden ? '💣' : String(Math.ceil(ms / 1000));
         if (timer.textContent !== text) timer.textContent = text;
+        const key = `${s.state?.roundId}:${(s.state?.gamePublic as { stage?: string } | null)?.stage}`;
+        if (key !== stageKey) {
+          stageKey = key;
+          total = 1;
+        }
+        total = Math.max(total, ms);
+        const urgent = !hidden && ms > 0 && ms < 5500 && s.state?.phase !== 'preload' && s.state?.phase !== 'reveal';
+        timer.classList.toggle('urgent', urgent);
+        bar.classList.toggle('urgent', urgent);
+        bar.classList.toggle('unknown', hidden);
+        fill.style.transform = `scaleX(${hidden ? 1 : ms / total})`;
         frame = requestAnimationFrame(tickTimer);
       };
       frame = requestAnimationFrame(tickTimer);
-      return h('div', { class: 'play' },
-        h('header', { class: 'topbar' }, head, timer),
+      const def = GAMES[id];
+      return h('div', { class: `play ${def.theme}` },
+        h('header', { class: 'topbar' }, head, timer, bar),
         banner,
-        h('main', { class: 'page' }, view.el),
+        h('main', { class: 'page stack' },
+          view.el,
+          h('details', { class: 'card rules' }, h('summary', {}, 'Jak grać?'), h('ul', {}, def.rules.map((r) => h('li', {}, r))))),
         board.el);
     });
 
     const g = game!;
     keyed(g.head, [state.roundIndex, state.totalRounds], () => [
-      h('strong', {}, GAMES[id].name), h('div', { class: 'muted' }, `Runda ${state.roundIndex}/${state.totalRounds}`),
+      h('strong', {}, `${GAMES[id].icon} ${GAMES[id].name}`), h('div', { class: 'muted' }, `Runda ${state.roundIndex}/${state.totalRounds}`),
       s.isHost && h('button', { class: 'small', onClick: () => { if (confirm('Przerwać grę i wrócić do lobby?')) s.send({ type: 'BACK_TO_LOBBY' }); } }, 'Zakończ')
     ]);
     g.board.update(state.players, s.playerId);
