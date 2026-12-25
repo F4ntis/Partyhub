@@ -1,46 +1,38 @@
 #Owoce i warzywa|Jaki to owoc lub warzywo?
-0|Jabłko|🍎
-0|Banan|🍌
-0|Truskawka|🍓
-0|Pomidor|🍅
-0|Marchewka;Marchew|🥕
-0|Ziemniak;Kartofel;Pyra|🥔
-0|Arbuz|🍉
-0|Cytryna|🍋
-0|Winogrona;Winogrono|🍇
-0|Kukurydza|🌽
-0|Ogórek|🥒
-1|Ananas|🍍
-1|Gruszka|🍐
-1|Brzoskwinia;Nektarynka|🍑
-1|Wiśnia;Czereśnia;Wiśnie;Czereśnie|🍒
-1|Bakłażan;Oberżyna|🍆
-1|Brokuł;Brokuły|🥦
-1|Cebula|🧅
-1|Czosnek|🧄
-1|Awokado|🥑
-1|Kiwi|🥝
-1|Kokos|🥥
-1|Mango|🥭
-1|Dynia|🎃 Z niej robi się lampiony
-1|Malina;Maliny|Czerwony owoc z krzewu, ma w środku pustkę po zerwaniu
-1|Burak;Buraki|Czerwony korzeń, z którego robi się barszcz
-1|Rzodkiewka|Mała czerwona kulka z białym środkiem, ostra
-2|Por|Długie warzywo: biała łodyga i zielone liście o cebulowym smaku
-2|Rabarbar|Kwaśne różowe łodygi do kompotu i ciasta
-2|Agrest|Zielona, włochata jagoda z kolczastego krzaka
-2|Porzeczka;Porzeczki|Drobne grona, czarne, czerwone lub białe
-2|Seler|Bulwa o mocnym zapachu, składnik włoszczyzny
-2|Pietruszka|Biały korzeń i natka do posypania zupy
-2|Kalafior|Białe różyczki, często podawane z bułką tartą
-2|Szparagi;Szparag|Wiosenne pędy, białe albo zielone
-2|Granat|Owoc pełen czerwonych pestek w osłonkach
-2|Figa|Słodki owoc z mnóstwem drobnych pesteczek, często suszony
-3|Kalarepa|Jasnozielona kula z liśćmi, smakuje jak głąb kapusty
-3|Pasternak|Wygląda jak biała marchew, ale pachnie inaczej niż pietruszka
-3|Karczoch|Jadalny pąk kwiatowy z łuskami i „sercem”
-3|Liczi|Chropowata czerwona skórka i biały, soczysty miąższ z pestką
-3|Pigwa;Pigwowiec|Twardy żółty owoc do herbaty i nalewki
-3|Aronia|Cierpkie, czarne jagody, często na sok
-3|Topinambur|Bulwa słonecznikowatej rośliny o orzechowym smaku
-3|Karambola|Tropikalny owoc, którego plastry są gwiazdkami
+0|Jabłko|00
+0|Banan|01
+0|Truskawka|02
+0|Pomidor|03
+0|Marchewka;Marchew|04
+0|Ogórek|05
+0|Cytryna|06
+0|Arbuz|07
+0|Ziemniak;Kartofel;Pyra|08
+0|Kukurydza|09
+1|Gruszka|10
+1|Bakłażan;Oberżyna|11
+1|Cebula|12
+1|Czosnek|13
+1|Awokado|14
+1|Kiwi|15
+1|Ananas|16
+1|Kokos|17
+1|Mango|18
+1|Papryka|19
+1|Śliwka|20
+1|Malina;Maliny|21
+1|Pieczarka;Grzyb|22
+2|Kapusta|23
+2|Cukinia|24
+2|Jeżyna;Jeżyny|25
+2|Melon;Kantalupa|26
+2|Seler|27
+2|Burak;Buraki|28
+2|Kalafior|29
+2|Granat|30
+2|Pistacja;Pistacje|31
+3|Imbir|32
+3|Papaja|33
+3|Kalarepa|34
+3|Liczi|35
+3|Fasola;Strąk fasoli|36

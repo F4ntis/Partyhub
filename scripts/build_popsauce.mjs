@@ -23,18 +23,18 @@ rmSync(`${root}public/data/popsauce`, { recursive: true, force: true });
 mkdirSync(`${root}public/data/popsauce`, { recursive: true });
 
 /** Nazwa pliku nie może zdradzać odpowiedzi. */
-function image(dir, key, svg) {
+function image(dir, key, svg, ext = 'svg') {
   const name = createHash('sha1').update(`pk:${dir}:${key}`).digest('hex').slice(0, 10);
   mkdirSync(`${imgRoot}/${dir}`, { recursive: true });
   // Bez width/height przeglądarka nie zna rozmiaru obrazka (naturalWidth = 0).
-  const sized = svg.replace(/<svg\b[^>]*>/, (tag) => {
+  const sized = ext !== 'svg' ? svg : svg.replace(/<svg\b[^>]*>/, (tag) => {
     if (/\swidth=/.test(tag)) return tag;
     const [, , w, h] = /viewBox="([^"]+)"/.exec(tag)[1].split(/\s+/).map(Number);
     const k = 400 / w;
     return tag.replace('<svg', `<svg width="400" height="${Math.round(h * k)}"`);
   });
-  writeFileSync(`${imgRoot}/${dir}/${name}.svg`, sized);
-  return `images/${dir}/${name}.svg`;
+  writeFileSync(`${imgRoot}/${dir}/${name}.${ext}`, sized);
+  return `images/${dir}/${name}.${ext}`;
 }
 function pack(id, name, items) {
   writeFileSync(`${root}public/data/popsauce/${id}.json`, JSON.stringify({ id, items }));
@@ -150,6 +150,19 @@ pack('pokemony', 'Pokémony', POKE.flatMap((ids, level) => ids.map((id) => item(
 
 // --- Zagadki tekstowe i emoji ---
 const own = { license: 'CC0', author: 'Pyknijmy', sourceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/' };
+// Źródło obrazka dla zagadki (poza owocami): przeglądarka pobiera go w trakcie gry, a opis zostaje jako zapas.
+const TV = {
+  seriale: ['Gra o tron=Game of Thrones', 'Stranger Things', 'Breaking Bad', 'Squid Game', 'Przyjaciele=Friends', 'Dom z papieru=Money Heist', 'Wednesday', 'The Office', 'The Walking Dead', 'Sherlock', 'Czarnobyl=Chernobyl', 'Wiedźmin=The Witcher', 'Dr House=House', 'Jak poznałem waszą matkę=How I Met Your Mother', 'Teoria wielkiego podrywu=The Big Bang Theory', '1670', 'Narcos', 'Peaky Blinders', 'Dark', 'Czarne lustro=Black Mirror', 'Lost', 'Skazany na śmierć=Prison Break', 'Twin Peaks', 'Severance'],
+  kreskowki: ['SpongeBob Kanciastoporty=SpongeBob SquarePants', 'Tom i Jerry=The Tom and Jerry Show', 'Scooby-Doo=Scooby-Doo, Where Are You!', 'Smerfy=The Smurfs', 'Świnka Peppa=Peppa Pig', 'Psi Patrol=PAW Patrol', 'Simpsonowie=The Simpsons', 'Pingwiny z Madagaskaru=The Penguins of Madagascar', 'Phineas i Ferb=Phineas and Ferb', 'Pora na przygodę=Adventure Time', 'Atomówki=The Powerpuff Girls', 'Johnny Bravo', "Laboratorium Dextera=Dexter's Laboratory", 'Wodogrzmoty Małe=Gravity Falls', 'Rick i Morty=Rick and Morty', 'Kaczor Donald=DuckTales', 'Wojownicze Żółwie Ninja=Teenage Mutant Ninja Turtles', 'Chojrak tchórzliwy pies=Courage the Cowardly Dog', 'Niesamowity świat Gumballa=The Amazing World of Gumball', 'Steven Universe', 'Ed Edd i Eddy=Ed, Edd n Eddy', 'Muminki=Moomin']
+};
+const STEAM = { 'Counter-Strike': 730, 'Wiedźmin 3': 292030, 'Grand Theft Auto': 271590, 'Cyberpunk 2077': 1091500, 'Red Dead Redemption 2': 1174180, 'Elden Ring': 1245620, 'Skyrim': 489830, 'Stardew Valley': 413150, 'Portal': 620, 'Half-Life': 70, 'Dying Light': 239140, 'Gothic': 65540, 'This War of Mine': 282070, 'Hollow Knight': 367520, 'Terraria': 105600, 'Fall Guys': 1097150, 'Hades': 1145360, 'Dota 2': 570, 'Disco Elysium': 632470, 'Celeste': 504230, 'Outer Wilds': 753640, 'Factorio': 427520, 'Frostpunk': 323190, 'Rocket League': 252950, 'Among Us': 945360, 'The Sims': 1222670 };
+function picture(id, answer) {
+  if (id === 'gry_komputerowe' && STEAM[answer]) {
+    return { remote: `steam:${STEAM[answer]}`, license: '© twórcy gry', author: 'Steam', sourceUrl: `https://store.steampowered.com/app/${STEAM[answer]}/` };
+  }
+  const found = TV[id]?.map((e) => e.split('=')).find(([pl]) => pl === answer);
+  return found ? { remote: `tv:${found[1] ?? found[0]}`, license: 'CC BY-SA', author: 'TVmaze', sourceUrl: 'https://www.tvmaze.com/' } : {};
+}
 const ORDER = ['filmy_animowane', 'kreskowki', 'seriale', 'gry_komputerowe', 'gry_planszowe', 'komiksy', 'superbohaterowie', 'internet_memy', 'sport', 'owoce_warzywa'];
 for (const id of ORDER) {
   const [head, ...lines] = readFileSync(`${root}scripts/popsauce/${id}.txt`, 'utf8').trim().split('\n');
@@ -159,7 +172,14 @@ for (const id of ORDER) {
     const [answer, ...aliases] = answers.split(';');
     if (!answer || !text || !(level >= 0 && level <= 3)) throw new Error(`${id}: ${line}`);
     if (text.toLocaleLowerCase('pl-PL').includes(answer.toLocaleLowerCase('pl-PL'))) console.warn('podpowiedź zdradza:', id, answer);
-    return item(answer, aliases, Number(level), { type: 'quote', question, text, ...own });
+    if (id === 'owoce_warzywa') {
+      const data = readFileSync(`${root}scripts/popsauce/foto/${text}.webp`);
+      return item(answer, aliases, Number(level), {
+        type: 'image', question, file: image('owoce', text, data, 'webp'),
+        license: 'CC BY-SA 4.0 (przycięte na białym tle)', author: 'Fruits-360, Mihai Oltean', sourceUrl: 'https://github.com/fruits-360/fruits-360-original-size'
+      });
+    }
+    return item(answer, aliases, Number(level), { type: 'quote', question, text, ...own, ...picture(id, answer) });
   }));
 }
 

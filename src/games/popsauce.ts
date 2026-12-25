@@ -14,6 +14,7 @@ interface Item {
   pack?: string;
   level?: number;
   pokemon?: number;
+  remote?: string;
   file?: string;
   text?: string;
   question?: string;
@@ -148,11 +149,11 @@ class PopSauce extends BasePlugin<Pub, Priv> {
   }
 
   getPublicView(): Pub {
-    const { file, pokemon, question, answer, license, author, sourceUrl, hint } = this.item;
+    const { file, pokemon, remote, question, answer, license, author, sourceUrl, hint } = this.item;
     const waiting = this.present().filter((id) => !this.solved.some(([s]) => s === id));
     return {
       stage: this.phase as Pub['stage'],
-      file: pokemon ? `pokemon:${pokemon}` : (file ?? null),
+      file: pokemon ? `pokemon:${pokemon}` : (file ?? remote ?? null),
       quote: this.item.type === 'quote' ? { text: this.item.text!, question: question! } : null,
       question: question ?? null,
       target: this.settings.popsauceTarget,
@@ -171,12 +172,31 @@ class PopSauce extends BasePlugin<Pub, Priv> {
 }
 
 /** Host przesyła tylko ścieżkę; przyjmujemy wyłącznie lokalne pliki z data/images. */
-const safeImage = (file: string): string | null => {
+/** Zamienia opis obrazka na adres. Dozwolone są tylko znane źródła; null = pokaż sam opis. */
+async function imageUrl(file: string): Promise<string | null> {
   const poke = /^pokemon:(\d{1,4})$/.exec(file);
-  // Jedyny zewnętrzny adres: publiczne repozytorium PokeAPI (numer wstawiamy sami).
   if (poke) return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${poke[1]}.png`;
+  const steam = /^steam:(\d{1,8})$/.exec(file);
+  // „library_hero” to grafika bez tytułu gry.
+  if (steam) return `https://cdn.cloudflare.steamstatic.com/steam/apps/${steam[1]}/library_hero.jpg`;
+  if (file.startsWith('tv:')) {
+    try {
+      const get = async (path: string) => {
+        const res = await fetch(`https://api.tvmaze.com/${path}`, { signal: AbortSignal.timeout(3500) });
+        if (!res.ok) throw new Error(String(res.status));
+        return res.json();
+      };
+      const show = (await get(`singlesearch/shows?q=${encodeURIComponent(file.slice(3))}`)) as { id: number };
+      const images = (await get(`shows/${Number(show.id)}/images`)) as { type: string | null; resolutions?: { original?: { url?: string } } }[];
+      // Tylko tła: plakaty mają na sobie tytuł.
+      const url = images.find((i) => i.type === 'background')?.resolutions?.original?.url;
+      return url && url.startsWith('https://static.tvmaze.com/') ? url : null;
+    } catch {
+      return null;
+    }
+  }
   return /^images\/[\w-]+\/[\w-]+\.(webp|svg)$/.test(file) ? dataUrl(file) : null;
-};
+}
 
 function view(): GameView {
   const img = h('img', { class: 'quiz-img', alt: 'Zagadka obrazkowa' });
@@ -207,20 +227,30 @@ function view(): GameView {
       if (loaded !== round) {
         loaded = round;
         input.value = '';
-        const src = pub.file ? safeImage(pub.file) : null;
-        img.hidden = !src;
         quote.hidden = !pub.question;
         // Krótkie rebusy z emoji pokazujemy duże.
         const big = pub.quote && Array.from(pub.quote.text).length <= 14 ? 'huge' : '';
-        quote.replaceChildren(...(pub.question ? [h('figcaption', { class: 'muted' }, pub.question)] : []),
-          ...(pub.quote ? [h('blockquote', { class: big }, pub.quote.text)] : []));
-        if (!src) ctx.imageReady(round);
+        const text = pub.quote ? h('blockquote', { class: big }, pub.quote.text) : null;
+        quote.replaceChildren(...(pub.question ? [h('figcaption', { class: 'muted' }, pub.question)] : []), ...(text ? [text] : []));
+        img.hidden = true;
+        img.removeAttribute('src');
+        if (!pub.file) ctx.imageReady(round);
         else {
-          img.src = src;
-          void img.decode().then(
-            () => ctx.imageReady(round),
-            () => {} // Host i tak ruszy po 4 s.
-          );
+          // Dopóki obrazek się ładuje, nie pokazujemy opisu; wraca tylko, gdy obrazka brak.
+          if (text) text.hidden = true;
+          const fallback = () => {
+            if (loaded !== round) return;
+            img.hidden = true;
+            if (text) text.hidden = false;
+            ctx.imageReady(round);
+          };
+          void imageUrl(pub.file).then((src) => {
+            if (loaded !== round) return;
+            if (!src) return fallback();
+            img.src = src;
+            img.hidden = false;
+            void img.decode().then(() => loaded === round && ctx.imageReady(round), fallback);
+          });
         }
       }
       img.classList.toggle('veiled', pub.stage === 'preload');
@@ -262,7 +292,7 @@ export const popsauce: GameDef = {
   rules: ['Zgadnij, co jest na obrazku, rozwiąż rebus lub dokończ cytat.', 'Punkty za szybkość: 15, 10, 7, 4 — albo tylko pierwszy (+15).', 'W połowie czasu jest podpowiedź. Gdy wszyscy klikną „Pomiń”, leci następne.', 'Wygrywa się po dojściu do ustalonej liczby punktów.'],
   minPlayers: 1,
   defaultRounds: 10,
-  defaultCategories: ['flagi', 'marki', 'filmy_animowane', 'gry_komputerowe', 'internet_memy', 'owoce_warzywa'],
+  defaultCategories: ['flagi', 'panstwa', 'marki', 'pokemony', 'owoce_warzywa', 'seriale', 'kreskowki', 'gry_komputerowe'],
   load: async (s) => {
     const index = await fetchJson<PackIndex>('popsauce/index.json');
     const packs = index.packs.filter((p) => s.selectedCategories.includes(p.id));
