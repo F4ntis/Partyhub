@@ -1,0 +1,281 @@
+{
+ "id": "pl_youtube_twitch",
+ "name": "Polscy streamerzy i YouTube",
+ "words": [
+  {
+   "word": "Izak",
+   "subtag": "streamerzy",
+   "familyFriendly": true
+  },
+  {
+   "word": "xayoo",
+   "subtag": "streamerzy",
+   "familyFriendly": true
+  },
+  {
+   "word": "Ewron",
+   "subtag": "streamerzy",
+   "familyFriendly": true
+  },
+  {
+   "word": "Nitrozyniak",
+   "subtag": "streamerzy",
+   "familyFriendly": true
+  },
+  {
+   "word": "Multi",
+   "subtag": "streamerzy",
+   "familyFriendly": true
+  },
+  {
+   "word": "Mandzio",
+   "subtag": "streamerzy",
+   "familyFriendly": true
+  },
+  {
+   "word": "IsAmU",
+   "subtag": "streamerzy",
+   "familyFriendly": true
+  },
+  {
+   "word": "Remsua",
+   "subtag": "streamerzy",
+   "familyFriendly": true
+  },
+  {
+   "word": "Kubir",
+   "subtag": "streamerzy",
+   "familyFriendly": true
+  },
+  {
+   "word": "Diables",
+   "subtag": "streamerzy",
+   "familyFriendly": true
+  },
+  {
+   "word": "Friz",
+   "subtag": "youtuberzy",
+   "familyFriendly": true
+  },
+  {
+   "word": "Blowek",
+   "subtag": "youtuberzy",
+   "familyFriendly": true
+  },
+  {
+   "word": "reZigiusz",
+   "subtag": "youtuberzy",
+   "familyFriendly": true
+  },
+  {
+   "word": "Wersow",
+   "subtag": "youtuberzy",
+   "familyFriendly": true
+  },
+  {
+   "word": "SciFun",
+   "subtag": "youtuberzy",
+   "familyFriendly": true
+  },
+  {
+   "word": "Nauka. To Lubię",
+   "subtag": "youtuberzy",
+   "familyFriendly": true
+  },
+  {
+   "word": "Abstrachuje",
+   "subtag": "youtuberzy",
+   "familyFriendly": true
+  },
+  {
+   "word": "Książulo",
+   "subtag": "youtuberzy",
+   "familyFriendly": true
+  },
+  {
+   "word": "Krzysztof Stanowski",
+   "subtag": "youtuberzy",
+   "familyFriendly": true
+  },
+  {
+   "word": "Cezik",
+   "subtag": "youtuberzy",
+   "familyFriendly": true
+  },
+  {
+   "word": "Rock Alone",
+   "subtag": "youtuberzy",
+   "familyFriendly": true
+  },
+  {
+   "word": "Kuba Klawiter",
+   "subtag": "youtuberzy",
+   "familyFriendly": true
+  },
+  {
+   "word": "Czarek Czaruje",
+   "subtag": "youtuberzy",
+   "familyFriendly": true
+  },
+  {
+   "word": "Tomasz Rożek",
+   "subtag": "youtuberzy",
+   "familyFriendly": true
+  },
+  {
+   "word": "Mietczyński",
+   "subtag": "youtuberzy",
+   "familyFriendly": true
+  },
+  {
+   "word": "Ekipa",
+   "subtag": "ekipy_i_projekty",
+   "familyFriendly": true
+  },
+  {
+   "word": "Genzie",
+   "subtag": "ekipy_i_projekty",
+   "familyFriendly": true
+  },
+  {
+   "word": "Kanał Sportowy",
+   "subtag": "ekipy_i_projekty",
+   "familyFriendly": true
+  },
+  {
+   "word": "Kanał Zero",
+   "subtag": "ekipy_i_projekty",
+   "familyFriendly": true
+  },
+  {
+   "word": "20 m² Łukasza",
+   "subtag": "ekipy_i_projekty",
+   "familyFriendly": true
+  },
+  {
+   "word": "Matura to Bzdura",
+   "subtag": "ekipy_i_projekty",
+   "familyFriendly": true
+  },
+  {
+   "word": "5 Sposobów na",
+   "subtag": "ekipy_i_projekty",
+   "familyFriendly": true
+  },
+  {
+   "word": "Lekko Stronniczy",
+   "subtag": "ekipy_i_projekty",
+   "familyFriendly": true
+  },
+  {
+   "word": "Twitch Rivals",
+   "subtag": "eventy_i_swiat",
+   "familyFriendly": true
+  },
+  {
+   "word": "Donejt",
+   "subtag": "eventy_i_swiat",
+   "familyFriendly": true
+  },
+  {
+   "word": "Subathon",
+   "subtag": "eventy_i_swiat",
+   "familyFriendly": true
+  },
+  {
+   "word": "Vidcon",
+   "subtag": "eventy_i_swiat",
+   "familyFriendly": true
+  },
+  {
+   "word": "Drama na YouTubie",
+   "subtag": "eventy_i_swiat",
+   "familyFriendly": true
+  },
+  {
+   "word": "Współpraca reklamowa",
+   "subtag": "eventy_i_swiat",
+   "familyFriendly": true
+  },
+  {
+   "word": "Srebrny przycisk",
+   "subtag": "eventy_i_swiat",
+   "familyFriendly": true
+  },
+  {
+   "word": "Złoty przycisk",
+   "subtag": "eventy_i_swiat",
+   "familyFriendly": true
+  },
+  {
+   "word": "Ban na Twitchu",
+   "subtag": "eventy_i_swiat",
+   "familyFriendly": true
+  },
+  {
+   "word": "Czat na żywo",
+   "subtag": "eventy_i_swiat",
+   "familyFriendly": true
+  },
+  {
+   "word": "Clickbait",
+   "subtag": "eventy_i_swiat",
+   "familyFriendly": true
+  },
+  {
+   "word": "Miniaturka",
+   "subtag": "eventy_i_swiat",
+   "familyFriendly": true
+  },
+  {
+   "word": "Zostaw łapkę w górę",
+   "subtag": "cytaty_i_memy_yt",
+   "familyFriendly": true
+  },
+  {
+   "word": "Kliknij dzwoneczek",
+   "subtag": "cytaty_i_memy_yt",
+   "familyFriendly": true
+  },
+  {
+   "word": "Siema, tu wasz",
+   "subtag": "cytaty_i_memy_yt",
+   "familyFriendly": true
+  },
+  {
+   "word": "Link w opisie",
+   "subtag": "cytaty_i_memy_yt",
+   "familyFriendly": true
+  },
+  {
+   "word": "Kod rabatowy",
+   "subtag": "cytaty_i_memy_yt",
+   "familyFriendly": true
+  },
+  {
+   "word": "Unboxing",
+   "subtag": "cytaty_i_memy_yt",
+   "familyFriendly": true
+  },
+  {
+   "word": "Mukbang",
+   "subtag": "cytaty_i_memy_yt",
+   "familyFriendly": true
+  },
+  {
+   "word": "Storytime",
+   "subtag": "cytaty_i_memy_yt",
+   "familyFriendly": true
+  },
+  {
+   "word": "Q&A",
+   "subtag": "cytaty_i_memy_yt",
+   "familyFriendly": true
+  },
+  {
+   "word": "Reakcja na reakcję",
+   "subtag": "cytaty_i_memy_yt",
+   "familyFriendly": true
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "id": "gry_komputerowe",
+ "name": "Gry komputerowe",
+ "words": [
+  {
+   "word": "Minecraft",
+   "pair": "Terraria"
+  },
+  {
+   "word": "Wiedźmin",
+   "pair": "Skyrim"
+  },
+  {
+   "word": "Tetris",
+   "pair": "Puyo Puyo"
+  },
+  {
+   "word": "FIFA",
+   "pair": "eFootball"
+  },
+  {
+   "word": "Fortnite",
+   "pair": "PUBG"
+  },
+  {
+   "word": "The Sims",
+   "pair": "Animal Crossing"
+  },
+  {
+   "word": "Counter-Strike",
+   "pair": "Valorant"
+  },
+  {
+   "word": "League of Legends",
+   "pair": "Dota 2"
+  },
+  {
+   "word": "GTA",
+   "pair": "Mafia"
+  },
+  {
+   "word": "Among Us",
+   "pair": "Fall Guys"
+  },
+  {
+   "word": "Pokémon",
+   "pair": "Digimon"
+  },
+  {
+   "word": "Cyberpunk 2077",
+   "pair": "Deus Ex"
+  },
+  {
+   "word": "Rocket League",
+   "pair": "Brawlhalla"
+  },
+  {
+   "word": "Stardew Valley",
+   "pair": "Harvest Moon"
+  },
+  {
+   "word": "Portal",
+   "pair": "Half-Life"
+  },
+  {
+   "word": "Elden Ring",
+   "pair": "Dark Souls"
+  },
+  {
+   "word": "Roblox",
+   "pair": "Garry's Mod"
+  },
+  {
+   "word": "Heroes III",
+   "pair": "Cywilizacja"
+  },
+  {
+   "word": "Gwint",
+   "pair": "Hearthstone"
+  },
+  {
+   "word": "Clash Royale",
+   "pair": "Brawl Stars"
+  },
+  {
+   "word": "Saper",
+   "pair": "Pasjans"
+  },
+  {
+   "word": "Diablo",
+   "pair": "Path of Exile"
+  },
+  {
+   "word": "Overwatch",
+   "pair": "Team Fortress"
+  },
+  {
+   "word": "Need for Speed",
+   "pair": "Forza"
+  },
+  {
+   "word": "Tekken",
+   "pair": "Mortal Kombat"
+  },
+  {
+   "word": "Resident Evil",
+   "pair": "Silent Hill"
+  },
+  {
+   "word": "Assassin's Creed",
+   "pair": "Prince of Persia"
+  },
+  {
+   "word": "Subway Surfers",
+   "pair": "Temple Run"
+  },
+  {
+   "word": "Candy Crush",
+   "pair": "Bejeweled"
+  },
+  {
+   "word": "Angry Birds",
+   "pair": "Cut the Rope"
+  },
+  {
+   "word": "Warcraft",
+   "pair": "StarCraft"
+  },
+  {
+   "word": "Kingdom Come",
+   "pair": "Mount and Blade"
+  },
+  {
+   "word": "Dying Light",
+   "pair": "Dead Island"
+  },
+  {
+   "word": "This War of Mine",
+   "pair": "Frostpunk"
+  }
+ ]
+}

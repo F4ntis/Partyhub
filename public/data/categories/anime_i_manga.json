@@ -1,0 +1,110 @@
+{
+ "id": "anime_i_manga",
+ "name": "Anime i manga",
+ "words": [
+  {
+   "word": "Naruto",
+   "pair": "Boruto"
+  },
+  {
+   "word": "Dragon Ball",
+   "pair": "Saint Seiya"
+  },
+  {
+   "word": "One Piece",
+   "pair": "Fairy Tail"
+  },
+  {
+   "word": "Bleach",
+   "pair": "Soul Eater"
+  },
+  {
+   "word": "Atak Tytanów",
+   "pair": "Tokyo Ghoul"
+  },
+  {
+   "word": "Death Note",
+   "pair": "Code Geass"
+  },
+  {
+   "word": "Czarodziejka z Księżyca",
+   "pair": "Sakura łowczyni kart"
+  },
+  {
+   "word": "Pokémon",
+   "pair": "Yu-Gi-Oh!"
+  },
+  {
+   "word": "My Hero Academia",
+   "pair": "One Punch Man"
+  },
+  {
+   "word": "Demon Slayer",
+   "pair": "Jujutsu Kaisen"
+  },
+  {
+   "word": "Fullmetal Alchemist",
+   "pair": "Black Clover"
+  },
+  {
+   "word": "Hunter x Hunter",
+   "pair": "Yu Yu Hakusho"
+  },
+  {
+   "word": "Spirited Away",
+   "pair": "Mój sąsiad Totoro"
+  },
+  {
+   "word": "Sword Art Online",
+   "pair": "Log Horizon"
+  },
+  {
+   "word": "Spy x Family",
+   "pair": "Kaguya-sama"
+  },
+  {
+   "word": "Haikyu!!",
+   "pair": "Kuroko's Basket"
+  },
+  {
+   "word": "Kapitan Tsubasa",
+   "pair": "Blue Lock"
+  },
+  {
+   "word": "Pszczółka Maja",
+   "pair": "Muminki"
+  },
+  {
+   "word": "Neon Genesis Evangelion",
+   "pair": "Gurren Lagann"
+  },
+  {
+   "word": "Chainsaw Man",
+   "pair": "Hellsing"
+  },
+  {
+   "word": "Cowboy Bebop",
+   "pair": "Samurai Champloo"
+  },
+  {
+   "word": "JoJo's Bizarre Adventure",
+   "pair": "Baki"
+  },
+  {
+   "word": "Studio Ghibli",
+   "pair": "Toei Animation"
+  },
+  {
+   "word": "Ramen Ichiraku",
+   "pair": "Smoczy owoc"
+  },
+  {
+   "word": "Goku",
+   "pair": "Vegeta"
+  },
+  {
+   "word": "Pikachu",
+   "pair": "Eevee"
+  }
+ ]
+}

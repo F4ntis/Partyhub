@@ -1,6 +1,6 @@
 import { normalizePL } from '../core/normalize';
 import { chip, h, keyed, textInput } from '../ui/dom';
-import { BasePlugin, fetchJson, playerOf, shuffle, type GameDef, type GameView } from './common';
+import { BasePlugin, fetchJson, playerOf, points, shuffle, type GameDef, type GameView } from './common';
 
 const TIMES = { preload: 3000, playing: 90_000, stop: 10_000, voting: 45_000, reveal: 8000 };
 export const ALPHABET = 'AĄBCĆDEĘFGHIJKLŁMNŃOÓPQRSŚTUVWXYZŹŻ'.split('');
@@ -145,7 +145,7 @@ class PanstwaMiasta extends BasePlugin<Pub, Priv> {
         this.points.set(e.id, (this.points.get(e.id) ?? 0) + pts);
       }
     });
-    for (const [id, pts] of this.points) this.award(id, pts);
+    for (const [id, pts] of this.points) this.award(id, { points: pts });
     this.setPhase('reveal', TIMES.reveal);
   }
 
@@ -287,6 +287,7 @@ export const panstwaMiasta: GameDef = {
   id: 'panstwa-miasta',
   name: 'Państwa-Miasta',
   blurb: 'Litera, kategorie i wyścig z czasem.',
+  score: points,
   icon: '🌍',
   theme: 'g-teal',
   rules: ['Wypełnij kategorie słowami na wylosowaną literę.', 'Po wypełnieniu wszystkich możesz wcisnąć STOP — zostaje 10 s.', 'Unikalne 10 pkt, powtórzone 5, jedyne w kategorii 15.'],

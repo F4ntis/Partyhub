@@ -1,6 +1,7 @@
 import Peer, { type DataConnection, type PeerOptions } from 'peerjs';
 
 export const RTC_CONFIG: RTCConfiguration = {
+  iceTransportPolicy: 'all', // kandydaty LAN: wielu graczy w jednym Wi-Fi
   iceServers: [
     { urls: 'stun:stun.l.google.com:19302' },
     { urls: 'stun:stun1.l.google.com:19302' },
@@ -8,7 +9,7 @@ export const RTC_CONFIG: RTCConfiguration = {
   ]
 };
 
-export const ROOM_PREFIX = 'partyhub-pl-v1-';
+export const ROOM_PREFIX = 'pyknijmy-v1-';
 export const MAX_PACKET_BYTES = 8 * 1024;
 const CONNECT_TIMEOUT_MS = 12_000;
 

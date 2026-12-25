@@ -1,5 +1,5 @@
 {
-  "name": "partyhub-pl",
+  "name": "pyknijmy",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "data:bomb": "node scripts/build-bomb-dict.mjs",
+    "data:bomb": "node --max-old-space-size=4096 scripts/build_bomb_dict.mjs",
     "data:images": "node scripts/build-images-pack.mjs"
   },
   "dependencies": {
@@ -15,7 +15,6 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "dictionary-pl": "^2.0.0",
     "sharp": "^0.35.6",
     "typescript": "^7.1.2",
     "vite": "^8.4.6"

@@ -1,27 +1,26 @@
 import { chip, h, keyed } from '../ui/dom';
 import { BasePlugin, loadWords, playerOf, shuffle, type GameDef, type GameView, type Word } from './common';
 
-const TIMES = { preload: 2000, roles: 10_000, discussion: 90_000, voting: 30_000, reveal: 8000 };
+/** Tryb „na żywo”: dyskusja i głosowanie przy stole, telefon rozdaje role i ogłasza wynik. */
+const NO_LIMIT = 86_400_000;
 
 interface Result {
-  ejectedId: string | null;
+  accused: string[];
   impostors: string[];
+  crewWon: boolean;
   word: string;
   pair: string | null;
-  tally: [string, number][];
 }
 interface Pub {
-  stage: 'preload' | 'roles' | 'discussion' | 'voting' | 'reveal' | 'scoreboard';
+  stage: 'preload' | 'live' | 'reveal' | 'scoreboard';
   category: string;
   participants: string[];
   impostorCount: number;
-  voted: string[];
   result: Result | null;
 }
 interface Priv {
   impostor: boolean;
   word: string | null;
-  myVote: string | null | undefined;
 }
 
 class Impostor extends BasePlugin<Pub, Priv> {
@@ -32,7 +31,6 @@ class Impostor extends BasePlugin<Pub, Priv> {
   private stage: Pub['stage'] = 'preload';
   private participants: string[] = [];
   private impostors = new Set<string>();
-  private votes = new Map<string, string | null>();
   private result: Result | null = null;
 
   protected setup(pool: unknown): void {
@@ -48,57 +46,36 @@ class Impostor extends BasePlugin<Pub, Priv> {
     this.current = this.deck.pop()!;
     const count = Math.max(1, Math.min(this.settings.impostorCount, Math.floor((this.participants.length - 1) / 2)));
     this.impostors = new Set(shuffle(this.participants).slice(0, count));
-    this.votes.clear();
     this.result = null;
     this.go('preload');
   }
 
   private go(stage: Pub['stage']): void {
     this.stage = stage;
-    if (stage === 'scoreboard') return this.setPhase('scoreboard');
-    const phase = stage === 'roles' || stage === 'discussion' ? 'playing' : stage;
-    this.setPhase(phase, TIMES[stage]);
+    if (stage === 'scoreboard') this.setPhase('scoreboard');
+    else if (stage === 'preload') this.setPhase('preload', 2000);
+    else this.setPhase(stage === 'live' ? 'playing' : 'reveal', NO_LIMIT);
   }
 
   onTimerEnd(): void {
-    if (this.stage === 'preload') this.go('roles');
-    else if (this.stage === 'roles') this.go('discussion');
-    else if (this.stage === 'discussion') this.go('voting');
-    else if (this.stage === 'voting') this.finishVote();
-    else if (this.stage === 'reveal') this.startRound(this.roundNo + 1);
+    if (this.stage === 'preload') this.go('live');
   }
 
   onPlayerAction(playerId: string, action: string, payload: unknown): boolean {
-    if (this.stage !== 'voting' || action !== 'vote') return false;
-    if (!this.participants.includes(playerId) || this.votes.has(playerId)) return false;
-    const target = (payload as { target?: unknown } | null)?.target;
-    if (target !== null && (typeof target !== 'string' || target === playerId || !this.participants.includes(target))) return false;
-    this.votes.set(playerId, target);
-    this.checkAllVoted();
-    return true;
-  }
-
-  private checkAllVoted(): void {
-    if (this.stage === 'voting' && this.participants.every((id) => this.away.has(id) || this.votes.has(id))) this.finishVote();
-  }
-
-  override onPlayerLeave(playerId: string): void {
-    super.onPlayerLeave(playerId);
-    this.checkAllVoted();
-  }
-
-  private finishVote(): void {
-    const counts = new Map<string, number>();
-    for (const target of this.votes.values()) if (target) counts.set(target, (counts.get(target) ?? 0) + 1);
-    const tally = [...counts].sort((a, b) => b[1] - a[1]);
-    // Remis (lub same wstrzymania) = nikt nie odpada.
-    const ejected = tally.length && (tally.length === 1 || tally[0][1] > tally[1][1]) ? tally[0][0] : null;
-    if (ejected && this.impostors.has(ejected)) {
-      for (const [voter, target] of this.votes) if (target === ejected && !this.impostors.has(voter)) this.award(voter, 10);
+    if (playerId !== this.hostId) return false;
+    if (this.stage === 'reveal' && action === 'next') {
+      this.startRound(this.roundNo + 1);
+      return true;
     }
-    for (const id of this.impostors) if (id !== ejected) this.award(id, 15);
-    this.result = { ejectedId: ejected, impostors: [...this.impostors], word: this.current.word, pair: this.pairFor(), tally };
+    if (this.stage !== 'live' || action !== 'verdict') return false;
+    const raw = (payload as { accused?: unknown } | null)?.accused;
+    if (!Array.isArray(raw)) return false;
+    const accused = [...new Set(raw)].filter((id): id is string => typeof id === 'string' && this.participants.includes(id));
+    // Załoga wygrywa tylko, gdy wskazała dokładnie wszystkich impostorów.
+    const crewWon = accused.length === this.impostors.size && accused.every((id) => this.impostors.has(id));
+    this.result = { accused, impostors: [...this.impostors], crewWon, word: this.current.word, pair: this.pairFor() };
     this.go('reveal');
+    return true;
   }
 
   private pairFor(): string | null {
@@ -111,28 +88,28 @@ class Impostor extends BasePlugin<Pub, Priv> {
       category: this.current.category,
       participants: this.participants,
       impostorCount: this.impostors.size,
-      voted: [...this.votes.keys()],
       result: this.stage === 'reveal' ? this.result : null
     };
   }
 
   getPrivateView(playerId: string): Priv {
-    if (this.stage === 'preload' || !this.participants.includes(playerId)) return { impostor: false, word: null, myVote: undefined };
+    if (this.stage === 'preload' || !this.participants.includes(playerId)) return { impostor: false, word: null };
     const impostor = this.impostors.has(playerId);
-    return { impostor, word: impostor ? this.pairFor() : this.current.word, myVote: this.votes.get(playerId) };
+    return { impostor, word: impostor ? this.pairFor() : this.current.word };
   }
 }
 
 /** Karta „przytrzymaj, aby odkryć” — treść istnieje w DOM tylko podczas trzymania. */
 function secretCard(priv: Priv): HTMLElement {
-  const content = h('div', { class: 'center' }, h('div', { class: 'big' }, '👁️ Przytrzymaj, aby odkryć'));
+  const cover = () => h('div', { class: 'big' }, '👁️ Przytrzymaj, aby odkryć rolę');
+  const content = h('div', { class: 'center' }, cover());
   const card = h('button', { class: 'card secret', type: 'button' }, content);
   const show = () =>
     content.replaceChildren(
       h('div', { class: 'muted' }, priv.impostor ? 'Jesteś IMPOSTOREM' : 'Jesteś w załodze'),
       h('div', { class: 'word' }, priv.word ?? 'Nie znasz hasła')
     );
-  const hide = () => content.replaceChildren(h('div', { class: 'big' }, '👁️ Przytrzymaj, aby odkryć'));
+  const hide = () => content.replaceChildren(cover());
   card.addEventListener('pointerdown', show);
   for (const ev of ['pointerup', 'pointerleave', 'pointercancel', 'blur']) card.addEventListener(ev, hide);
   card.addEventListener('keydown', (e) => (e.key === ' ' || e.key === 'Enter') && show());
@@ -143,44 +120,50 @@ function secretCard(priv: Priv): HTMLElement {
 
 function view(): GameView {
   const el = h('div', { class: 'stack' });
+  const accused = new Set<string>();
+  let round = '';
   return {
     el,
     update(ctx) {
       const pub = ctx.state.gamePublic as Pub;
       const priv = ctx.priv as Priv;
+      if (round !== ctx.state.roundId) {
+        round = ctx.state.roundId;
+        accused.clear();
+      }
       const playing = pub.participants.includes(ctx.me);
-      // W dyskusji nie przebudowujemy karty, żeby nie przerwać przytrzymania.
-      const key = pub.stage === 'roles' || pub.stage === 'discussion' ? [pub.stage, priv] : [pub, priv];
-      keyed(el, key, () => {
+      const names = pub.participants.map((id) => playerOf(ctx.state, id)?.nick);
+      keyed(el, [ctx.state.roundId, pub, priv, ctx.isHost, names], () => {
         const head = h('p', { class: 'center muted' }, `Kategoria: ${pub.category} · impostorzy: ${pub.impostorCount}`);
         if (pub.stage === 'preload') return [head, h('p', { class: 'big' }, 'Rozdaję role…')];
-        if (pub.stage === 'roles' || pub.stage === 'discussion') {
+        if (pub.stage === 'live') {
+          const verdict = h('button', { class: 'primary', type: 'button', onClick: () => ctx.action('verdict', { accused: [...accused] }) }, 'Ujawnij wynik');
           return [
             head,
-            h('p', { class: 'big' }, pub.stage === 'roles' ? 'Sprawdź swoją rolę' : 'Po kolei podajcie po jednej podpowiedzi i dyskutujcie'),
-            playing ? secretCard(priv) : h('p', { class: 'center' }, 'Obserwujesz tę rundę.')
-          ];
-        }
-        if (pub.stage === 'voting') {
-          const done = priv.myVote !== undefined;
-          return [
-            head,
-            h('p', { class: 'big' }, 'Kto jest impostorem?'),
-            h('div', { class: 'grid' }, pub.participants.filter((id) => id !== ctx.me).map((id) =>
-              h('button', { class: priv.myVote === id ? 'selected' : '', disabled: done || !playing, onClick: () => ctx.action('vote', { target: id }) },
-                chip(playerOf(ctx.state, id))))),
-            h('button', { class: priv.myVote === null ? 'selected' : '', disabled: done || !playing, onClick: () => ctx.action('vote', { target: null }) }, 'Wstrzymuję się'),
-            h('p', { class: 'center muted' }, `Zagłosowało: ${pub.voted.length}/${pub.participants.length}`)
+            h('p', { class: 'big' }, 'Podpowiadajcie po kolei i dyskutujcie na żywo'),
+            playing ? secretCard(priv) : h('p', { class: 'center' }, 'Obserwujesz tę rundę.'),
+            ctx.isHost
+              ? h('div', { class: 'card stack' },
+                  h('strong', {}, 'Host: kogo wskazała grupa?'),
+                  h('div', { class: 'grid' }, pub.participants.map((id) => {
+                    const b = h('button', { type: 'button', class: accused.has(id) ? 'selected' : '' }, chip(playerOf(ctx.state, id)));
+                    b.addEventListener('click', () => {
+                      if (!accused.delete(id)) accused.add(id);
+                      b.classList.toggle('selected', accused.has(id));
+                    });
+                    return b;
+                  })),
+                  h('p', { class: 'muted' }, 'Nikt nie zaznaczony = grupa nikogo nie wyrzuciła.'),
+                  verdict)
+              : h('p', { class: 'center muted' }, 'Po głosowaniu na żywo Host ujawni wynik.')
           ];
         }
         const r = pub.result!;
-        const caught = r.ejectedId !== null && r.impostors.includes(r.ejectedId);
         return [
-          h('p', { class: 'big' }, r.ejectedId === null ? 'Remis — nikt nie odpada' : caught ? 'Impostor złapany!' : 'Wyrzucono niewinnego!'),
-          r.ejectedId && h('div', { class: 'center' }, 'Wyrzucony: ', chip(playerOf(ctx.state, r.ejectedId))),
+          h('p', { class: 'big' }, r.crewWon ? '🎉 Wygrała załoga' : '🕵️ Wygrał impostor'),
           h('div', { class: 'center' }, 'Impostorzy: ', r.impostors.map((id) => chip(playerOf(ctx.state, id)))),
           h('p', { class: 'center' }, 'Hasło: ', h('strong', {}, r.word), r.pair ? ` (impostor: ${r.pair})` : ''),
-          h('ul', { class: 'list' }, r.tally.map(([id, n]) => h('li', {}, chip(playerOf(ctx.state, id)), ` — głosy: ${n}`)))
+          ctx.isHost && h('button', { class: 'primary', onClick: () => ctx.action('next') }, 'Następna runda')
         ];
       });
     }
@@ -190,13 +173,13 @@ function view(): GameView {
 export const impostor: GameDef = {
   id: 'impostor',
   name: 'Impostor',
-  blurb: 'Wszyscy znają hasło — poza impostorem.',
+  blurb: 'Gra na żywo: wszyscy znają hasło poza impostorem.',
   icon: '🕵️',
   theme: 'g-red',
-  rules: ['Załoga zna hasło, impostor go nie zna.', 'Po kolei mówicie po jednej podpowiedzi.', 'Potem tajne głosowanie. Złapany impostor = +10 pkt, ukryty = +15 pkt dla niego.'],
+  rules: ['Załoga zna hasło, impostor go nie zna.', 'Podpowiedzi i głosowanie robicie na żywo, przy stole.', 'Host zaznacza wskazanych i ujawnia, kto wygrał. Bez punktów.'],
   minPlayers: 3,
-  defaultRounds: 3,
-  defaultCategories: ['gry', 'filmy', 'jedzenie', 'codzienne', 'zwierzeta', 'sport', 'miejsca', 'zawody'],
+  defaultRounds: 5,
+  defaultCategories: ['polskie_filmy_i_seriale', 'polska_popkultura_i_memy', 'polskie_jedzenie', 'gry_komputerowe', 'filmy_i_seriale_swiat', 'zwierzeta'],
   load: (s) => loadWords(s.selectedCategories),
   create: () => new Impostor(),
   view

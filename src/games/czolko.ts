@@ -74,7 +74,7 @@ class Czolko extends BasePlugin<Pub, Priv> {
     }
     const ok = action === 'correct';
     this.history.push({ word: this.current.word, ok });
-    if (ok) this.award(this.guesser, 1);
+    if (ok) this.award(this.guesser, { guessed: 1 });
     this.nextWord();
     return true;
   }
@@ -112,7 +112,15 @@ class Czolko extends BasePlugin<Pub, Priv> {
 }
 
 function view(): GameView {
-  const el = h('div', { class: 'stack' });
+  const body = h('div', { class: 'stack' });
+  // Notatnik zostaje tylko na urządzeniu zgadującego i przetrwa odświeżenia ekranu.
+  const notes = h('textarea', { rows: 6, 'aria-label': 'Notatnik' });
+  const notebook = h('div', { class: 'card stack' },
+    h('div', { class: 'row between' }, h('strong', {}, '📝 Notatnik'),
+      h('button', { class: 'small', type: 'button', onClick: () => (notes.value = '') }, 'Wyczyść')),
+    notes);
+  const el = h('div', { class: 'stack' }, body, notebook);
+  let notesRound = '';
   let buzzed = 0;
   return {
     el,
@@ -120,17 +128,22 @@ function view(): GameView {
       const pub = ctx.state.gamePublic as Pub;
       const priv = ctx.priv as Priv;
       const mine = pub.guesserId === ctx.me;
+      if (notesRound !== ctx.state.roundId) {
+        notesRound = ctx.state.roundId;
+        notes.value = '';
+      }
+      notebook.hidden = !(mine && pub.stage === 'playing');
       if (mine && pub.stage === 'preload' && buzzed !== ctx.state.roundIndex) {
         buzzed = ctx.state.roundIndex;
         navigator.vibrate?.(200);
       }
-      keyed(el, [pub, priv, ctx.isHost], () => {
+      keyed(body, [pub, priv, ctx.isHost], () => {
         const who = h('div', { class: 'center' }, 'Zgaduje: ', chip(playerOf(ctx.state, pub.guesserId)));
         if (pub.stage === 'preload') return [who, h('p', { class: 'big' }, mine ? 'Przygotuj się — Ty zgadujesz!' : 'Za chwilę zobaczysz hasło')];
         if (pub.stage === 'reveal') {
           return [
             who,
-            h('p', { class: 'big' }, `Odgadnięte: ${pub.score}`),
+            h('p', { class: 'big' }, `Zgadnięte: ${pub.score}`),
             h('ul', { class: 'list' }, pub.history.map((x) => h('li', {}, x.ok ? '✔ ' : '↷ ', x.word)))
           ];
         }
@@ -147,7 +160,7 @@ function view(): GameView {
             h('div', { class: 'word' }, mine ? '❓' : (priv.word ?? '…')),
             h('p', { class: 'muted' }, mine ? 'Zadawaj pytania i zgaduj na głos.' : 'Podpowiadaj, ale nie mów hasła!')),
           buttons,
-          h('p', { class: 'center muted' }, `Punkty w tej turze: ${pub.score}`)
+          h('p', { class: 'center muted' }, `Zgadnięte w tej turze: ${pub.score}`)
         ];
       });
     }
@@ -158,12 +171,13 @@ export const czolko: GameDef = {
   id: 'czolko',
   name: 'Czołko',
   blurb: 'Jeden zgaduje, reszta widzi hasło i pomaga.',
+  score: { value: (s) => s.guessed ?? 0, format: (s) => `${s.guessed ?? 0} zgadnięte` },
   icon: '🙈',
   theme: 'g-violet',
-  rules: ['Jedna osoba zgaduje i nie widzi hasła.', 'Reszta podpowiada — bez wypowiadania hasła.', 'Za każde odgadnięte hasło +1 pkt. Tura trwa 60 s.'],
+  rules: ['Jedna osoba zgaduje i nie widzi hasła.', 'Reszta podpowiada — bez wypowiadania hasła.', 'Liczy się liczba zgadniętych haseł. Tura trwa 60 s. Zgadujący ma notatnik.'],
   minPlayers: 2,
   defaultRounds: 1,
-  defaultCategories: ['gry', 'filmy', 'jedzenie', 'codzienne', 'zwierzeta', 'sport', 'miejsca', 'zawody'],
+  defaultCategories: ['polskie_filmy_i_seriale', 'polska_popkultura_i_memy', 'polskie_jedzenie', 'gry_komputerowe', 'filmy_i_seriale_swiat', 'zwierzeta'],
   load: (s) => loadWords(s.selectedCategories),
   create: () => new Czolko(),
   view

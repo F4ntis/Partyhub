@@ -1,39 +1,63 @@
 {
-  "defaultExcludedLetters": [
-    "Ą",
-    "Ę",
-    "Ń",
-    "Ó",
-    "Q",
-    "V",
-    "X",
-    "Y",
-    "Ź"
-  ],
-  "sets": [
-    {
-      "id": "klasyczne",
-      "name": "Klasyczne",
-      "categories": [
-        "Państwo",
-        "Miasto",
-        "Imię",
-        "Zwierzę",
-        "Roślina",
-        "Rzecz"
-      ]
-    },
-    {
-      "id": "imprezowe",
-      "name": "Imprezowe",
-      "categories": [
-        "Film / Serial",
-        "Gra",
-        "Jedzenie",
-        "Zawód",
-        "Marka",
-        "Część ciała"
-      ]
-    }
-  ]
+ "defaultExcludedLetters": [
+  "Ą",
+  "Ę",
+  "Ń",
+  "Ó",
+  "Q",
+  "V",
+  "X",
+  "Y",
+  "Ź"
+ ],
+ "sets": [
+  {
+   "id": "klasyczne",
+   "name": "Klasyczny",
+   "categories": [
+    "Państwo",
+    "Miasto",
+    "Zwierzę",
+    "Roślina",
+    "Imię",
+    "Rzecz"
+   ]
+  },
+  {
+   "id": "polska",
+   "name": "Polska",
+   "categories": [
+    "Polskie miasto",
+    "Województwo / region",
+    "Polska potrawa",
+    "Polski film / serial",
+    "Polska marka / sklep",
+    "Zawód"
+   ]
+  },
+  {
+   "id": "internet",
+   "name": "Internet & Gaming",
+   "categories": [
+    "Polski YouTuber / streamer",
+    "Gra komputerowa",
+    "Postać z gry / filmu",
+    "Aplikacja / strona",
+    "Slang / mem",
+    "Zwierzę"
+   ]
+  },
+  {
+   "id": "popkultura",
+   "name": "Popkultura",
+   "categories": [
+    "Film",
+    "Serial",
+    "Piosenkarz / zespół",
+    "Książka / komiks",
+    "Superbohater / postać",
+    "Kraj / miejsce"
+   ]
+  }
+ ]
 }

@@ -1,126 +1,134 @@
 {
-  "id": "zwierzeta",
-  "name": "Zwierzęta",
-  "words": [
-    {
-      "word": "Pies",
-      "pair": "Wilk"
-    },
-    {
-      "word": "Kot",
-      "pair": "Ryś"
-    },
-    {
-      "word": "Słoń",
-      "pair": "Nosorożec"
-    },
-    {
-      "word": "Żyrafa",
-      "pair": "Wielbłąd"
-    },
-    {
-      "word": "Lew",
-      "pair": "Tygrys"
-    },
-    {
-      "word": "Zebra",
-      "pair": "Osioł"
-    },
-    {
-      "word": "Niedźwiedź",
-      "pair": "Panda"
-    },
-    {
-      "word": "Lis",
-      "pair": "Szakal"
-    },
-    {
-      "word": "Królik",
-      "pair": "Zając"
-    },
-    {
-      "word": "Jeż",
-      "pair": "Jeżozwierz"
-    },
-    {
-      "word": "Wiewiórka",
-      "pair": "Chomik"
-    },
-    {
-      "word": "Delfin",
-      "pair": "Wieloryb"
-    },
-    {
-      "word": "Rekin",
-      "pair": "Orka"
-    },
-    {
-      "word": "Żaba",
-      "pair": "Ropucha"
-    },
-    {
-      "word": "Wąż",
-      "pair": "Jaszczurka"
-    },
-    {
-      "word": "Krokodyl",
-      "pair": "Aligator"
-    },
-    {
-      "word": "Orzeł",
-      "pair": "Jastrząb"
-    },
-    {
-      "word": "Sowa",
-      "pair": "Puchacz"
-    },
-    {
-      "word": "Bocian",
-      "pair": "Czapla"
-    },
-    {
-      "word": "Pingwin",
-      "pair": "Foka"
-    },
-    {
-      "word": "Papuga",
-      "pair": "Kanarek"
-    },
-    {
-      "word": "Koń",
-      "pair": "Kucyk"
-    },
-    {
-      "word": "Krowa",
-      "pair": "Byk"
-    },
-    {
-      "word": "Świnia",
-      "pair": "Dzik"
-    },
-    {
-      "word": "Owca",
-      "pair": "Koza"
-    },
-    {
-      "word": "Pszczoła",
-      "pair": "Osa"
-    },
-    {
-      "word": "Motyl",
-      "pair": "Ćma"
-    },
-    {
-      "word": "Mrówka",
-      "pair": "Termit"
-    },
-    {
-      "word": "Pająk",
-      "pair": "Skorpion"
-    },
-    {
-      "word": "Małpa",
-      "pair": "Goryl"
-    }
-  ]
+ "id": "zwierzeta",
+ "name": "Zwierzęta",
+ "words": [
+  {
+   "word": "Pies",
+   "pair": "Wilk"
+  },
+  {
+   "word": "Kot",
+   "pair": "Ryś"
+  },
+  {
+   "word": "Słoń",
+   "pair": "Nosorożec"
+  },
+  {
+   "word": "Żyrafa",
+   "pair": "Wielbłąd"
+  },
+  {
+   "word": "Lew",
+   "pair": "Tygrys"
+  },
+  {
+   "word": "Zebra",
+   "pair": "Osioł"
+  },
+  {
+   "word": "Niedźwiedź",
+   "pair": "Panda"
+  },
+  {
+   "word": "Lis",
+   "pair": "Szakal"
+  },
+  {
+   "word": "Królik",
+   "pair": "Zając"
+  },
+  {
+   "word": "Jeż",
+   "pair": "Jeżozwierz"
+  },
+  {
+   "word": "Wiewiórka",
+   "pair": "Chomik"
+  },
+  {
+   "word": "Delfin",
+   "pair": "Wieloryb"
+  },
+  {
+   "word": "Rekin",
+   "pair": "Orka"
+  },
+  {
+   "word": "Żaba",
+   "pair": "Ropucha"
+  },
+  {
+   "word": "Wąż",
+   "pair": "Jaszczurka"
+  },
+  {
+   "word": "Krokodyl",
+   "pair": "Aligator"
+  },
+  {
+   "word": "Orzeł",
+   "pair": "Jastrząb"
+  },
+  {
+   "word": "Sowa",
+   "pair": "Puchacz"
+  },
+  {
+   "word": "Bocian",
+   "pair": "Czapla"
+  },
+  {
+   "word": "Pingwin",
+   "pair": "Foka"
+  },
+  {
+   "word": "Papuga",
+   "pair": "Kanarek"
+  },
+  {
+   "word": "Koń",
+   "pair": "Kucyk"
+  },
+  {
+   "word": "Żubr",
+   "pair": "Bizon"
+  },
+  {
+   "word": "Świnia",
+   "pair": "Dzik"
+  },
+  {
+   "word": "Owca",
+   "pair": "Koza"
+  },
+  {
+   "word": "Pszczoła",
+   "pair": "Osa"
+  },
+  {
+   "word": "Motyl",
+   "pair": "Ćma"
+  },
+  {
+   "word": "Mrówka",
+   "pair": "Termit"
+  },
+  {
+   "word": "Pająk",
+   "pair": "Skorpion"
+  },
+  {
+   "word": "Małpa",
+   "pair": "Goryl"
+  },
+  {
+   "word": "Łoś",
+   "pair": "Jeleń"
+  },
+  {
+   "word": "Bóbr",
+   "pair": "Wydra"
+  }
+ ]
 }

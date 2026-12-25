@@ -1,0 +1,118 @@
+{
+ "id": "marki_i_sklepy",
+ "name": "Marki i sklepy w Polsce",
+ "words": [
+  {
+   "word": "Biedronka",
+   "pair": "Lidl"
+  },
+  {
+   "word": "Żabka",
+   "pair": "Carrefour Express"
+  },
+  {
+   "word": "Allegro",
+   "pair": "OLX"
+  },
+  {
+   "word": "InPost",
+   "pair": "DPD"
+  },
+  {
+   "word": "Orlen",
+   "pair": "BP"
+  },
+  {
+   "word": "Rossmann",
+   "pair": "Hebe"
+  },
+  {
+   "word": "Empik",
+   "pair": "Świat Książki"
+  },
+  {
+   "word": "Media Expert",
+   "pair": "RTV Euro AGD"
+  },
+  {
+   "word": "CCC",
+   "pair": "Deichmann"
+  },
+  {
+   "word": "Reserved",
+   "pair": "House"
+  },
+  {
+   "word": "Castorama",
+   "pair": "Leroy Merlin"
+  },
+  {
+   "word": "Ikea",
+   "pair": "Agata Meble"
+  },
+  {
+   "word": "McDonald's",
+   "pair": "Burger King"
+  },
+  {
+   "word": "KFC",
+   "pair": "Popeyes"
+  },
+  {
+   "word": "Tymbark",
+   "pair": "Hortex"
+  },
+  {
+   "word": "Wedel",
+   "pair": "Wawel"
+  },
+  {
+   "word": "Tyskie",
+   "pair": "Żywiec"
+  },
+  {
+   "word": "Winiary",
+   "pair": "Knorr"
+  },
+  {
+   "word": "Mlekovita",
+   "pair": "Mlekpol"
+  },
+  {
+   "word": "Muszynianka",
+   "pair": "Cisowianka"
+  },
+  {
+   "word": "PKO BP",
+   "pair": "Pekao"
+  },
+  {
+   "word": "mBank",
+   "pair": "ING"
+  },
+  {
+   "word": "Play",
+   "pair": "Plus"
+  },
+  {
+   "word": "Orange",
+   "pair": "T-Mobile"
+  },
+  {
+   "word": "Pepco",
+   "pair": "Action"
+  },
+  {
+   "word": "Dino",
+   "pair": "Stokrotka"
+  },
+  {
+   "word": "Decathlon",
+   "pair": "Martes Sport"
+  },
+  {
+   "word": "Kubuś",
+   "pair": "Frugo"
+  }
+ ]
+}

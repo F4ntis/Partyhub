@@ -1,4 +1,4 @@
-import { MAX_PLAYERS, PROTOCOL_VERSION, type ClientMessage, type ErrorCode, type GameId, type PlayerPublic, type PrivatePlayerState, type PublicRoomState, type RoomPhase, type RoomSettings, type ServerMessage } from './contracts';
+import { MAX_PLAYERS, PROTOCOL_VERSION, type ClientMessage, type ErrorCode, type GameId, type GameStat, type PlayerPublic, type PrivatePlayerState, type PublicRoomState, type RoomPhase, type RoomSettings, type ServerMessage } from './contracts';
 import { MAX_PACKET_BYTES, type ConnectionHandlers, type Link } from './network';
 import { GAMES } from '../games';
 import type { BasePlugin } from '../games/common';
@@ -25,7 +25,12 @@ export const defaultSettings = (): RoomSettings => ({
   pmTieRule: 'host',
   bombLives: 3,
   bombAllowNoDiacritics: false,
-  imageMode: 'text'
+  imageMode: 'text',
+  popsauceScoring: 'speed-rank',
+  bombMode: 'normal',
+  pokerStack: 1000,
+  pokerBlind: 10,
+  pokerTheme: 'green'
 });
 
 const impostorsFor = (players: number): 1 | 2 | 3 => (players >= 12 ? 3 : players >= 7 ? 2 : 1);
@@ -45,6 +50,8 @@ export class RoomHost {
   private seats = new Map<string, Seat>();
   private kicked = new Set<string>();
   private settings = defaultSettings();
+  private stats = new Map<GameId, Map<string, GameStat>>();
+  private activeGame: GameId = 'czolko';
   private plugin: BasePlugin | null = null;
   private stateVersion = 0;
   private starting = false;
@@ -147,7 +154,7 @@ export class RoomHost {
         slot,
         nick: this.uniqueNick(cleanNick(msg.nick), id),
         colorIndex: this.pickColor(msg.preferredColorIndex, id),
-        score: 0,
+        stat: {},
         connected: true,
         isHost,
         ready: false
@@ -268,6 +275,11 @@ export class RoomHost {
     if ([2, 3, 4].includes(patch.bombLives!)) s.bombLives = patch.bombLives!;
     if (typeof patch.bombAllowNoDiacritics === 'boolean') s.bombAllowNoDiacritics = patch.bombAllowNoDiacritics;
     if (patch.imageMode === 'text' || patch.imageMode === 'abcd') s.imageMode = patch.imageMode;
+    if (patch.popsauceScoring === 'speed-rank' || patch.popsauceScoring === 'first-only') s.popsauceScoring = patch.popsauceScoring;
+    if (patch.bombMode === 'easy' || patch.bombMode === 'normal' || patch.bombMode === 'hard') s.bombMode = patch.bombMode;
+    if ([500, 1000, 2000].includes(patch.pokerStack!)) s.pokerStack = patch.pokerStack!;
+    if ([5, 10, 25].includes(patch.pokerBlind!)) s.pokerBlind = patch.pokerBlind!;
+    if (patch.pokerTheme === 'green' || patch.pokerTheme === 'blue' || patch.pokerTheme === 'red') s.pokerTheme = patch.pokerTheme;
   }
 
   private autoImpostors(): void {
@@ -280,6 +292,7 @@ export class RoomHost {
     const ready = () => this.players.filter((p) => p.connected);
     if (ready().length < def.minPlayers) return this.notice(`Ta gra wymaga co najmniej ${def.minPlayers} graczy.`);
     this.starting = true;
+    if (def.loadingText) this.notice(def.loadingText);
     try {
       const settings = structuredClone(this.settings);
       const pool = await def.load(settings);
@@ -287,6 +300,9 @@ export class RoomHost {
       plugin.init(ready(), settings, pool);
       this.plugin?.destroy();
       this.plugin = plugin;
+      this.activeGame = def.id;
+      // Żetony zaczynają się od nowa z każdym stołem; pozostałe wyniki sumują się w sesji.
+      if (def.id === 'poker-holdem') this.stats.delete(def.id);
       this.players.forEach((p) => (p.ready = false));
       this.commit();
     } catch (e) {
@@ -354,10 +370,16 @@ export class RoomHost {
       totalRounds: plugin?.totalRounds() ?? this.settings.roundsCount,
       // Ukryty zegar (Bomba) nie może trafić do klientów.
       remainingMs: plugin && !plugin.hidesTimer() ? Math.round(plugin.getRemainingMs()) : 0,
-      players: this.players,
+      players: this.players.map((p) => ({ ...p, stat: this.statsFor(plugin ? this.activeGame : this.settings.gameId).get(p.id) ?? {} })),
       settings: this.settings,
       gamePublic: plugin?.getPublicView() ?? null
     };
+  }
+
+  private statsFor(game: GameId): Map<string, GameStat> {
+    let m = this.stats.get(game);
+    if (!m) this.stats.set(game, (m = new Map()));
+    return m;
   }
 
   private privateState(id: string): PrivatePlayerState {
@@ -366,9 +388,11 @@ export class RoomHost {
 
   private commit(): void {
     if (this.plugin) {
-      for (const [id, pts] of Object.entries(this.plugin.consumeScoreDelta())) {
-        const p = this.player(id);
-        if (p) p.score += pts;
+      const table = this.statsFor(this.activeGame);
+      for (const [id, delta] of Object.entries(this.plugin.consumeScoreDelta())) {
+        const stat: GameStat = { ...table.get(id) };
+        for (const [key, value] of Object.entries(delta) as [keyof GameStat, number][]) stat[key] = (stat[key] ?? 0) + value;
+        table.set(id, stat);
       }
     }
     this.stateVersion++;

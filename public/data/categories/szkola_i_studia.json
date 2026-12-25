@@ -1,0 +1,126 @@
+{
+ "id": "szkola_i_studia",
+ "name": "Szkoła, praca i codzienne",
+ "words": [
+  {
+   "word": "Matura",
+   "pair": "Egzamin ósmoklasisty"
+  },
+  {
+   "word": "Sesja",
+   "pair": "Kolokwium"
+  },
+  {
+   "word": "Indeks",
+   "pair": "Legitymacja"
+  },
+  {
+   "word": "Akademik",
+   "pair": "Stancja"
+  },
+  {
+   "word": "Wykład",
+   "pair": "Ćwiczenia"
+  },
+  {
+   "word": "Sprawdzian",
+   "pair": "Kartkówka"
+  },
+  {
+   "word": "Dziennik elektroniczny",
+   "pair": "Zeszyt uwag"
+  },
+  {
+   "word": "Wagary",
+   "pair": "Zwolnienie z wuefu"
+  },
+  {
+   "word": "Długa przerwa",
+   "pair": "Okienko"
+  },
+  {
+   "word": "Sklepik szkolny",
+   "pair": "Stołówka"
+  },
+  {
+   "word": "Wycieczka szkolna",
+   "pair": "Zielona szkoła"
+  },
+  {
+   "word": "Promotor",
+   "pair": "Dziekanat"
+  },
+  {
+   "word": "Praca magisterska",
+   "pair": "Referat"
+  },
+  {
+   "word": "Stypendium",
+   "pair": "Kieszonkowe"
+  },
+  {
+   "word": "Staż",
+   "pair": "Praktyki"
+  },
+  {
+   "word": "Rozmowa o pracę",
+   "pair": "CV"
+  },
+  {
+   "word": "Szef",
+   "pair": "Kierownik"
+  },
+  {
+   "word": "Nadgodziny",
+   "pair": "Urlop"
+  },
+  {
+   "word": "Wypłata",
+   "pair": "Premia"
+  },
+  {
+   "word": "Praca zdalna",
+   "pair": "Delegacja"
+  },
+  {
+   "word": "Budzik",
+   "pair": "Drzemka"
+  },
+  {
+   "word": "Korki",
+   "pair": "Objazd"
+  },
+  {
+   "word": "Kawa z automatu",
+   "pair": "Herbata w termosie"
+  },
+  {
+   "word": "Laptop",
+   "pair": "Tablet"
+  },
+  {
+   "word": "Drukarka",
+   "pair": "Ksero"
+  },
+  {
+   "word": "Plecak",
+   "pair": "Piórnik"
+  },
+  {
+   "word": "Ładowarka",
+   "pair": "Powerbank"
+  },
+  {
+   "word": "Klucze",
+   "pair": "Portfel"
+  },
+  {
+   "word": "Parasol",
+   "pair": "Peleryna"
+  },
+  {
+   "word": "Kapcie",
+   "pair": "Klapki"
+  }
+ ]
+}

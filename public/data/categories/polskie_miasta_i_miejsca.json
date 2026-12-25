@@ -1,0 +1,118 @@
+{
+ "id": "polskie_miasta_i_miejsca",
+ "name": "Polskie miasta i miejsca",
+ "words": [
+  {
+   "word": "Warszawa",
+   "pair": "Łódź"
+  },
+  {
+   "word": "Kraków",
+   "pair": "Sandomierz"
+  },
+  {
+   "word": "Gdańsk",
+   "pair": "Gdynia"
+  },
+  {
+   "word": "Wrocław",
+   "pair": "Opole"
+  },
+  {
+   "word": "Poznań",
+   "pair": "Kalisz"
+  },
+  {
+   "word": "Szczecin",
+   "pair": "Świnoujście"
+  },
+  {
+   "word": "Lublin",
+   "pair": "Zamość"
+  },
+  {
+   "word": "Katowice",
+   "pair": "Gliwice"
+  },
+  {
+   "word": "Białystok",
+   "pair": "Suwałki"
+  },
+  {
+   "word": "Toruń",
+   "pair": "Bydgoszcz"
+  },
+  {
+   "word": "Zakopane",
+   "pair": "Karpacz"
+  },
+  {
+   "word": "Sopot",
+   "pair": "Kołobrzeg"
+  },
+  {
+   "word": "Częstochowa",
+   "pair": "Licheń"
+  },
+  {
+   "word": "Wawel",
+   "pair": "Zamek w Malborku"
+  },
+  {
+   "word": "Giewont",
+   "pair": "Śnieżka"
+  },
+  {
+   "word": "Morskie Oko",
+   "pair": "Śniardwy"
+  },
+  {
+   "word": "Mazury",
+   "pair": "Kaszuby"
+  },
+  {
+   "word": "Bieszczady",
+   "pair": "Sudety"
+  },
+  {
+   "word": "Hel",
+   "pair": "Wolin"
+  },
+  {
+   "word": "Puszcza Białowieska",
+   "pair": "Bory Tucholskie"
+  },
+  {
+   "word": "Kopalnia w Wieliczce",
+   "pair": "Jaskinia Raj"
+  },
+  {
+   "word": "Pałac Kultury",
+   "pair": "Spodek"
+  },
+  {
+   "word": "Krupówki",
+   "pair": "Monciak"
+  },
+  {
+   "word": "Wisła",
+   "pair": "Odra"
+  },
+  {
+   "word": "Rynek Główny",
+   "pair": "Ostrów Tumski"
+  },
+  {
+   "word": "Łazienki Królewskie",
+   "pair": "Wilanów"
+  },
+  {
+   "word": "Biskupin",
+   "pair": "Kazimierz Dolny"
+  },
+  {
+   "word": "Energylandia",
+   "pair": "Suntago"
+  }
+ ]
+}

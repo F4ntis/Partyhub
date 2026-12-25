@@ -33,6 +33,7 @@ export function startApp(root: HTMLElement): void {
   function show(name: string, el: () => Node): void {
     if (screen === name) return;
     screen = name;
+    document.getElementById('about')?.toggleAttribute('hidden', name !== 'home');
     cancelAnimationFrame(frame);
     game?.view.destroy?.();
     game = null;
@@ -93,14 +94,15 @@ export function startApp(root: HTMLElement): void {
     });
     return h('main', { class: 'page narrow stack' },
       h('header', { class: 'hero' },
-        h('img', { src: `${import.meta.env.BASE_URL}icon.svg`, alt: '', width: 96, height: 96 }),
-        h('h1', {}, 'PartyHub'),
+        h('h1', {}, h('img', { src: `${import.meta.env.BASE_URL}logo.webp`, alt: 'Pyknijmy', width: 900, height: 253 })),
         h('p', {}, 'Gry imprezowe dla 2–15 osób. Bez kont i instalowania.')),
       h('div', { class: 'game-strip' }, Object.values(GAMES).map((g) =>
         h('span', { class: `tag ${g.theme}` }, `${g.icon} ${g.name}`))),
       h('section', { class: 'card stack' }, h('label', { class: 'field' }, h('span', {}, 'Twój nick'), nick), joinForm),
       h('section', { class: 'card stack' }, h('label', { class: 'field' }, h('span', {}, 'Hasło do nowego pokoju'), password), create),
-      h('footer', { class: 'muted center' }, 'Słownik: dictionary-pl (sjp.pl), licencje GPL-3.0 / LGPL-3.0 / MPL-2.0 · Font: Nunito (OFL)'));
+      h('footer', { class: 'muted center' }, 'Słownik: ',
+        h('a', { href: 'https://sjp.pl/sl/growy/', target: '_blank', rel: 'noopener' }, 'SJP.PL'),
+        ' (CC BY 4.0) · Font: Nunito (OFL)'));
   }
 
   async function createRoom(password: string): Promise<void> {
@@ -181,8 +183,8 @@ export function startApp(root: HTMLElement): void {
       show('final', () => h('main', { class: 'page narrow stack' },
         confetti(),
         h('h1', { class: 'center' }, '🏆 Wyniki'),
-        podium(state.players),
-        h('section', { class: 'card' }, rankingList(state.players)),
+        GAMES[id].score && podium(state.players, id),
+        h('section', { class: 'card' }, GAMES[id].score ? rankingList(state.players, id) : h('p', { class: 'big' }, 'Koniec gry!')),
         s.isHost
           ? h('div', { class: 'row' },
               h('button', { class: 'primary', onClick: () => s.send({ type: 'START_GAME' }) }, 'Zagraj ponownie'),
@@ -205,6 +207,9 @@ export function startApp(root: HTMLElement): void {
       const tickTimer = () => {
         const ms = s.remainingMs();
         const hidden = id === 'bomba-jklm' && s.state?.phase === 'playing';
+        // Fazy „bez limitu” (Impostor na żywo) nie pokazują zegara.
+        const endless = ms > 3_600_000;
+        timer.hidden = bar.hidden = endless;
         const text = hidden ? '💣' : String(Math.ceil(ms / 1000));
         if (timer.textContent !== text) timer.textContent = text;
         const key = `${s.state?.roundId}:${(s.state?.gamePublic as { stage?: string } | null)?.stage}`;
@@ -222,7 +227,7 @@ export function startApp(root: HTMLElement): void {
       };
       frame = requestAnimationFrame(tickTimer);
       const def = GAMES[id];
-      return h('div', { class: `play ${def.theme}` },
+      return h('div', { class: `play play-${id} ${def.theme}` },
         h('header', { class: 'topbar' }, head, timer, bar),
         banner,
         h('main', { class: 'page stack' },
@@ -233,10 +238,10 @@ export function startApp(root: HTMLElement): void {
 
     const g = game!;
     keyed(g.head, [state.roundIndex, state.totalRounds], () => [
-      h('strong', {}, `${GAMES[id].icon} ${GAMES[id].name}`), h('div', { class: 'muted' }, `Runda ${state.roundIndex}/${state.totalRounds}`),
+      h('strong', {}, `${GAMES[id].icon} ${GAMES[id].name}`), h('div', { class: 'muted' }, state.totalRounds ? `Runda ${state.roundIndex}/${state.totalRounds}` : `Rozdanie ${state.roundIndex}`),
       s.isHost && h('button', { class: 'small', onClick: () => { if (confirm('Przerwać grę i wrócić do lobby?')) s.send({ type: 'BACK_TO_LOBBY' }); } }, 'Zakończ')
     ]);
-    g.board.update(state.players, s.playerId);
+    g.board.update(state.players, s.playerId, id);
     // Stan prywatny musi pochodzić z tej samej rundy co publiczny.
     if (s.privateState?.roundId !== state.roundId) return;
     const ctx: ViewContext = {

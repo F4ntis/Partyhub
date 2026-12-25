@@ -1,44 +1,70 @@
 {
-  "categories": [
-    {
-      "id": "gry",
-      "name": "Gry",
-      "file": "categories/gry.json"
-    },
-    {
-      "id": "filmy",
-      "name": "Filmy i seriale",
-      "file": "categories/filmy.json"
-    },
-    {
-      "id": "jedzenie",
-      "name": "Jedzenie",
-      "file": "categories/jedzenie.json"
-    },
-    {
-      "id": "codzienne",
-      "name": "Codzienne",
-      "file": "categories/codzienne.json"
-    },
-    {
-      "id": "zwierzeta",
-      "name": "Zwierzęta",
-      "file": "categories/zwierzeta.json"
-    },
-    {
-      "id": "sport",
-      "name": "Sport",
-      "file": "categories/sport.json"
-    },
-    {
-      "id": "miejsca",
-      "name": "Miejsca",
-      "file": "categories/miejsca.json"
-    },
-    {
-      "id": "zawody",
-      "name": "Zawody",
-      "file": "categories/zawody.json"
-    }
-  ]
+ "categories": [
+  {
+   "id": "pl_youtube_twitch",
+   "name": "Polscy streamerzy i YouTube",
+   "file": "categories/pl_youtube_twitch.json",
+   "isSpecial": true
+  },
+  {
+   "id": "polskie_filmy_i_seriale",
+   "name": "Polskie filmy i seriale",
+   "file": "categories/polskie_filmy_i_seriale.json"
+  },
+  {
+   "id": "polska_muzyka",
+   "name": "Polska muzyka",
+   "file": "categories/polska_muzyka.json"
+  },
+  {
+   "id": "polska_popkultura_i_memy",
+   "name": "Polskie memy i popkultura",
+   "file": "categories/polska_popkultura_i_memy.json"
+  },
+  {
+   "id": "polskie_jedzenie",
+   "name": "Polskie jedzenie i kuchnia",
+   "file": "categories/polskie_jedzenie.json"
+  },
+  {
+   "id": "polskie_miasta_i_miejsca",
+   "name": "Polskie miasta i miejsca",
+   "file": "categories/polskie_miasta_i_miejsca.json"
+  },
+  {
+   "id": "gry_komputerowe",
+   "name": "Gry komputerowe",
+   "file": "categories/gry_komputerowe.json"
+  },
+  {
+   "id": "filmy_i_seriale_swiat",
+   "name": "Filmy i seriale (świat)",
+   "file": "categories/filmy_i_seriale_swiat.json"
+  },
+  {
+   "id": "anime_i_manga",
+   "name": "Anime i manga",
+   "file": "categories/anime_i_manga.json"
+  },
+  {
+   "id": "sport_i_pilka",
+   "name": "Sport i piłka nożna",
+   "file": "categories/sport_i_pilka.json"
+  },
+  {
+   "id": "szkola_i_studia",
+   "name": "Szkoła, praca i codzienne",
+   "file": "categories/szkola_i_studia.json"
+  },
+  {
+   "id": "zwierzeta",
+   "name": "Zwierzęta",
+   "file": "categories/zwierzeta.json"
+  },
+  {
+   "id": "marki_i_sklepy",
+   "name": "Marki i sklepy w Polsce",
+   "file": "categories/marki_i_sklepy.json"
+  }
+ ]
 }

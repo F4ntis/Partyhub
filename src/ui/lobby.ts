@@ -2,12 +2,12 @@ import type { GameId, PublicRoomState, RoomSettings } from '../core/contracts';
 import type { Session } from '../core/session';
 import { dataUrl } from '../games/common';
 import { GAMES } from '../games';
-import type { PackIndex } from '../games/obrazki';
+import type { PackIndex } from '../games/popsauce';
 import { ALPHABET, type PmSets } from '../games/panstwaMiasta';
 import { chip, h, keyed, textInput } from './dom';
 
 interface Catalog {
-  categories: { id: string; name: string }[];
+  categories: { id: string; name: string; isSpecial?: boolean }[];
   packs: PackIndex['packs'];
   pm: PmSets['sets'];
 }
@@ -40,7 +40,7 @@ export function lobbyView(session: Session): { el: HTMLElement; update(state: Pu
     void navigator.clipboard?.writeText(link).then(() => (copy.textContent = 'Skopiowano ✔'));
   });
   const share = typeof navigator.share === 'function' &&
-    h('button', { class: 'primary', type: 'button', onClick: () => void navigator.share({ title: 'PartyHub', text: `Dołącz do gry! Kod: ${session.roomCode}`, url: link }).catch(() => {}) }, '📤 Zaproś znajomych');
+    h('button', { class: 'primary', type: 'button', onClick: () => void navigator.share({ title: 'Pyknijmy', text: `Dołącz do gry! Kod: ${session.roomCode}`, url: link }).catch(() => {}) }, '📤 Zaproś znajomych');
   const heading = h('h2', {}, 'Gracze');
   const rules = h('div', { class: 'rules-box' });
 
@@ -85,7 +85,7 @@ export function lobbyView(session: Session): { el: HTMLElement; update(state: Pu
   function settingsControls(s: RoomSettings): HTMLElement[] {
     const rounds = (values: number[]) => group('Liczba rund', ...values.map((n) => choice(String(n), s.roundsCount === n, () => set({ roundsCount: n }))));
     const cats = (title: string, items: { id: string; name: string }[]) =>
-      group(title, ...items.map((c) => choice(c.name, s.selectedCategories.includes(c.id), () => set({ selectedCategories: toggleIn(s.selectedCategories, c.id) }))));
+      group(title, ...items.map((c) => choice('isSpecial' in c && c.isSpecial ? `⭐ ${c.name} (PL Specjalna)` : c.name, s.selectedCategories.includes(c.id), () => set({ selectedCategories: toggleIn(s.selectedCategories, c.id) }))));
     switch (s.gameId) {
       case 'czolko':
         return [cats('Kategorie', catalog.categories)];
@@ -111,19 +111,28 @@ export function lobbyView(session: Session): { el: HTMLElement; update(state: Pu
       }
       case 'bomba-jklm':
         return [
-          group('Długość podciągu', choice('2 litery', s.selectedCategories.includes('2'), () => set({ selectedCategories: ['2'] })),
-            choice('3 litery (trudniej)', s.selectedCategories.includes('3'), () => set({ selectedCategories: ['3'] }))),
+          group('Tryb słów', ...([['easy', 'Łatwy'], ['normal', 'Normalny'], ['hard', 'Trudny']] as const).map(([v, l]) =>
+            choice(l, s.bombMode === v, () => set({ bombMode: v })))),
           group('Życia', ...([2, 3, 4] as const).map((n) => choice(String(n), s.bombLives === n, () => set({ bombLives: n })))),
           rounds([1, 2, 3]),
           group('Polskie znaki', choice('Wymagane', !s.bombAllowNoDiacritics, () => set({ bombAllowNoDiacritics: false })),
-            choice('Można bez', s.bombAllowNoDiacritics, () => set({ bombAllowNoDiacritics: true })))
+            choice('Dozwolone bez', s.bombAllowNoDiacritics, () => set({ bombAllowNoDiacritics: true })))
         ];
-      case 'zgadnij-z-obrazka':
+      case 'popsauce-jklm':
         return [
-          cats('Paczki', catalog.packs),
+          cats('Rundy', catalog.packs),
           rounds([5, 10, 15]),
+          group('Punktacja', choice('Wg szybkości', s.popsauceScoring === 'speed-rank', () => set({ popsauceScoring: 'speed-rank' })),
+            choice('Tylko pierwszy', s.popsauceScoring === 'first-only', () => set({ popsauceScoring: 'first-only' }))),
           group('Odpowiedzi', choice('Wpisywanie', s.imageMode === 'text', () => set({ imageMode: 'text' })),
             choice('ABCD', s.imageMode === 'abcd', () => set({ imageMode: 'abcd' })))
+        ];
+      case 'poker-holdem':
+        return [
+          group('Żetony na start', ...([500, 1000, 2000] as const).map((n) => choice(n.toLocaleString('pl-PL'), s.pokerStack === n, () => set({ pokerStack: n })))),
+          group('Ciemne', ...([5, 10, 25] as const).map((n) => choice(`${n}/${n * 2}`, s.pokerBlind === n, () => set({ pokerBlind: n })))),
+          group('Stół', ...([['green', '🟢 Klasyczny'], ['blue', '🔵 Nocny'], ['red', '🔴 Bordowy']] as const).map(([v, l]) =>
+            choice(l, s.pokerTheme === v, () => set({ pokerTheme: v }))))
         ];
     }
   }

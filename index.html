@@ -3,9 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#4f46e5" />
-    <title>PartyHub PL — gry imprezowe online</title>
-    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#7c3aed" />
+    <title>Pyknijmy — gry imprezowe online dla znajomych (do 15 osób)</title>
+    <meta name="description" content="Darmowe gry imprezowe w przeglądarce: Czołko, Impostor, Państwa-Miasta, Bomba, PopSauce i Poker Texas Hold’em. Bez kont i instalowania." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="%SITE_URL%" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:title" content="Pyknijmy — gry imprezowe online dla znajomych (do 15 osób)" />
+    <meta property="og:description" content="Darmowe gry imprezowe w przeglądarce: Czołko, Impostor, Państwa-Miasta, Bomba, PopSauce i Poker Texas Hold’em. Bez kont i instalowania." />
+    <meta property="og:url" content="%SITE_URL%" />
+    <meta property="og:image" content="%SITE_URL%og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"WebApplication","name":"Pyknijmy","url":"%SITE_URL%","applicationCategory":"GameApplication","operatingSystem":"Any","inLanguage":"pl","description":"Darmowe gry imprezowe w przeglądarce: Czołko, Impostor, Państwa-Miasta, Bomba, PopSauce i Poker Texas Hold’em. Bez kont i instalowania.","offers":{"@type":"Offer","price":"0","priceCurrency":"PLN"}}
+    </script>
+    <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,6 +27,19 @@
   </head>
   <body>
     <div id="app"></div>
+    <section id="about" class="page narrow">
+      <div class="card stack">
+        <h2>Gry imprezowe online w Pyknijmy</h2>
+        <p>Załóż pokój, wyślij znajomym kod i grajcie na telefonach lub komputerach — do 15 osób.</p>
+        <h3>Czołko</h3><p>Jedna osoba zgaduje hasło, reszta podpowiada. Zgadujący ma własny notatnik.</p>
+        <h3>Impostor</h3><p>Gra na żywo: wszyscy znają hasło oprócz impostora.</p>
+        <h3>Państwa-Miasta</h3><p>Klasyczna gra w kategorie z zestawami: klasyczny, Polska, internet i popkultura.</p>
+        <h3>Bomba</h3><p>Wpisz polskie słowo z podanymi literami, zanim bomba wybuchnie. Słownik SJP.PL.</p>
+        <h3>PopSauce</h3><p>Quiz na czas z obrazkami, cytatami i przysłowiami.</p>
+        <h3>Poker Texas Hold'em</h3><p>Stół ze znajomymi na wirtualne żetony, bez prawdziwych pieniędzy.</p>
+        <h3>Kategorie haseł</h3><p>Polscy streamerzy i YouTube, polskie filmy i seriale, muzyka, memy, jedzenie, miasta, gry, anime, sport, szkoła, zwierzęta i marki.</p>
+      </div>
+    </section>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

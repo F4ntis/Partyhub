@@ -6,7 +6,17 @@ export type GameId =
   | 'impostor'
   | 'panstwa-miasta'
   | 'bomba-jklm'
-  | 'zgadnij-z-obrazka';
+  | 'popsauce-jklm'
+  | 'poker-holdem';
+
+/** Osobna metryka na każdą grę (spec 2.1). */
+export interface GameStat {
+  points?: number;
+  guessed?: number;
+  wins?: number;
+  words?: number;
+  chips?: number;
+}
 
 export type RoomPhase =
   | 'lobby'
@@ -31,7 +41,7 @@ export interface PlayerPublic {
   slot: number;            // 1..15 (dla daltonistów i stałej kolejności)
   nick: string;            // 2..18 znaków
   colorIndex: number;      // 0..14 (indeks z palety WCAG AA)
-  score: number;           // globalne punkty sesji
+  stat: GameStat;          // wynik w aktualnie wybranej grze
   connected: boolean;
   isHost: boolean;
   ready: boolean;
@@ -50,6 +60,11 @@ export interface RoomSettings {
   bombLives: 2 | 3 | 4;
   bombAllowNoDiacritics: boolean;
   imageMode: 'text' | 'abcd';
+  popsauceScoring: 'speed-rank' | 'first-only';
+  bombMode: 'easy' | 'normal' | 'hard';
+  pokerStack: 500 | 1000 | 2000;
+  pokerBlind: 5 | 10 | 25;
+  pokerTheme: 'green' | 'blue' | 'red';
 }
 
 export interface PublicRoomState {
@@ -121,7 +136,7 @@ export type ServerMessage =
 
 // ===== KONTRAKT PLUGINA GRY =====
 export interface ScoreDelta {
-  [playerId: string]: number;
+  [playerId: string]: GameStat;
 }
 
 export interface GamePlugin<TPublic = unknown, TPrivate = unknown> {

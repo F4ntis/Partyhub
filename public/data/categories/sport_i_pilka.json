@@ -1,0 +1,118 @@
+{
+ "id": "sport_i_pilka",
+ "name": "Sport i piłka nożna",
+ "words": [
+  {
+   "word": "Robert Lewandowski",
+   "pair": "Arkadiusz Milik"
+  },
+  {
+   "word": "Lionel Messi",
+   "pair": "Cristiano Ronaldo"
+  },
+  {
+   "word": "Iga Świątek",
+   "pair": "Agnieszka Radwańska"
+  },
+  {
+   "word": "Adam Małysz",
+   "pair": "Kamil Stoch"
+  },
+  {
+   "word": "Robert Kubica",
+   "pair": "Bartosz Zmarzlik"
+  },
+  {
+   "word": "Wojciech Szczęsny",
+   "pair": "Łukasz Fabiański"
+  },
+  {
+   "word": "Legia Warszawa",
+   "pair": "Lech Poznań"
+  },
+  {
+   "word": "FC Barcelona",
+   "pair": "Real Madryt"
+  },
+  {
+   "word": "Liga Mistrzów",
+   "pair": "Liga Europy"
+  },
+  {
+   "word": "Mundial",
+   "pair": "Euro"
+  },
+  {
+   "word": "Spalony",
+   "pair": "Rzut rożny"
+  },
+  {
+   "word": "Rzut karny",
+   "pair": "Rzut wolny"
+  },
+  {
+   "word": "Czerwona kartka",
+   "pair": "Żółta kartka"
+  },
+  {
+   "word": "VAR",
+   "pair": "Sędzia liniowy"
+  },
+  {
+   "word": "Hat-trick",
+   "pair": "Samobój"
+  },
+  {
+   "word": "Siatkówka",
+   "pair": "Koszykówka"
+  },
+  {
+   "word": "Skoki narciarskie",
+   "pair": "Biegi narciarskie"
+  },
+  {
+   "word": "Żużel",
+   "pair": "Formuła 1"
+  },
+  {
+   "word": "Tenis",
+   "pair": "Badminton"
+  },
+  {
+   "word": "Boks",
+   "pair": "MMA"
+  },
+  {
+   "word": "Maraton",
+   "pair": "Triathlon"
+  },
+  {
+   "word": "Pływanie",
+   "pair": "Wioślarstwo"
+  },
+  {
+   "word": "Hokej",
+   "pair": "Łyżwiarstwo"
+  },
+  {
+   "word": "Rzut młotem",
+   "pair": "Pchnięcie kulą"
+  },
+  {
+   "word": "Siłownia",
+   "pair": "Crossfit"
+  },
+  {
+   "word": "Orlik",
+   "pair": "Stadion Narodowy"
+  },
+  {
+   "word": "Wuef",
+   "pair": "SKS"
+  },
+  {
+   "word": "Kibic",
+   "pair": "Komentator"
+  }
+ ]
+}

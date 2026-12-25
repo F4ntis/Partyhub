@@ -1,79 +1,92 @@
 /**
- * Słownik z odmianą: hasła podstawowe + reguły końcówek (format hunspell).
- * Zamiast generować miliony form, cofamy regułę i szukamy hasła — mieści się w pamięci telefonu.
+ * Pełny słownik (ok. 3 mln form) jako jeden posortowany bufor — 1 bajt na literę.
+ * Zbiór JS zająłby kilkaset MB; tu wystarcza ok. 45 MB i wyszukiwanie binarne.
  */
-interface Rule {
-  flag: string;
-  strip: string;
-  add: string;
-  condition: RegExp | null;
-}
-interface Stem {
-  word: string;
-  flags: string;
-}
+const POLISH = 'ąćęłńóśźż';
+/** Litery „bez ogonków” i ich polskie warianty. */
+const VARIANTS: Record<string, string> = { a: 'aą', c: 'cć', e: 'eę', l: 'lł', n: 'nń', o: 'oó', s: 'sś', z: 'zźż' };
+
+const code = (ch: string): number => {
+  const i = POLISH.indexOf(ch);
+  return i >= 0 ? 128 + i : ch >= 'a' && ch <= 'z' ? ch.charCodeAt(0) : 0;
+};
 
 export interface Dictionary {
-  has(word: string): boolean;
+  size: number;
+  /** Zwraca pasujące słowo ze słownika (w trybie bez ogonków — z ogonkami) albo null. */
+  find(word: string, loose: boolean): string | null;
 }
 
-export function createDictionary(words: string, rules: string, norm: (s: string) => string): Dictionary {
-  const stems = new Map<string, Stem[]>();
-  for (const line of words.split('\n')) {
-    if (!line) continue;
-    const [word, flags = ''] = line.trim().split('/');
-    const key = norm(word);
-    const list = stems.get(key);
-    if (list) list.push({ word, flags });
-    else stems.set(key, [{ word, flags }]);
+/** `packed` = rozpakowany plik: cyfra wspólnego przedrostka + reszta słowa, po jednym w linii. */
+export function createDictionary(packed: Uint8Array): Dictionary {
+  let bytes = 0;
+  let count = 0;
+  for (let i = 0, start = 0; i < packed.length; i++) {
+    if (packed[i] !== 10) continue;
+    bytes += packed[start] - 48 + (i - start - 1);
+    count++;
+    start = i + 1;
+  }
+  const data = new Uint8Array(bytes);
+  const offsets = new Uint32Array(count + 1);
+  for (let i = 0, start = 0, n = 0, at = 0; i < packed.length; i++) {
+    if (packed[i] !== 10) continue;
+    const shared = packed[start] - 48;
+    if (shared) data.copyWithin(at, offsets[n - 1], offsets[n - 1] + shared);
+    data.set(packed.subarray(start + 1, i), at + shared);
+    at += shared + (i - start - 1);
+    offsets[++n] = at;
+    start = i + 1;
   }
 
-  const suffixes = new Map<string, Rule[]>();
-  const prefixes: { flag: string; add: string }[] = [];
-  let longest = 0;
-  for (const line of rules.split('\n')) {
-    const [type, flag, strip, add, condition] = line.trim().split(' ');
-    if (type === 'P') prefixes.push({ flag, add: add === '0' ? '' : add });
-    if (type !== 'S') continue;
-    const rule: Rule = {
-      flag,
-      strip: strip === '0' ? '' : strip,
-      add: add === '0' ? '' : add,
-      condition: !condition || condition === '.' ? null : new RegExp(`${condition}$`)
-    };
-    const key = norm(rule.add);
-    longest = Math.max(longest, key.length);
-    const list = suffixes.get(key);
-    if (list) list.push(rule);
-    else suffixes.set(key, [rule]);
-  }
-
-  /** `required` = flaga przedrostka, którą hasło musi mieć (np. „nie”). */
-  function find(word: string, required: string): boolean {
-    const exact = stems.get(word);
-    if (exact?.some((s) => s.flags.includes(required))) return true;
-    for (let len = 0; len <= Math.min(longest, word.length); len++) {
-      const list = suffixes.get(word.slice(word.length - len));
-      if (!list) continue;
-      for (const rule of list) {
-        const candidates = stems.get(word.slice(0, word.length - len) + norm(rule.strip));
-        if (!candidates) continue;
-        for (const stem of candidates) {
-          if (!stem.flags.includes(rule.flag) || !stem.flags.includes(required)) continue;
-          if (!stem.word.endsWith(rule.strip) || (rule.condition && !rule.condition.test(stem.word))) continue;
-          if (norm(stem.word.slice(0, stem.word.length - rule.strip.length) + rule.add) === word) return true;
-        }
-      }
+  /** Porównuje słowo nr `n` z `key`, patrząc tylko na pierwsze key.length bajtów. */
+  function comparePrefix(n: number, key: number[]): number {
+    const from = offsets[n];
+    const len = offsets[n + 1] - from;
+    for (let i = 0; i < key.length; i++) {
+      if (i >= len) return -1;
+      const d = data[from + i] - key[i];
+      if (d) return d;
     }
-    return false;
+    return 0;
+  }
+  /** Indeks pierwszego słowa >= key (przedrostek). */
+  function lowerBound(key: number[]): number {
+    let lo = 0;
+    let hi = count;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (comparePrefix(mid, key) < 0) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo;
   }
 
   return {
-    has(input) {
-      const word = norm(input);
-      if (word.length < 2) return false;
-      if (find(word, '')) return true;
-      return prefixes.some((p) => word.startsWith(norm(p.add)) && find(word.slice(norm(p.add).length), p.flag));
+    size: count,
+    find(word, loose) {
+      const chars = Array.from(word);
+      if (chars.length < 2 || chars.length > 24) return null;
+      const key: number[] = [];
+      // Przeszukiwanie w głąb z obcinaniem gałęzi, których nie ma w słowniku.
+      const walk = (i: number): string | null => {
+        if (i === chars.length) {
+          const n = lowerBound(key);
+          if (n >= count || offsets[n + 1] - offsets[n] !== key.length || comparePrefix(n, key) !== 0) return null;
+          return key.map((b) => (b >= 128 ? POLISH[b - 128] : String.fromCharCode(b))).join('');
+        }
+        for (const ch of loose ? (VARIANTS[chars[i]] ?? chars[i]) : chars[i]) {
+          const byte = code(ch);
+          if (!byte) return null;
+          key.push(byte);
+          const n = lowerBound(key);
+          const found = n < count && comparePrefix(n, key) === 0 ? walk(i + 1) : null;
+          key.pop();
+          if (found) return found;
+        }
+        return null;
+      };
+      return walk(0);
     }
   };
 }

@@ -1,6 +1,6 @@
 import { levenshtein, normalizePL } from '../core/normalize';
 import { chip, h, keyed, textInput } from '../ui/dom';
-import { BasePlugin, dataUrl, fetchJson, playerOf, shuffle, type GameDef, type GameView, type ViewContext } from './common';
+import { BasePlugin, dataUrl, fetchJson, playerOf, points, shuffle, type GameDef, type GameView, type ViewContext } from './common';
 
 const TIMES = { preload: 4000, playing: 20_000, reveal: 4000 };
 const HINT_AT_MS = 10_000;
@@ -10,7 +10,10 @@ export interface PackIndex {
   packs: { id: string; name: string; file: string; count: number }[];
 }
 interface Item {
-  file: string;
+  type?: 'image' | 'quote';
+  file?: string;
+  text?: string;
+  question?: string;
   answer: string;
   aliases?: string[];
   hint?: string;
@@ -20,11 +23,12 @@ interface Item {
 }
 interface Pub {
   stage: 'preload' | 'playing' | 'reveal' | 'scoreboard';
-  file: string;
+  file: string | null;
+  quote: { text: string; question: string } | null;
   hint: string | null;
   options: string[] | null;
   solved: [string, number][];
-  credit: Omit<Item, 'file' | 'aliases' | 'hint'> | null;
+  credit: Pick<Item, 'answer' | 'license' | 'author' | 'sourceUrl'> | null;
 }
 interface Priv {
   solved: boolean;
@@ -32,8 +36,8 @@ interface Priv {
   locked: boolean;
 }
 
-class Obrazki extends BasePlugin<Pub, Priv> {
-  id = 'zgadnij-z-obrazka' as const;
+class PopSauce extends BasePlugin<Pub, Priv> {
+  id = 'popsauce-jklm' as const;
   private items: Item[] = [];
   private deck: Item[] = [];
   private item!: Item;
@@ -60,7 +64,9 @@ class Obrazki extends BasePlugin<Pub, Priv> {
     this.wrong.clear();
     this.cooldown.clear();
     this.hinted = false;
-    const others = shuffle([...new Set(this.items.map((i) => i.answer))].filter((a) => a !== this.item.answer)).slice(0, 3);
+    // Błędne opcje z tego samego rodzaju rund, żeby nie zdradzały odpowiedzi.
+    const kind = this.items.filter((i) => i.type === this.item.type);
+    const others = shuffle([...new Set(kind.map((i) => i.answer))].filter((a) => a !== this.item.answer)).slice(0, 3);
     this.options = this.settings.imageMode === 'abcd' ? shuffle([this.item.answer, ...others]) : null;
     this.setPhase('preload', TIMES.preload);
   }
@@ -100,10 +106,11 @@ class Obrazki extends BasePlugin<Pub, Priv> {
     const text = String((payload as { text?: unknown } | null)?.text ?? '').slice(0, 60);
     if (!text.trim()) return false;
     if (this.options ? text === this.item.answer : this.matches(text)) {
-      const points = [15, 10, 7][this.solved.length] ?? 4;
-      this.solved.push([playerId, points]);
-      this.award(playerId, points);
-      this.checkAllSolved();
+      const value = [15, 10, 7][this.solved.length] ?? 4;
+      this.solved.push([playerId, value]);
+      this.award(playerId, { points: value });
+      if (this.settings.popsauceScoring === 'first-only') this.setPhase('reveal', TIMES.reveal);
+      else this.checkAllSolved();
     } else {
       this.cooldown.set(playerId, now + COOLDOWN_MS);
       this.wrong.set(playerId, (this.wrong.get(playerId) ?? 0) + 1);
@@ -125,7 +132,8 @@ class Obrazki extends BasePlugin<Pub, Priv> {
     const { file, answer, license, author, sourceUrl, hint } = this.item;
     return {
       stage: this.phase as Pub['stage'],
-      file,
+      file: file ?? null,
+      quote: this.item.type === 'quote' ? { text: this.item.text!, question: this.item.question! } : null,
       hint: this.phase === 'playing' && this.hinted ? (hint ?? null) : null,
       options: this.options,
       solved: this.solved,
@@ -145,9 +153,10 @@ const safeImage = (file: string): string | null => (/^images\/[\w-]+\/[\w-]+\.(w
 function view(): GameView {
   const img = h('img', { class: 'quiz-img', alt: 'Zagadka obrazkowa' });
   const status = h('div', { class: 'stack' });
+  const quote = h('figure', { class: 'card quote' });
   const input = textInput({ maxlength: 60, placeholder: 'Twoja odpowiedź…', 'aria-label': 'Odpowiedź' });
   const form = h('form', { class: 'row answer' }, input, h('button', { class: 'primary', type: 'submit' }, 'Zgaduję'));
-  const el = h('div', { class: 'stack' }, img, form, status);
+  const el = h('div', { class: 'stack' }, img, quote, form, status);
   let ctx: ViewContext;
   let loaded = '';
   let lockedUntil = 0;
@@ -170,8 +179,12 @@ function view(): GameView {
       if (loaded !== round) {
         loaded = round;
         input.value = '';
-        const src = safeImage(pub.file);
-        if (src) {
+        const src = pub.file ? safeImage(pub.file) : null;
+        img.hidden = !src;
+        quote.hidden = !pub.quote;
+        quote.replaceChildren(...(pub.quote ? [h('figcaption', { class: 'muted' }, pub.quote.question), h('blockquote', {}, pub.quote.text)] : []));
+        if (!src) ctx.imageReady(round);
+        else {
           img.src = src;
           void img.decode().then(
             () => ctx.imageReady(round),
@@ -180,12 +193,13 @@ function view(): GameView {
         }
       }
       img.classList.toggle('veiled', pub.stage === 'preload');
+      quote.classList.toggle('veiled', pub.stage === 'preload');
       const typing = pub.stage === 'playing' && !pub.options && !priv.solved;
       const wasHidden = form.hidden;
       form.hidden = !typing;
       if (typing && wasHidden) input.focus();
       keyed(status, [pub, priv], () => [
-        pub.stage === 'preload' && h('p', { class: 'big' }, 'Wczytuję obrazek…'),
+        pub.stage === 'preload' && h('p', { class: 'big' }, 'Przygotuj się…'),
         pub.hint && h('p', { class: 'center' }, `💡 ${pub.hint}`),
         pub.stage === 'playing' && priv.solved && h('p', { class: 'big ok' }, '✔ Trafione!'),
         pub.stage === 'playing' && priv.wrong > 0 && !priv.solved && h('p', { class: 'center warn' }, 'Nie tym razem.'),
@@ -203,16 +217,17 @@ function view(): GameView {
   };
 }
 
-export const obrazki: GameDef = {
-  id: 'zgadnij-z-obrazka',
-  name: 'Zgadnij z obrazka',
-  blurb: 'Kto pierwszy rozpozna obrazek?',
-  icon: '🖼️',
+export const popsauce: GameDef = {
+  id: 'popsauce-jklm',
+  name: 'PopSauce',
+  blurb: 'Obrazki i cytaty — kto pierwszy zgadnie?',
+  score: points,
+  icon: '⚡',
   theme: 'g-blue',
-  rules: ['Zgadnij, co jest na obrazku.', 'Im szybciej, tym więcej punktów: 15, 10, 7, 4.', 'W połowie czasu pojawia się podpowiedź.'],
+  rules: ['Zgadnij, co jest na obrazku lub dokończ cytat.', 'Punkty za szybkość: 15, 10, 7, 4 — albo tylko pierwszy (+15).', 'W połowie czasu pojawia się podpowiedź.'],
   minPlayers: 1,
   defaultRounds: 10,
-  defaultCategories: ['flagi_europy'],
+  defaultCategories: ['flagi_europy', 'cytaty'],
   load: async (s) => {
     const index = await fetchJson<PackIndex>('obrazki/index.json');
     const packs = index.packs.filter((p) => s.selectedCategories.includes(p.id));
@@ -220,6 +235,6 @@ export const obrazki: GameDef = {
     const lists = await Promise.all(packs.map((p) => fetchJson<{ items: Item[] }>(p.file)));
     return lists.flatMap((l) => l.items);
   },
-  create: () => new Obrazki(),
+  create: () => new PopSauce(),
   view
 };

@@ -1,0 +1,118 @@
+{
+ "id": "polskie_jedzenie",
+ "name": "Polskie jedzenie i kuchnia",
+ "words": [
+  {
+   "word": "Pierogi ruskie",
+   "pair": "Uszka"
+  },
+  {
+   "word": "Bigos",
+   "pair": "Kapuśniak"
+  },
+  {
+   "word": "Schabowy",
+   "pair": "Mielony"
+  },
+  {
+   "word": "Rosół",
+   "pair": "Zupa pomidorowa"
+  },
+  {
+   "word": "Żurek",
+   "pair": "Barszcz biały"
+  },
+  {
+   "word": "Barszcz czerwony",
+   "pair": "Chłodnik"
+  },
+  {
+   "word": "Gołąbki",
+   "pair": "Papryka faszerowana"
+  },
+  {
+   "word": "Kopytka",
+   "pair": "Kluski śląskie"
+  },
+  {
+   "word": "Placki ziemniaczane",
+   "pair": "Racuchy"
+  },
+  {
+   "word": "Zapiekanka",
+   "pair": "Kanapka"
+  },
+  {
+   "word": "Oscypek",
+   "pair": "Bryndza"
+  },
+  {
+   "word": "Kiełbasa",
+   "pair": "Kaszanka"
+  },
+  {
+   "word": "Śledź w oleju",
+   "pair": "Ryba po grecku"
+  },
+  {
+   "word": "Pączek",
+   "pair": "Faworki"
+  },
+  {
+   "word": "Sernik",
+   "pair": "Szarlotka"
+  },
+  {
+   "word": "Makowiec",
+   "pair": "Piernik"
+  },
+  {
+   "word": "Kutia",
+   "pair": "Kompot z suszu"
+  },
+  {
+   "word": "Ogórek kiszony",
+   "pair": "Kapusta kiszona"
+  },
+  {
+   "word": "Smalec",
+   "pair": "Pasztet"
+  },
+  {
+   "word": "Flaki",
+   "pair": "Grochówka"
+  },
+  {
+   "word": "Zupa ogórkowa",
+   "pair": "Krupnik"
+  },
+  {
+   "word": "Kisiel",
+   "pair": "Budyń"
+  },
+  {
+   "word": "Pyzy",
+   "pair": "Kartacze"
+  },
+  {
+   "word": "Obwarzanek",
+   "pair": "Precel"
+  },
+  {
+   "word": "Ptasie mleczko",
+   "pair": "Krówka"
+  },
+  {
+   "word": "Delicje",
+   "pair": "Jeżyki"
+  },
+  {
+   "word": "Paluszki",
+   "pair": "Krakersy"
+  },
+  {
+   "word": "Kompot",
+   "pair": "Oranżada"
+  }
+ ]
+}

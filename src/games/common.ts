@@ -1,4 +1,4 @@
-import type { GameId, GamePlugin, PlayerPublic, PublicRoomState, RoomPhase, RoomSettings, ScoreDelta } from '../core/contracts';
+import type { GameId, GamePlugin, GameStat, PlayerPublic, PublicRoomState, RoomPhase, RoomSettings, ScoreDelta } from '../core/contracts';
 import { Deadline } from '../core/timer';
 
 export interface BaseView {
@@ -66,8 +66,9 @@ export abstract class BasePlugin<TPublic extends BaseView = BaseView, TPrivate =
     this.phase = phase;
     this.deadline.set(ms);
   }
-  protected award(id: string, points: number): void {
-    this.delta[id] = (this.delta[id] ?? 0) + points;
+  protected award(id: string, add: GameStat): void {
+    const stat = (this.delta[id] ??= {});
+    for (const [key, value] of Object.entries(add) as [keyof GameStat, number][]) stat[key] = (stat[key] ?? 0) + value;
   }
   protected present(): string[] {
     return this.ids.filter((id) => !this.away.has(id));
@@ -94,6 +95,9 @@ export interface GameDef {
   id: GameId;
   name: string;
   blurb: string;
+  /** Wynik tej gry; brak = gra bez tabeli. */
+  score?: { value(stat: GameStat): number; format(stat: GameStat): string };
+  loadingText?: string;
   icon: string;
   /** Kolor przewodni (klasa .g-*). */
   theme: string;
@@ -127,21 +131,36 @@ export async function fetchJson<T>(path: string): Promise<T> {
 export interface Word {
   word: string;
   pair?: string;
+  subtag?: string;
+  familyFriendly?: boolean;
   category: string;
 }
 
+export interface CategoryMeta {
+  id: string;
+  name: string;
+  file: string;
+  isSpecial?: boolean;
+}
+
 export async function loadWords(ids: string[]): Promise<Word[]> {
-  const index = await fetchJson<{ categories: { id: string; name: string; file: string }[] }>('index.json');
+  const index = await fetchJson<{ categories: CategoryMeta[] }>('index.json');
   const chosen = index.categories.filter((c) => ids.includes(c.id));
   if (!chosen.length) throw new Error('Wybierz przynajmniej jedną kategorię.');
   const lists = await Promise.all(
     chosen.map(async (c) => {
-      const file = await fetchJson<{ words: { word: string; pair?: string }[] }>(c.file);
-      return file.words.map((w) => ({ ...w, category: c.name }));
+      const file = await fetchJson<{ words: Omit<Word, 'category'>[] }>(c.file);
+      // Filtr familyFriendly jest zawsze włączony.
+      return file.words.filter((w) => w.familyFriendly !== false).map((w) => ({ ...w, category: c.name }));
     })
   );
   return lists.flat();
 }
+
+export const points = {
+  value: (s: GameStat) => s.points ?? 0,
+  format: (s: GameStat) => `${s.points ?? 0} pkt`
+};
 
 export const nameOf = (state: PublicRoomState, id: string): string => state.players.find((p) => p.id === id)?.nick ?? '—';
 export const playerOf = (state: PublicRoomState, id: string): PlayerPublic | undefined => state.players.find((p) => p.id === id);

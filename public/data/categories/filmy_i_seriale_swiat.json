@@ -1,0 +1,134 @@
+{
+ "id": "filmy_i_seriale_swiat",
+ "name": "Filmy i seriale (świat)",
+ "words": [
+  {
+   "word": "Titanic",
+   "pair": "Posejdon"
+  },
+  {
+   "word": "Shrek",
+   "pair": "Fiona"
+  },
+  {
+   "word": "Gwiezdne Wojny",
+   "pair": "Star Trek"
+  },
+  {
+   "word": "Harry Potter",
+   "pair": "Władca Pierścieni"
+  },
+  {
+   "word": "Matrix",
+   "pair": "Incepcja"
+  },
+  {
+   "word": "Król Lew",
+   "pair": "Madagaskar"
+  },
+  {
+   "word": "Toy Story",
+   "pair": "Auta"
+  },
+  {
+   "word": "Avengers",
+   "pair": "Liga Sprawiedliwości"
+  },
+  {
+   "word": "Batman",
+   "pair": "Spider-Man"
+  },
+  {
+   "word": "Joker",
+   "pair": "Venom"
+  },
+  {
+   "word": "Gra o tron",
+   "pair": "Ród smoka"
+  },
+  {
+   "word": "Breaking Bad",
+   "pair": "Narcos"
+  },
+  {
+   "word": "Przyjaciele",
+   "pair": "Jak poznałem waszą matkę"
+  },
+  {
+   "word": "Stranger Things",
+   "pair": "Dark"
+  },
+  {
+   "word": "Ojciec chrzestny",
+   "pair": "Chłopcy z ferajny"
+  },
+  {
+   "word": "Szczęki",
+   "pair": "Pirania"
+  },
+  {
+   "word": "Park Jurajski",
+   "pair": "King Kong"
+  },
+  {
+   "word": "Rocky",
+   "pair": "Creed"
+  },
+  {
+   "word": "Terminator",
+   "pair": "RoboCop"
+  },
+  {
+   "word": "Obcy",
+   "pair": "Predator"
+  },
+  {
+   "word": "Forrest Gump",
+   "pair": "Zielona mila"
+  },
+  {
+   "word": "Piraci z Karaibów",
+   "pair": "Wyspa skarbów"
+  },
+  {
+   "word": "Kraina lodu",
+   "pair": "Zaplątani"
+  },
+  {
+   "word": "Squid Game",
+   "pair": "Igrzyska śmierci"
+  },
+  {
+   "word": "Avatar",
+   "pair": "Diuna"
+  },
+  {
+   "word": "Gladiator",
+   "pair": "Troja"
+  },
+  {
+   "word": "Interstellar",
+   "pair": "Grawitacja"
+  },
+  {
+   "word": "Sherlock",
+   "pair": "Doktor House"
+  },
+  {
+   "word": "Dom z papieru",
+   "pair": "Skazany na śmierć"
+  },
+  {
+   "word": "Simpsonowie",
+   "pair": "Głowa rodziny"
+  },
+  {
+   "word": "Kevin sam w domu",
+   "pair": "Grinch"
+  },
+  {
+   "word": "Epoka lodowcowa",
+   "pair": "Gdzie jest Nemo"
+  }
+ ]
+}

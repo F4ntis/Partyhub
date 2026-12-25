@@ -124,8 +124,8 @@ button.primary { background: linear-gradient(135deg, #4f46e5, #a21caf); border-c
 .g-blue { --accent: #1d4ed8; --accent-2: #4f46e5; }
 
 .hero { text-align: center; padding-top: 8px; }
-.hero img { border-radius: 24px; box-shadow: 0 12px 30px rgb(124 58 237 / .35); }
-.hero h1 { background: linear-gradient(120deg, #4f46e5, #a21caf 55%, #c2410c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero h1 { background: rgb(255 255 255 / .9); border-radius: var(--radius); padding: 12px 16px; box-shadow: 0 10px 28px rgb(124 58 237 / .2); }
+.hero img { display: block; width: 100%; height: auto; }
 .game-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .tag { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font-weight: 700; font-size: .85rem; padding: 4px 10px; border-radius: 99px; }
 .wrap.middle { justify-content: center; }
@@ -185,4 +185,49 @@ mark { background: #fde047; color: inherit; border-radius: 4px; }
 }
 @media (min-width: 1024px) {
   .topbar { grid-column: 1 / -1; }
+}
+
+/* ===== Pyknijmy 3.6 ===== */
+#app:has(+ #about:not([hidden])) { min-height: 0; }
+#about h2, #about h3 { margin: 0; }
+#about h3 { font-size: 1rem; }
+textarea { font: inherit; font-size: 16px; width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 10px; resize: vertical; }
+input[type='range'] { padding: 0; border: 0; accent-color: var(--primary); }
+.quote { margin: 0; text-align: center; }
+.quote blockquote { margin: 8px 0 0; font-size: clamp(1.4rem, 6vw, 2.2rem); font-weight: 800; }
+.quote.veiled blockquote { filter: blur(12px); }
+
+.ptable { position: relative; height: min(520px, 68dvh); min-height: 400px; color: #fff; }
+.felt { position: absolute; inset: 9% 9%; border-radius: 48% / 36%; border: 10px solid #78350f; box-shadow: inset 0 0 40px rgb(0 0 0 / .45), 0 10px 24px rgb(0 0 0 / .25); }
+.ptable.green .felt { background: radial-gradient(#16a34a, #14532d); }
+.ptable.blue .felt { background: radial-gradient(#2563eb, #172554); border-color: #1e293b; }
+.ptable.red .felt { background: radial-gradient(#b91c1c, #450a0a); border-color: #27272a; }
+.pcenter { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; font-weight: 800; }
+.pboard { display: flex; gap: 3px; justify-content: center; margin-bottom: 4px; }
+.pcard { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 34px; height: 48px; border-radius: 6px; background: #fff; color: #0f172a; font-size: 1rem; line-height: 1.05; box-shadow: 0 2px 4px rgb(0 0 0 / .3); }
+.pcard.red { color: #b91c1c; }
+.pcard.empty { background: rgb(255 255 255 / .15); box-shadow: none; }
+.phand { display: flex; gap: 8px; }
+.phand .pcard { width: 56px; height: 80px; font-size: 1.6rem; border: 1px solid var(--line); }
+.pseat { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; width: 76px; background: #fff; color: var(--text); border-radius: 12px; padding: 3px 2px; font-size: .75rem; line-height: 1.2; box-shadow: 0 4px 10px rgb(0 0 0 / .25); }
+.pseat .pname { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pseat.turn { outline: 3px solid #facc15; animation: pulse .6s infinite alternate; }
+.pseat.turn { animation-name: glow; }
+.pseat.out { opacity: .5; }
+.pseat.won { background: #fef3c7; outline: 3px solid #f59e0b; }
+.pseat .dot { width: 20px; height: 20px; font-size: .7rem; }
+.dealer { position: absolute; right: -6px; top: -6px; background: #facc15; border-radius: 50%; width: 18px; height: 18px; font-weight: 800; text-align: center; line-height: 18px; }
+.pbet { font-weight: 800; color: #6d28d9; min-height: 1em; white-space: nowrap; }
+.pcards { display: flex; gap: 2px; }
+.pcards .pcard { width: 26px; height: 36px; font-size: .75rem; border: 1px solid var(--line); }
+.ptable.crowded .pseat { width: 58px; font-size: .65rem; }
+.play .row > button.small { min-height: 44px; }
+@keyframes glow { to { box-shadow: 0 0 18px 6px rgb(250 204 21 / .8); } }
+
+/* Poker na telefonie: karty i przyciski ruchu muszą być widoczne bez przewijania.
+   Żetony widać na stole, więc dolny pasek wyników jest zbędny. */
+@media (max-width: 700px) {
+  .play-poker-holdem .score-bar { display: none; }
+  .play-poker-holdem .ptable:not(.crowded) { height: min(360px, 46dvh); min-height: 310px; }
+  .play-poker-holdem .phand .pcard { width: 46px; height: 62px; font-size: 1.3rem; }
 }

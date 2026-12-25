@@ -6,11 +6,13 @@ import { BasePlugin, dataUrl, fetchJson, playerOf, shuffle, type GameDef, type G
 // Spec podaje 100 ms, ale 10 pakietów/s + wysłanie słowa przekracza limit 12/s. 120 ms zostawia zapas.
 const TYPING_THROTTLE_MS = 120;
 
+type Level = 'easy' | 'medium' | 'hard';
+type Pools = Record<Level, { sub: string; count: number }[]>;
 interface Pool {
-  words: string;
-  rules: string;
-  subs: Record<'2' | '3', Record<string, number>>;
+  dict: Dictionary;
+  pools: Pools;
 }
+
 interface Pub {
   stage: 'preload' | 'playing' | 'reveal' | 'scoreboard';
   activeId: string;
@@ -25,11 +27,11 @@ interface Pub {
 
 class Bomba extends BasePlugin<Pub, null> {
   id = 'bomba-jklm' as const;
-  private words!: Dictionary;
-  private subs: string[] = [];
+  private dict!: Dictionary;
+  private pools!: Pools;
+  private turns = new Map<string, number>();
   private used = new Set<string>();
   private lives = new Map<string, number>();
-  private accepted = new Map<string, number>();
   private order: string[] = [];
   private eliminated: string[] = [];
   private turn = 0;
@@ -43,11 +45,7 @@ class Bomba extends BasePlugin<Pub, null> {
   private norm = (s: string) => normalizePL(s, this.settings.bombAllowNoDiacritics);
 
   protected setup(pool: unknown): void {
-    const { words, rules, subs } = pool as Pool;
-    this.words = createDictionary(words, rules, this.norm);
-    const lengths = this.settings.selectedCategories.filter((c): c is '2' | '3' => c === '2' || c === '3');
-    this.subs = [...new Set((lengths.length ? lengths : (['2'] as const)).flatMap((l) => Object.keys(subs[l] ?? {})).map(this.norm))];
-    if (!this.subs.length) throw new Error('Brak podciągów dla wybranej długości.');
+    ({ dict: this.dict, pools: this.pools } = pool as Pool);
     this.startMatch(1);
   }
 
@@ -57,7 +55,7 @@ class Bomba extends BasePlugin<Pub, null> {
     this.roundNo = round;
     this.order = shuffle(playing);
     this.lives = new Map(this.order.map((id) => [id, this.settings.bombLives]));
-    this.accepted.clear();
+    this.turns.clear();
     this.used.clear();
     this.eliminated = [];
     this.ranking = [];
@@ -69,8 +67,18 @@ class Bomba extends BasePlugin<Pub, null> {
     this.setPhase('preload', 3000);
   }
 
+  /** Spec 4.5: 3 tury gracza „easy”, potem +medium, a „hard” gdy zostało <= 3 lub po 8 turach. */
   private newSub(): void {
-    this.sub = this.subs[Math.floor(Math.random() * this.subs.length)];
+    const turn = this.turns.get(this.active) ?? 0;
+    let levels: Level[] = ['easy'];
+    if (this.settings.bombMode === 'hard') levels = ['medium', 'hard'];
+    else if (this.settings.bombMode === 'normal' && turn >= 3) {
+      levels = ['easy', 'medium'];
+      if (this.contenders().length <= 3 || turn >= 8) levels.push('hard');
+    }
+    const pool = levels.flatMap((l) => this.pools[l]);
+    this.sub = pool[Math.floor(Math.random() * pool.length)].sub;
+    this.turns.set(this.active, turn + 1);
   }
 
   private fuse(): void {
@@ -100,7 +108,7 @@ class Bomba extends BasePlugin<Pub, null> {
       .filter((id) => this.lives.get(id)! > 0)
       .sort((a, b) => Number(this.away.has(a)) - Number(this.away.has(b)) || this.lives.get(b)! - this.lives.get(a)!);
     this.ranking = [...alive, ...[...this.eliminated].reverse()];
-    this.ranking.forEach((id, place) => this.award(id, [20, 14, 10][place] ?? Math.min(this.accepted.get(id) ?? 0, 8)));
+    if (this.ranking[0]) this.award(this.ranking[0], { wins: 1 });
     this.setPhase('reveal', 6000);
   }
 
@@ -125,20 +133,22 @@ class Bomba extends BasePlugin<Pub, null> {
       return true;
     }
     if (action !== 'submit') return false;
-    const word = this.norm(text);
-    const reason = !word.includes(this.sub)
+    const typed = this.norm(text);
+    const found = this.dict.find(normalizePL(text), this.settings.bombAllowNoDiacritics);
+    const key = found ? this.norm(found) : typed;
+    const reason = !typed.includes(this.norm(this.sub))
       ? `brak „${this.sub.toLocaleUpperCase('pl-PL')}”`
-      : !this.words.has(word)
+      : !found
         ? 'nie ma w słowniku'
-        : this.used.has(word)
+        : this.used.has(key)
           ? 'już użyte'
           : null;
     if (reason) {
       this.reject = { n: (this.reject?.n ?? 0) + 1, reason };
       return true;
     }
-    this.used.add(word);
-    this.accepted.set(playerId, (this.accepted.get(playerId) ?? 0) + 1);
+    this.used.add(key);
+    this.award(playerId, { words: 1 });
     this.lastWord = text.trim();
     this.advance();
     return true;
@@ -246,29 +256,36 @@ function view(): GameView {
   };
 }
 
+let cached: Pool | null = null;
+
+async function loadPool(): Promise<Pool> {
+  if (cached) return cached;
+  const [res, pools] = await Promise.all([fetch(dataUrl('bomb/slownik_pl.dat')), fetchJson<Pools>('bomb/podciagi_pl.json')]);
+  if (!res.ok) throw new Error('Nie udało się pobrać słownika.');
+  let bytes = new Uint8Array(await res.arrayBuffer());
+  if (bytes[0] === 0x1f && bytes[1] === 0x8b) {
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+  }
+  return (cached = { dict: createDictionary(bytes), pools });
+}
+
 export const bomba: GameDef = {
   id: 'bomba-jklm',
   name: 'Bomba',
   blurb: 'Wpisz słowo z podanymi literami, zanim wybuchnie.',
+  score: {
+    value: (s) => (s.wins ?? 0) * 100_000 + (s.words ?? 0),
+    format: (s) => `${s.wins ?? 0} wygr. · ${s.words ?? 0} słów`
+  },
+  loadingText: 'Wczytuję słownik…',
   icon: '💣',
   theme: 'g-orange',
-  rules: ['Wpisz słowo zawierające podane litery.', 'Odmiany też się liczą (np. był, myłem, psami).', 'Nie zdążysz — tracisz serce. Wygrywa ostatni.'],
+  rules: ['Wpisz słowo zawierające podane litery.', 'Pełny słownik SJP.PL: odmiany też się liczą.', 'Nie zdążysz — tracisz serce. Wygrywa ostatni.'],
   minPlayers: 2,
   defaultRounds: 1,
-  defaultCategories: ['2'],
-  load: async () => {
-    const text = async (path: string) => {
-      const res = await fetch(dataUrl(path));
-      if (!res.ok) throw new Error('Brak słownika.');
-      return res.text();
-    };
-    const [words, rules, subs] = await Promise.all([
-      text('bomb/slownik_pl.txt'),
-      text('bomb/reguly_pl.txt'),
-      fetchJson<Pool['subs']>('bomb/podciagi_pl.json')
-    ]);
-    return { words, rules, subs } satisfies Pool;
-  },
+  defaultCategories: [],
+  load: loadPool,
   create: () => new Bomba(),
   view
 };
