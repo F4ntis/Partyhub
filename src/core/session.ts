@@ -76,6 +76,18 @@ export class Session {
     return this.deadline.remaining();
   }
 
+  /** Świadome wyjście: Host od razu usuwa gracza z listy. */
+  leaveRoom(): void {
+    if (this.closed) return;
+    this.send({ type: 'LEAVE' });
+    this.closed = true;
+    clearInterval(this.heartbeat);
+    const link = this.link;
+    this.link = null;
+    // Chwila na wysłanie wiadomości przed zamknięciem łącza.
+    setTimeout(() => link?.close(), 300);
+  }
+
   close(): void {
     this.closed = true;
     clearInterval(this.heartbeat);

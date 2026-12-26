@@ -169,7 +169,7 @@ function view(): GameView {
 
 export const czolko: GameDef = {
   id: 'czolko',
-  name: 'Czołko',
+  name: 'Czółko',
   blurb: 'Jeden zgaduje, reszta widzi hasło i pomaga.',
   score: { value: (s) => s.guessed ?? 0, format: (s) => `${s.guessed ?? 0} zgadnięte` },
   icon: '🙈',

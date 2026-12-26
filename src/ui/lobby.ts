@@ -29,7 +29,7 @@ async function loadCatalog(): Promise<Catalog> {
   return { categories: a.categories, packs: b.packs, pm: c.sets };
 }
 
-export function lobbyView(session: Session): { el: HTMLElement; update(state: PublicRoomState): void } {
+export function lobbyView(session: Session, exit: () => void): { el: HTMLElement; update(state: PublicRoomState): void } {
   let catalog: Catalog = { categories: [], packs: [], pm: [] };
   let state: PublicRoomState;
   const isHost = session.isHost;
@@ -52,7 +52,7 @@ export function lobbyView(session: Session): { el: HTMLElement; update(state: Pu
     nick.blur();
   });
 
-  const players = h('div', { class: 'grid' });
+  const players = h('div', { class: 'roster' });
   const colors = h('div', { class: 'colors' });
   const games = h('div', { class: 'grid games' });
   const options = h('div', { class: 'stack' });
@@ -68,11 +68,13 @@ export function lobbyView(session: Session): { el: HTMLElement; update(state: Pu
 
   const el = h('main', { class: 'page stack' },
     h('section', { class: 'card stack center' },
-      h('div', { class: 'muted' }, 'Kod pokoju'), h('div', { class: 'code' }, session.roomCode), h('div', { class: 'wrap middle' }, share, copy),
-      isHost && h('p', { class: 'muted' }, 'Nie minimalizuj karty podczas gry — to Twój telefon prowadzi pokój.')),
+      h('div', { class: 'muted' }, 'Kod pokoju'), h('div', { class: 'code' }, session.roomCode), h('div', { class: 'wrap middle' }, share, copy)),
     h('section', { class: 'card stack' }, heading, players, nickForm, h('div', { class: 'muted' }, 'Twój kolor'), colors),
     h('section', { class: 'card stack' }, h('h2', {}, isHost ? 'Wybierz grę' : 'Gra wybrana przez Hosta'), games, rules, options, customForm),
-    start);
+    start,
+    h('button', { type: 'button', class: 'exit', onClick: () => {
+      if (!isHost || confirm('Wyjść? Twoje wyjście zamknie pokój dla wszystkich.')) exit();
+    } }, '🚪 Wyjdź do strony głównej'));
   start.className = 'startbar';
 
   const set = (settings: Partial<RoomSettings>) => session.send({ type: 'UPDATE_SETTINGS', settings });

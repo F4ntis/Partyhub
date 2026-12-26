@@ -1,6 +1,6 @@
 # Pyknijmy
 
-Gry imprezowe online dla 2–15 osób: Czołko, Impostor, Państwa-Miasta, Bomba, PopSauce, Poker Texas Hold'em.
+Gry imprezowe online dla 2–15 osób: Czółko, Impostor, Państwa-Miasta, Bomba, PopSauce, Poker Texas Hold'em.
 Bez backendu — Host prowadzi pokój w swojej przeglądarce (WebRTC przez PeerJS).
 
 ## Publikacja

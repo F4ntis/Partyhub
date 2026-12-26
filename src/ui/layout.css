@@ -50,7 +50,6 @@ input { padding: 8px 12px; background: #fff; color: var(--text); width: 100%; }
 .topbar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; background: var(--card); border-bottom: 1px solid var(--line); }
 .topbar button { margin-top: 4px; }
 .timer { font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-.banner { background: #fef3c7; color: #451a03; text-align: center; font-size: .85rem; padding: 4px; }
 .play { padding-bottom: calc(120px + var(--kb-offset)); }
 .word { font-size: clamp(2rem, 11vw, 4rem); font-weight: 800; overflow-wrap: anywhere; }
 .letter { text-align: center; font-size: clamp(3rem, 18vw, 6rem); font-weight: 800; line-height: 1.1; color: var(--primary); }
@@ -75,8 +74,9 @@ input { padding: 8px 12px; background: #fff; color: var(--text); width: 100%; }
 .ranking .points { margin-left: auto; font-variant-numeric: tabular-nums; }
 .points { font-variant-numeric: tabular-nums; }
 
-.score-bar { position: fixed; left: 0; right: 0; bottom: var(--kb-offset); z-index: 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: center; gap: 2px 4px; border-radius: var(--radius) var(--radius) 0 0; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); }
-.score-bar > .muted { grid-column: 1 / -1; font-size: .8rem; }
+.score-bar { position: fixed; left: 0; right: 0; bottom: var(--kb-offset); z-index: 3; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 4px; border-radius: var(--radius) var(--radius) 0 0; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); }
+.score-bar > .muted { flex-basis: 100%; text-align: center; font-size: .8rem; }
+.score-bar > .chip { max-width: 32%; }
 .score-bar .chip { gap: 4px; padding-right: 8px; }
 .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; max-height: 70dvh; overflow: auto; background: var(--card); border-radius: var(--radius) var(--radius) 0 0; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); transform: translateY(101%); visibility: hidden; transition: transform .2s, visibility .2s; }
 .backdrop { position: fixed; inset: 0; z-index: 4; background: rgb(15 23 42 / .4); display: none; }
@@ -94,7 +94,7 @@ footer { font-size: .75rem; }
 }
 @media (min-width: 1024px) {
   .play { display: grid; grid-template-columns: minmax(0, 1fr) 320px; grid-auto-rows: min-content; column-gap: 16px; padding-bottom: 24px; }
-  .topbar, .banner { grid-column: 1 / -1; }
+  .topbar { grid-column: 1 / -1; }
   .score-bar, .backdrop { display: none !important; }
   .sheet { position: static; transform: none; visibility: visible; max-height: none; margin: 24px 16px 0 0; border: 1px solid var(--line); border-radius: var(--radius); }
   .answer { bottom: 8px; }
@@ -169,7 +169,7 @@ mark { background: #fde047; color: inherit; border-radius: 4px; }
 .field input { font-weight: 700; }
 
 .podium { display: flex; align-items: flex-end; justify-content: center; gap: 8px; }
-.step { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; padding: 10px 4px; border-radius: 16px 16px 6px 6px; background: var(--card); box-shadow: 0 8px 24px rgb(49 46 129 / .15); }
+.step { flex: 1; max-width: 160px; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; padding: 10px 4px; border-radius: 16px 16px 6px 6px; background: var(--card); box-shadow: 0 8px 24px rgb(49 46 129 / .15); }
 .step.s1 { min-height: 170px; background: #fef3c7; }
 .step.s2 { min-height: 140px; }
 .step.s3 { min-height: 120px; }
@@ -236,3 +236,8 @@ input[type='range'] { padding: 0; border: 0; accent-color: var(--primary); }
 
 /* Małe zrzuty ze starych gier: ostre piksele i pełna szerokość. */
 .quiz-img.pixel { image-rendering: pixelated; height: min(36dvh, 320px); }
+
+.roster { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.roster > * { flex: 0 1 170px; justify-content: center; }
+.roster > .row { justify-content: center; }
+.exit { align-self: center; }

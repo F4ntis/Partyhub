@@ -17,7 +17,7 @@ export function startApp(root: HTMLElement): void {
   let frame = 0;
   let known = new Set<string>();
   let lobby: ReturnType<typeof lobbyView> | null = null;
-  let game: { view: GameView; board: ReturnType<typeof scoreboard>; head: HTMLElement; timer: HTMLElement; banner: HTMLElement } | null = null;
+  let game: { view: GameView; board: ReturnType<typeof scoreboard>; head: HTMLElement; timer: HTMLElement } | null = null;
 
   const toast = h('div', { class: 'toast', role: 'status', hidden: true });
   const stage = h('div');
@@ -94,8 +94,7 @@ export function startApp(root: HTMLElement): void {
     });
     return h('main', { class: 'page narrow stack' },
       h('header', { class: 'hero' },
-        h('h1', {}, h('img', { src: `${import.meta.env.BASE_URL}logo.webp`, alt: 'Pyknijmy', width: 900, height: 253 })),
-        h('p', {}, 'Gry imprezowe dla 2–15 osób. Bez kont i instalowania.')),
+        h('h1', {}, h('img', { src: `${import.meta.env.BASE_URL}logo.webp`, alt: 'Pyknijmy', width: 900, height: 253 }))),
       h('div', { class: 'game-strip' }, Object.values(GAMES).map((g) =>
         h('span', { class: `tag ${g.theme}` }, `${g.icon} ${g.name}`))),
       h('section', { class: 'card stack' }, h('label', { class: 'field' }, h('span', {}, 'Twój nick'), nick), joinForm),
@@ -171,7 +170,14 @@ export function startApp(root: HTMLElement): void {
       const joined = state.players.filter((p) => screen === 'lobby' && !known.has(p.id));
       if (joined.length) notify(`${joined.map((p) => p.nick).join(', ')} dołącza do pokoju 👋`);
       known = new Set(state.players.map((p) => p.id));
-      show('lobby', () => (lobby = lobbyView(s)).el);
+      show('lobby', () => (lobby = lobbyView(s, () => {
+        if (!s.isHost) {
+          save('partyhub_last_room', '');
+          s.leaveRoom();
+          session = null;
+        }
+        home();
+      })).el);
       lobby!.update(state);
       return;
     }
@@ -198,12 +204,11 @@ export function startApp(root: HTMLElement): void {
       const board = scoreboard();
       const head = h('div');
       const timer = h('div', { class: 'timer', 'aria-label': 'Pozostały czas' });
-      const banner = h('div', { class: 'banner', hidden: !s.isHost }, 'Nie minimalizuj karty podczas gry');
       const fill = h('i');
       const bar = h('div', { class: 'timebar', 'aria-hidden': 'true' }, fill);
       let stageKey = '';
       let total = 1;
-      game = { view, board, head, timer, banner };
+      game = { view, board, head, timer };
       const tickTimer = () => {
         const ms = s.remainingMs();
         const hidden = id === 'bomba-jklm' && s.state?.phase === 'playing';
@@ -229,7 +234,6 @@ export function startApp(root: HTMLElement): void {
       const def = GAMES[id];
       return h('div', { class: `play play-${id} ${def.theme}` },
         h('header', { class: 'topbar' }, head, timer, bar),
-        banner,
         h('main', { class: 'page stack' },
           view.el,
           h('details', { class: 'card rules' }, h('summary', {}, 'Jak grać?'), h('ul', {}, def.rules.map((r) => h('li', {}, r))))),

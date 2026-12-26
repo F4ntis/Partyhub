@@ -233,7 +233,7 @@ function view(): GameView {
         }
       }
       keyed(top, [pub, myTurn], () => {
-        const lives = h('div', { class: 'grid' }, pub.lives.map(([id, n]) =>
+        const lives = h('div', { class: 'roster' }, pub.lives.map(([id, n]) =>
           h('div', { class: `card seat${id === pub.activeId && pub.stage === 'playing' ? ' selected' : ''}` },
             chip(playerOf(ctx.state, id)), h('div', {}, n > 0 ? '❤️'.repeat(n) : '👀 obserwuje'))));
         if (pub.stage === 'preload') return [h('p', { class: 'big' }, '💣 Przygotujcie się!'), lives];

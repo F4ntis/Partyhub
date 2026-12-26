@@ -105,6 +105,7 @@ export type ClientMessage =
   | { type: 'UPDATE_SETTINGS'; settings: Partial<RoomSettings> }
   | { type: 'START_GAME' }
   | { type: 'BACK_TO_LOBBY' }
+  | { type: 'LEAVE' }
   | { type: 'KICK_PLAYER'; targetPlayerId: string }
   | { type: 'IMAGE_READY'; roundId: string }
   | { type: 'GAME_ACTION'; roundId: string; action: string; payload?: unknown }

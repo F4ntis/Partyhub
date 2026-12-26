@@ -21,7 +21,7 @@ export const defaultSettings = (): RoomSettings => ({
   passwordRequired: false,
   impostorCount: 1,
   impostorPairMode: false,
-  pmExcludedLetters: ['Ą', 'Ę', 'Ń', 'Ó', 'Q', 'V', 'X', 'Y', 'Ź'],
+  pmExcludedLetters: ['Ą', 'Ć', 'Ę', 'Ń', 'Ó', 'Q', 'V', 'X', 'Y', 'Ź', 'Ż'],
   pmTieRule: 'host',
   bombLives: 3,
   bombAllowNoDiacritics: false,
@@ -237,6 +237,14 @@ export class RoomHost {
         seat.link?.send({ type: 'ROOM_CLOSED', reason: 'KICKED' } satisfies ServerMessage);
         this.plugin?.onPlayerLeave(target);
         this.remove(target);
+        break;
+      }
+      case 'LEAVE': {
+        const seat = this.seats.get(id);
+        if (me.isHost || !seat) return;
+        seat.link = null;
+        this.plugin?.onPlayerLeave(id);
+        this.remove(id);
         break;
       }
       case 'IMAGE_READY':
