@@ -179,7 +179,7 @@ export const impostor: GameDef = {
   rules: ['Załoga zna hasło, impostor go nie zna.', 'Podpowiedzi i głosowanie robicie na żywo, przy stole.', 'Host zaznacza wskazanych i ujawnia, kto wygrał. Bez punktów.'],
   minPlayers: 3,
   defaultRounds: 5,
-  defaultCategories: ['polskie_filmy_i_seriale', 'polska_popkultura_i_memy', 'polskie_jedzenie', 'gry_komputerowe', 'filmy_i_seriale_swiat', 'zwierzeta'],
+  defaultCategories: ['polskie_filmy_i_seriale', 'polska_popkultura_i_memy', 'polskie_jedzenie', 'gry_komputerowe', 'filmy_i_seriale_swiat', 'zwierzeta', 'postacie_z_gier', 'postacie_z_filmow', 'memy_i_powiedzonka'],
   load: (s) => loadWords(s.selectedCategories),
   create: () => new Impostor(),
   view

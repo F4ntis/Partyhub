@@ -251,7 +251,7 @@ export const czolko: GameDef = {
   rules: ['Jedna osoba zgaduje i nie widzi hasła.', 'Reszta podpowiada — bez wypowiadania hasła.', 'Online: pytania i strzały wpisuje się na ekranie, tura trwa 120 s.', 'Liczy się liczba zgadniętych haseł. Tura trwa 60 s. Zgadujący ma notatnik.'],
   minPlayers: 2,
   defaultRounds: 1,
-  defaultCategories: ['polskie_filmy_i_seriale', 'polska_popkultura_i_memy', 'polskie_jedzenie', 'gry_komputerowe', 'filmy_i_seriale_swiat', 'zwierzeta'],
+  defaultCategories: ['polskie_filmy_i_seriale', 'polska_popkultura_i_memy', 'polskie_jedzenie', 'gry_komputerowe', 'filmy_i_seriale_swiat', 'zwierzeta', 'postacie_z_gier', 'postacie_z_filmow', 'memy_i_powiedzonka'],
   load: (s) => loadWords(s.selectedCategories),
   create: () => new Czolko(),
   view

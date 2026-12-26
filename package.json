@@ -10,7 +10,8 @@
     "data:bomb": "node --max-old-space-size=4096 scripts/build_bomb_dict.mjs",
     "data:images": "node scripts/build-images-pack.mjs",
     "data:popsauce": "node scripts/build_popsauce.mjs",
-    "data:pm": "node scripts/build_pm.mjs"
+    "data:pm": "node scripts/build_pm.mjs",
+    "data:rawg": "node scripts/rawg_screeny.mjs"
   },
   "dependencies": {
     "peerjs": "^1.5.5"
