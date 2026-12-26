@@ -50,3 +50,29 @@ export function chip(p: PlayerPublic | undefined, extra?: Child): HTMLElement {
   if (!p) return h('span', { class: 'chip' }, '—');
   return h('span', { class: `chip soft${p.colorIndex}${p.connected ? '' : ' off'}` }, dot(p), h('span', { class: 'nick' }, p.nick), extra);
 }
+
+/**
+ * Pisanie bez celowania w pole: klawisze trafiają do `input`, a stuknięcie w dowolne
+ * miejsce ekranu gry ustawia fokus (w obsłudze kliknięcia, inaczej iOS nie otworzy klawiatury).
+ */
+export function captureTyping(input: HTMLInputElement): () => void {
+  const usable = () => input.isConnected && !input.hidden && !input.closest('[hidden]') && !input.disabled;
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey || !usable()) return;
+    const active = document.activeElement;
+    if (active === input || active?.closest('input, textarea, select, [contenteditable]')) return;
+    if (e.key === ' ' && active?.closest('button, a, summary')) return;
+    input.focus({ preventScroll: true });
+  };
+  const onClick = (e: MouseEvent) => {
+    const target = e.target as Element;
+    if (!usable() || !target.closest('.play') || target.closest('button, a, input, textarea, select, summary, label, .scores')) return;
+    input.focus({ preventScroll: true });
+  };
+  document.addEventListener('keydown', onKey);
+  document.addEventListener('click', onClick);
+  return () => {
+    document.removeEventListener('keydown', onKey);
+    document.removeEventListener('click', onClick);
+  };
+}

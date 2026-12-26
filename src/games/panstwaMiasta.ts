@@ -289,7 +289,7 @@ export const panstwaMiasta: GameDef = {
   blurb: 'Litera, kategorie i wyścig z czasem.',
   score: points,
   icon: '🌍',
-  theme: 'g-teal',
+  theme: 'g-pm',
   rules: ['Wypełnij kategorie słowami na wylosowaną literę.', 'Po wypełnieniu wszystkich możesz wcisnąć STOP — zostaje 10 s.', 'Unikalne 10 pkt, powtórzone 5, jedyne w kategorii 15.'],
   minPlayers: 2,
   defaultRounds: 3,

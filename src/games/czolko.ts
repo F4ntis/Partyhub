@@ -173,7 +173,7 @@ export const czolko: GameDef = {
   blurb: 'Jeden zgaduje, reszta widzi hasło i pomaga.',
   score: { value: (s) => s.guessed ?? 0, format: (s) => `${s.guessed ?? 0} zgadnięte` },
   icon: '🙈',
-  theme: 'g-violet',
+  theme: 'g-czolko',
   rules: ['Jedna osoba zgaduje i nie widzi hasła.', 'Reszta podpowiada — bez wypowiadania hasła.', 'Liczy się liczba zgadniętych haseł. Tura trwa 60 s. Zgadujący ma notatnik.'],
   minPlayers: 2,
   defaultRounds: 1,

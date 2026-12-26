@@ -1,5 +1,5 @@
 import { levenshtein, normalizePL } from '../core/normalize';
-import { chip, h, keyed, textInput } from '../ui/dom';
+import { captureTyping, chip, h, keyed, textInput } from '../ui/dom';
 import { BasePlugin, dataUrl, fetchJson, playerOf, points, shuffle, type GameDef, type GameView, type ViewContext } from './common';
 
 const TIMES = { preload: 4000, playing: 20_000, reveal: 4000 };
@@ -84,7 +84,7 @@ class PopSauce extends BasePlugin<Pub, Priv> {
   }
 
   override tick(): boolean {
-    if (this.phase !== 'playing' || this.hinted || this.getRemainingMs() > HINT_AT_MS) return false;
+    if (this.phase !== 'playing' || !this.settings.popsauceHints || this.hinted || this.getRemainingMs() > HINT_AT_MS) return false;
     this.hinted = true;
     return !!this.item.hint;
   }
@@ -227,18 +227,26 @@ async function imageUrls(file: string): Promise<string[]> {
 
 function view(): GameView {
   const img = h('img', { class: 'quiz-img', alt: 'Zagadka obrazkowa' });
-  const status = h('div', { class: 'stack' });
+  const hint = h('p', { class: 'center hint' });
+  const status = h('p', { class: 'big status', 'aria-live': 'polite' });
+  const choices = h('div', { class: 'grid choices' });
+  const skip = h('button', { type: 'button', class: 'skip' });
+  const extra = h('div', { class: 'stack' });
   const quote = h('figure', { class: 'card quote' });
   const input = textInput({ maxlength: 60, placeholder: 'Twoja odpowiedź…', 'aria-label': 'Odpowiedź' });
-  const form = h('form', { class: 'row answer' }, input, h('button', { class: 'primary', type: 'submit' }, 'Zgaduję'));
-  const el = h('div', { class: 'stack' }, img, quote, form, status);
+  const send = h('button', { class: 'primary', type: 'submit' }, 'Zgaduję');
+  const form = h('form', { class: 'row answer' }, input, send);
+  const media = h('div', { class: 'media' }, img, quote);
+  const el = h('div', { class: 'stack' }, media, form, choices, hint, status, skip, extra);
+  const release = captureTyping(input);
+  skip.addEventListener('click', () => ctx.action('skip'));
   let ctx: ViewContext;
   let loaded = '';
   let lockedUntil = 0;
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (performance.now() < lockedUntil || !input.value.trim()) return;
+    if (input.readOnly || performance.now() < lockedUntil || !input.value.trim()) return;
     lockedUntil = performance.now() + COOLDOWN_MS;
     ctx.action('guess', { text: input.value });
     input.select();
@@ -293,29 +301,36 @@ function view(): GameView {
       img.classList.toggle('veiled', pub.stage === 'preload');
       quote.classList.toggle('veiled', pub.stage === 'preload');
       const typing = pub.stage === 'playing' && !pub.options && !priv.solved;
-      const wasHidden = form.hidden;
-      form.hidden = !typing;
-      if (typing && wasHidden) input.focus();
-      keyed(status, [pub, priv], () => [
-        pub.stage === 'preload' && h('p', { class: 'big' }, 'Przygotuj się…'),
-        h('p', { class: 'center muted' }, `Gramy do ${pub.target} pkt`),
-        pub.hint && h('p', { class: 'center' }, `💡 ${pub.hint}`),
-        pub.stage === 'playing' && priv.solved && h('p', { class: 'big ok' }, '✔ Trafione!'),
-        pub.stage === 'playing' && priv.wrong > 0 && !priv.solved && h('p', { class: 'center warn' }, 'Nie tym razem.'),
-        pub.stage === 'playing' && pub.options &&
-          h('div', { class: 'grid' }, pub.options.map((o) =>
-            h('button', { disabled: priv.solved || priv.locked, onClick: () => ctx.action('guess', { text: o }) }, o))),
-        pub.stage === 'playing' && !priv.solved &&
-          h('button', { type: 'button', class: priv.skipped ? 'selected' : '', disabled: priv.skipped, onClick: () => ctx.action('skip') },
-            `⏭ Pomiń (${pub.skips[0]}/${pub.skips[1]})`),
-        pub.credit && [
-          h('p', { class: 'big' }, pub.credit.answer),
-          h('p', { class: 'center muted' }, `${pub.credit.author} · ${pub.credit.license} · `,
-            /^https:\/\//.test(pub.credit.sourceUrl) && h('a', { href: pub.credit.sourceUrl, target: '_blank', rel: 'noopener noreferrer' }, 'źródło'))
-        ],
-        h('ul', { class: 'list' }, pub.solved.map(([id, n]) => h('li', {}, chip(playerOf(ctx.state, id)), ` +${n}`)))
+      form.hidden = !!pub.options;
+      input.readOnly = !typing;
+      send.disabled = !typing;
+      if (typing && document.activeElement === document.body) input.focus({ preventScroll: true });
+
+      hint.textContent = pub.hint ? `💡 ${pub.hint}` : '';
+      let text = `Gramy do ${pub.target} pkt`;
+      let mood = 'muted';
+      if (pub.stage === 'preload') text = 'Przygotuj się…';
+      else if (pub.credit) [text, mood] = [pub.credit.answer, ''];
+      else if (priv.solved) [text, mood] = ['✔ Trafione!', 'ok'];
+      else if (priv.wrong > 0) [text, mood] = ['Nie tym razem.', 'warn'];
+      status.textContent = text;
+      status.className = `big status ${mood}`;
+
+      choices.hidden = !pub.options;
+      keyed(choices, [round, pub.options, pub.stage, priv.solved, priv.locked], () => (pub.options ?? []).map((o) =>
+        h('button', { disabled: pub.stage !== 'playing' || priv.solved || priv.locked, onClick: () => ctx.action('guess', { text: o }) }, o)));
+
+      skip.disabled = pub.stage !== 'playing' || priv.solved || priv.skipped;
+      skip.classList.toggle('selected', priv.skipped);
+      skip.textContent = `⏭ Pomiń (${pub.skips[0]}/${pub.skips[1]})`;
+
+      keyed(extra, [pub.solved, pub.credit, ctx.state.players.map((p) => p.nick)], () => [
+        h('ul', { class: 'list' }, pub.solved.map(([id, n]) => h('li', {}, chip(playerOf(ctx.state, id)), ` +${n}`))),
+        pub.credit && h('p', { class: 'center muted' }, `${pub.credit.author} · ${pub.credit.license} · `,
+          /^https:\/\//.test(pub.credit.sourceUrl) && h('a', { href: pub.credit.sourceUrl, target: '_blank', rel: 'noopener noreferrer' }, 'źródło'))
       ]);
-    }
+    },
+    destroy: release
   };
 }
 
@@ -325,8 +340,8 @@ export const popsauce: GameDef = {
   blurb: 'Obrazki, rebusy i cytaty — kto pierwszy zgadnie?',
   score: points,
   icon: '⚡',
-  theme: 'g-blue',
-  rules: ['Zgadnij, co jest na obrazku, rozwiąż rebus lub dokończ cytat.', 'Punkty za szybkość: 15, 10, 7, 4 — albo tylko pierwszy (+15).', 'W połowie czasu jest podpowiedź. Gdy wszyscy klikną „Pomiń”, leci następne.', 'Wygrywa się po dojściu do ustalonej liczby punktów.'],
+  theme: 'g-popsauce',
+  rules: ['Zgadnij, co jest na obrazku, rozwiąż rebus lub dokończ cytat.', 'Punkty za szybkość: 15, 10, 7, 4 — albo tylko pierwszy (+15).', 'Podpowiedź w połowie czasu (Host może ją wyłączyć). Gdy wszyscy klikną „Pomiń”, leci następne.', 'Wygrywa się po dojściu do ustalonej liczby punktów.'],
   minPlayers: 1,
   defaultRounds: 10,
   defaultCategories: ['flagi', 'panstwa', 'marki', 'pokemony', 'owoce_warzywa', 'seriale', 'kreskowki', 'gry_komputerowe'],

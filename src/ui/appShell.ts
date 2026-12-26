@@ -96,7 +96,7 @@ export function startApp(root: HTMLElement): void {
       h('header', { class: 'hero' },
         h('h1', {}, h('img', { src: `${import.meta.env.BASE_URL}logo.webp`, alt: 'Pyknijmy', width: 900, height: 253 }))),
       h('div', { class: 'game-strip' }, Object.values(GAMES).map((g) =>
-        h('span', { class: `tag ${g.theme}` }, `${g.icon} ${g.name}`))),
+        h('span', { class: `tag ${g.theme}` }, h('span', { class: 'emoji', 'aria-hidden': 'true' }, g.icon), g.name))),
       h('section', { class: 'card stack' }, h('label', { class: 'field' }, h('span', {}, 'Twój nick'), nick), joinForm),
       h('section', { class: 'card stack' }, h('label', { class: 'field' }, h('span', {}, 'Hasło do nowego pokoju'), password), create),
       h('footer', { class: 'muted center' }, 'Słownik: ',
@@ -242,7 +242,7 @@ export function startApp(root: HTMLElement): void {
 
     const g = game!;
     keyed(g.head, [state.roundIndex, state.totalRounds], () => [
-      h('strong', {}, `${GAMES[id].icon} ${GAMES[id].name}`), h('div', { class: 'muted' }, state.totalRounds ? `Runda ${state.roundIndex}/${state.totalRounds}` : `${id === 'popsauce-jklm' ? 'Pytanie' : 'Rozdanie'} ${state.roundIndex}`),
+      h('strong', {}, h('span', { class: 'emoji', 'aria-hidden': 'true' }, GAMES[id].icon), GAMES[id].name), h('div', { class: 'muted' }, state.totalRounds ? `Runda ${state.roundIndex}/${state.totalRounds}` : `${id === 'popsauce-jklm' ? 'Pytanie' : 'Rozdanie'} ${state.roundIndex}`),
       s.isHost && h('button', { class: 'small', onClick: () => { if (confirm('Przerwać grę i wrócić do lobby?')) s.send({ type: 'BACK_TO_LOBBY' }); } }, 'Zakończ')
     ]);
     g.board.update(state.players, s.playerId, id);

@@ -28,6 +28,7 @@ export const defaultSettings = (): RoomSettings => ({
   imageMode: 'text',
   popsauceScoring: 'speed-rank',
   popsauceTarget: 100,
+  popsauceHints: true,
   popsauceLevel: 'all',
   bombMode: 'normal',
   pokerStack: 1000,
@@ -286,6 +287,7 @@ export class RoomHost {
     if (typeof patch.bombAllowNoDiacritics === 'boolean') s.bombAllowNoDiacritics = patch.bombAllowNoDiacritics;
     if (patch.imageMode === 'text' || patch.imageMode === 'abcd') s.imageMode = patch.imageMode;
     if (patch.popsauceScoring === 'speed-rank' || patch.popsauceScoring === 'first-only') s.popsauceScoring = patch.popsauceScoring;
+    if (typeof patch.popsauceHints === 'boolean') s.popsauceHints = patch.popsauceHints;
     if ([30, 50, 100, 150, 200, 300].includes(patch.popsauceTarget!)) s.popsauceTarget = patch.popsauceTarget!;
     if (['all', 'mainstream', 'easy', 'medium', 'hard'].includes(patch.popsauceLevel!)) s.popsauceLevel = patch.popsauceLevel!;
     if (patch.bombMode === 'easy' || patch.bombMode === 'normal' || patch.bombMode === 'hard') s.bombMode = patch.bombMode;

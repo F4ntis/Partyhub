@@ -62,6 +62,7 @@ export interface RoomSettings {
   imageMode: 'text' | 'abcd';
   popsauceScoring: 'speed-rank' | 'first-only';
   popsauceTarget: number;
+  popsauceHints: boolean;
   popsauceLevel: 'all' | 'mainstream' | 'easy' | 'medium' | 'hard';
   bombMode: 'easy' | 'normal' | 'hard';
   pokerStack: 500 | 1000 | 2000;

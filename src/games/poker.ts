@@ -249,7 +249,7 @@ export const poker: GameDef = {
   blurb: 'Żetony, blefy i all-in. Bez prawdziwych pieniędzy.',
   score: { value: (s) => s.chips ?? 0, format: (s) => (s.chips ?? 0).toLocaleString('pl-PL') },
   icon: '🃏',
-  theme: 'g-teal',
+  theme: 'g-poker',
   rules: ['Dwie karty w ręce i pięć wspólnych — wygrywa najlepszy układ.', 'Na ruch masz 30 s, potem czekasz albo pasujesz.', 'Tylko żetony do zabawy, bez prawdziwych pieniędzy.'],
   minPlayers: 2,
   defaultRounds: 1,

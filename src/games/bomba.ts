@@ -1,5 +1,5 @@
 import { normalizePL } from '../core/normalize';
-import { chip, h, keyed, textInput } from '../ui/dom';
+import { captureTyping, chip, h, keyed, textInput } from '../ui/dom';
 import { createDictionary, type Dictionary } from './slownik';
 import { BasePlugin, dataUrl, fetchJson, playerOf, shuffle, type GameDef, type GameView, type ViewContext } from './common';
 
@@ -191,7 +191,9 @@ function marked(text: string, sub: string): (Node | string)[] {
 function view(): GameView {
   const top = h('div', { class: 'stack' });
   const input = textInput({ maxlength: 40, placeholder: 'Wpisz słowo…', 'aria-label': 'Słowo' });
-  const form = h('form', { class: 'row answer' }, input, h('button', { class: 'primary', type: 'submit' }, 'Wyślij'));
+  const send = h('button', { class: 'primary', type: 'submit' }, 'Wyślij');
+  const form = h('form', { class: 'row answer' }, input, send);
+  const release = captureTyping(input);
   const el = h('div', { class: 'stack' }, top, form);
   let ctx: ViewContext;
   let sentAt = 0;
@@ -204,13 +206,14 @@ function view(): GameView {
     ctx.action('typing', { text: input.value });
   };
   input.addEventListener('input', () => {
+    if (input.readOnly) return;
     if (!pending) pending = window.setTimeout(sendTyping, Math.max(0, TYPING_THROTTLE_MS - (performance.now() - sentAt)));
   });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     clearTimeout(pending);
     pending = 0;
-    if (input.value.trim()) ctx.action('submit', { text: input.value });
+    if (!input.readOnly && input.value.trim()) ctx.action('submit', { text: input.value });
     input.select();
   });
 
@@ -220,7 +223,10 @@ function view(): GameView {
       ctx = next;
       const pub = ctx.state.gamePublic as Pub;
       const myTurn = pub.stage === 'playing' && pub.activeId === ctx.me;
-      form.hidden = !myTurn;
+      // Pole zostaje na miejscu (bez skakania i bez utraty fokusu), tylko jest wyłączone.
+      input.readOnly = !myTurn;
+      send.disabled = !myTurn;
+      input.placeholder = myTurn ? 'Wpisz słowo…' : 'Czekaj na swoją kolej…';
       const key = `${pub.stage}:${pub.activeId}:${pub.sub}:${ctx.state.roundId}`;
       if (key !== turnKey) {
         turnKey = key;
@@ -252,7 +258,10 @@ function view(): GameView {
         ];
       });
     },
-    destroy: () => clearTimeout(pending)
+    destroy: () => {
+      clearTimeout(pending);
+      release();
+    }
   };
 }
 
@@ -280,7 +289,7 @@ export const bomba: GameDef = {
   },
   loadingText: 'Wczytuję słownik…',
   icon: '💣',
-  theme: 'g-orange',
+  theme: 'g-bomba',
   rules: ['Wpisz słowo zawierające podane litery.', 'Pełny słownik SJP.PL: odmiany też się liczą.', 'Nie zdążysz — tracisz serce. Wygrywa ostatni.'],
   minPlayers: 2,
   defaultRounds: 1,

@@ -128,6 +128,8 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
           group('Poziom', ...([['all', 'Wszystkie'], ['mainstream', 'Mainstream'], ['easy', 'Łatwy'], ['medium', 'Średni'], ['hard', 'Trudny']] as const).map(([v, l]) =>
             choice(l, s.popsauceLevel === v, () => set({ popsauceLevel: v })))),
           group('Gramy do (pkt)', ...[30, 50, 100, 150, 200, 300].map((n) => choice(String(n), s.popsauceTarget === n, () => set({ popsauceTarget: n })))),
+          group('Podpowiedzi', choice('Włączone', s.popsauceHints, () => set({ popsauceHints: true })),
+            choice('Wyłączone', !s.popsauceHints, () => set({ popsauceHints: false }))),
           group('Punktacja', choice('Wg szybkości', s.popsauceScoring === 'speed-rank', () => set({ popsauceScoring: 'speed-rank' })),
             choice('Tylko pierwszy', s.popsauceScoring === 'first-only', () => set({ popsauceScoring: 'first-only' }))),
           group('Odpowiedzi', choice('Wpisywanie', s.imageMode === 'text', () => set({ imageMode: 'text' })),
@@ -162,12 +164,13 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
     heading.textContent = `Gracze (${state.players.length}/15)`;
     keyed(games, s.gameId, () => (Object.keys(GAMES) as GameId[]).map((id) =>
       h('button', { type: 'button', class: `game ${GAMES[id].theme}${s.gameId === id ? ' selected' : ''}`, 'aria-pressed': String(s.gameId === id), disabled: !isHost, onClick: () => set({ gameId: id }) },
-        h('span', { class: 'game-icon', 'aria-hidden': 'true' }, GAMES[id].icon),
+        h('span', { class: 'game-icon emoji', 'aria-hidden': 'true' }, GAMES[id].icon),
         h('span', { class: 'game-text' }, h('strong', {}, GAMES[id].name), h('span', {}, GAMES[id].blurb)))));
     keyed(rules, s.gameId, () => [h('ul', {}, GAMES[s.gameId].rules.map((r) => h('li', {}, r)))]);
     keyed(options, [s, catalog], () => settingsControls(s));
     customForm.hidden = !(isHost && s.gameId === 'panstwa-miasta');
     const def = GAMES[s.gameId];
+    el.className = `page stack ${def.theme}`;
     const count = state.players.filter((p) => p.connected).length;
     keyed(start, [s.gameId, count], () => [
       isHost
