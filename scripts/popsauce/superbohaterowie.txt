@@ -55,3 +55,23 @@
 3|Szkarłatna Wiedźma;Scarlet Witch|Obrazek się nie wczytał — kliknij Pomiń|hero:579-scarlet-witch.jpg
 3|Gamora|Obrazek się nie wczytał — kliknij Pomiń|hero:275-gamora.jpg
 3|Zimowy Żołnierz;Winter Soldier|Obrazek się nie wczytał — kliknij Pomiń|hero:714-winter-soldier.jpg
+1|Drax;Drax Niszczyciel|Obrazek się nie wczytał — kliknij Pomiń|hero:234-drax-the-destroyer.jpg
+1|Darth Vader;Vader|Obrazek się nie wczytał — kliknij Pomiń|hero:208-darth-vader.jpg
+2|Two-Face;Dwie Twarze|Obrazek się nie wczytał — kliknij Pomiń|hero:678-two-face.jpg
+2|Poison Ivy;Trujący Bluszcz|Obrazek się nie wczytał — kliknij Pomiń|hero:522-poison-ivy.jpg
+2|Lex Luthor|Obrazek się nie wczytał — kliknij Pomiń|hero:405-lex-luthor.jpg
+2|Professor X;Profesor X|Obrazek się nie wczytał — kliknij Pomiń|hero:527-professor-x.jpg
+2|Nick Fury|Obrazek się nie wczytał — kliknij Pomiń|hero:489-nick-fury.jpg
+2|Falcon|Obrazek się nie wczytał — kliknij Pomiń|hero:251-falcon.jpg
+2|Red Skull;Czerwona Czaszka|Obrazek się nie wczytał — kliknij Pomiń|hero:550-red-skull.jpg
+2|Spawn|Obrazek się nie wczytał — kliknij Pomiń|hero:612-spawn.jpg
+2|Batgirl|Obrazek się nie wczytał — kliknij Pomiń|hero:63-batgirl.jpg
+3|Nightwing|Obrazek się nie wczytał — kliknij Pomiń|hero:491-nightwing.jpg
+3|Nebula|Obrazek się nie wczytał — kliknij Pomiń|hero:487-nebula.jpg
+3|Mantis|Obrazek się nie wczytał — kliknij Pomiń|hero:431-mantis.jpg
+3|Shazam|Obrazek się nie wczytał — kliknij Pomiń|hero:157-captain-marvel.jpg
+3|Doctor Doom;Doktor Doom|Obrazek się nie wczytał — kliknij Pomiń|hero:222-doctor-doom.jpg
+3|Galactus|Obrazek się nie wczytał — kliknij Pomiń|hero:273-galactus.jpg
+3|Darkseid|Obrazek się nie wczytał — kliknij Pomiń|hero:204-darkseid.jpg
+3|Sinestro|Obrazek się nie wczytał — kliknij Pomiń|hero:601-sinestro.jpg
+3|Scarecrow;Strach na Wróble|Obrazek się nie wczytał — kliknij Pomiń|hero:576-scarecrow.jpg

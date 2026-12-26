@@ -22,13 +22,13 @@
    "id": "marki",
    "name": "Marki",
    "file": "popsauce/marki.json",
-   "count": 71
+   "count": 103
   },
   {
    "id": "pokemony",
    "name": "Pokémony",
    "file": "popsauce/pokemony.json",
-   "count": 73
+   "count": 246
   },
   {
    "id": "filmy_animowane",
@@ -52,7 +52,7 @@
    "id": "gry_komputerowe",
    "name": "Gry komputerowe",
    "file": "popsauce/gry_komputerowe.json",
-   "count": 62
+   "count": 87
   },
   {
    "id": "gry_planszowe",
@@ -70,7 +70,7 @@
    "id": "superbohaterowie",
    "name": "Superbohaterowie",
    "file": "popsauce/superbohaterowie.json",
-   "count": 56
+   "count": 76
   },
   {
    "id": "internet_memy",
@@ -89,6 +89,12 @@
    "name": "Owoce i warzywa",
    "file": "popsauce/owoce_warzywa.json",
    "count": 36
+  },
+  {
+   "id": "mammonologia",
+   "name": "Mammonologia",
+   "file": "popsauce/mammonologia.json",
+   "count": 38
   },
   {
    "id": "cytaty",

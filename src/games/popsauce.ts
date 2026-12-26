@@ -190,6 +190,8 @@ async function getJson(url: string): Promise<unknown> {
 async function imageUrls(file: string): Promise<string[]> {
   const [, kind, value] = /^(\w+):(.+)$/.exec(file) ?? [];
   if (!kind) return /^images\/[\w-]+\/[\w-]+\.(webp|svg)$/.test(file) ? [dataUrl(file)] : [];
+  // Miniatury z Mammonopedii (CC BY-SA 4.0).
+  if (kind === 'wiki' && /^[0-9a-f]\/[0-9a-f]{2}\/[\w.%()-]+\/\d+px-[\w.%()-]+$/.test(value) && !value.includes('..')) return [`https://mammonopedia.pl/images/thumb/${value}`];
   if (kind === 'rawg' && /^[\w-]+(\/[\w-]+)*\.(jpg|jpeg|png|webp)$/.test(value)) return [`https://media.rawg.io/media/${value}`];
   if (kind === 'pokemon' && /^\d{1,4}$/.test(value)) return [`${RAW}/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${value}.png`];
   if (kind === 'hero' && /^[\w-]+\.jpg$/.test(value)) return [`${RAW}/akabab/superhero-api/master/api/images/md/${value}`];

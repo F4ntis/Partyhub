@@ -115,12 +115,13 @@ pack('stolice', 'Stolice', CAPITALS.split(';').map((entry) => {
 
 // --- Marki: loga z Simple Icons (bez logotypów będących samą nazwą) ---
 const BRANDS = [
+  '1 samsung Samsung;1 sony Sony;2 intel Intel;2 amd AMD;1 paypal PayPal;1 uber Uber;2 ikea IKEA;1 xiaomi Xiaomi;2 lg LG;2 asus Asus;2 acer Acer;2 lenovo Lenovo;2 dell Dell;2 hp HP;2 kfc KFC;1 burgerking Burger King;2 redbull Red Bull;2 puma Puma;2 newbalance New Balance;2 reebok Reebok;2 jordan Jordan,Air Jordan;2 underarmour Under Armour;2 ford Ford;2 fiat Fiat;2 kia Kia;2 jeep Jeep;2 dacia Dacia;2 bentley Bentley;2 bugatti Bugatti;2 maserati Maserati;2 ducati Ducati;2 yamahacorporation Yamaha;2 notion Notion;2 roblox Roblox;2 wikipedia Wikipedia;2 gmail Gmail;2 zoom Zoom;2 dropbox Dropbox;3 tauri Tauri;3 godotengine Godot,Godot Engine;3 obsidian Obsidian;3 wordpress WordPress;3 docker Docker;3 git Git;3 shazam Shazam;3 ebay eBay;3 allegro Allegro;3 zara Zara;3 hbomax HBO Max,HBO;3 crunchyroll Crunchyroll;3 soundcloud SoundCloud',
   '0 apple Apple;0 mcdonalds McDonald’s,McDonalds,Mak;0 nike Nike;0 adidas Adidas;0 youtube YouTube;0 facebook Facebook;0 instagram Instagram;0 tiktok TikTok;0 spotify Spotify;0 netflix Netflix;0 playstation PlayStation;0 google Google;0 whatsapp WhatsApp;0 messenger Messenger;0 snapchat Snapchat;0 discord Discord;0 mercedes Mercedes;0 bmw BMW;0 audi Audi;0 starbucks Starbucks',
   '1 twitch Twitch;1 x X,Twitter;1 telegram Telegram;1 linux Linux,Tux;1 android Android;1 googlechrome Google Chrome,Chrome;1 firefoxbrowser Firefox,Mozilla Firefox;1 opera Opera;1 safari Safari;1 steam Steam;1 reddit Reddit;1 pinterest Pinterest;1 volkswagen Volkswagen,VW;1 toyota Toyota;1 renault Renault;1 peugeot Peugeot;1 citroen Citroën;1 ferrari Ferrari;1 lamborghini Lamborghini;1 porsche Porsche;1 mastercard Mastercard;1 shell Shell;1 airbnb Airbnb',
   '2 opel Opel;2 skoda Škoda;2 hyundai Hyundai;2 mazda Mazda;2 nissan Nissan;2 subaru Subaru;2 volvo Volvo;2 tesla Tesla;2 mitsubishi Mitsubishi;2 suzuki Suzuki;2 chevrolet Chevrolet;2 honda Honda;2 huawei Huawei;2 valorant Valorant;2 riotgames Riot Games;2 ubisoft Ubisoft;2 rockstargames Rockstar Games,Rockstar;2 unity Unity;2 github GitHub;2 duolingo Duolingo;2 kick Kick;2 vinted Vinted;2 nvidia Nvidia;2 razer Razer',
   '3 seat Seat;3 figma Figma;3 blender Blender;3 unrealengine Unreal Engine,Unreal;3 signal Signal;3 viber Viber;3 corsair Corsair;3 anthropic Anthropic;3 auchan Auchan;3 carrefour Carrefour;3 python Python;3 javascript JavaScript,JS;3 epicgames Epic Games'
 ].join(';').split(';');
-const WORDMARKS = new Set(['javascript', 'epicgames', 'auchan', 'bmw', 'peugeot', 'porsche', 'nissan', 'volvo']); // znak zawiera nazwę — zdradzałby odpowiedź
+const WORDMARKS = new Set(['samsung', 'sony', 'intel', 'amd', 'ikea', 'lg', 'asus', 'acer', 'lenovo', 'dell', 'hp', 'kfc', 'ford', 'fiat', 'kia', 'jeep', 'zara', 'ebay', 'uber', 'javascript', 'epicgames', 'auchan', 'bmw', 'peugeot', 'porsche', 'nissan', 'volvo']); // znak zawiera nazwę — zdradzałby odpowiedź
 const icons = new Map(Object.values(simpleIcons).map((i) => [i.slug, i]));
 function logo(icon) {
   const hex = parseInt(icon.hex, 16);
@@ -143,8 +144,8 @@ pack('marki', 'Marki', BRANDS.flatMap((entry) => {
 const POKE = [
   [25, 1, 4, 7, 39, 52, 54, 94, 133, 143, 150],
   [2, 5, 8, 6, 9, 3, 12, 16, 23, 37, 50, 63, 74, 92, 129, 130, 131, 151, 175, 448],
-  [10, 19, 21, 27, 35, 41, 43, 56, 58, 60, 66, 72, 77, 79, 81, 95, 104, 109, 113, 123, 127, 132, 134, 135, 136, 147, 149],
-  [152, 155, 158, 172, 183, 196, 197, 212, 248, 249, 250, 257, 282, 384, 445]
+  [10, 19, 21, 27, 35, 41, 43, 56, 58, 60, 66, 72, 77, 79, 81, 95, 104, 109, 113, 123, 127, 132, 134, 135, 136, 147, 149, 11, 13, 14, 15, 17, 18, 20, 22, 24, 26, 28, 29, 30, 31, 32, 33, 34, 36, 38, 40, 42, 44, 45, 46, 47, 48, 49, 51, 53, 55, 57, 59, 61, 62, 64, 65, 67, 68, 69, 70, 71, 73, 75, 76, 78, 80, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 93, 96, 97, 98, 99, 100, 101, 102, 103, 105, 106, 107, 108, 110, 111, 112, 114, 115, 116, 117, 118, 119, 120, 121, 122, 124, 125, 126, 128, 137, 138, 139, 140, 141, 142, 144, 145, 146, 148],
+  [152, 155, 158, 172, 183, 196, 197, 212, 248, 249, 250, 257, 282, 384, 445, 153, 154, 156, 157, 159, 160, 161, 163, 169, 176, 179, 185, 194, 200, 202, 208, 214, 215, 229, 245, 251, 252, 255, 258, 280, 302, 303, 306, 330, 334, 350, 359, 373, 376, 380, 381, 383, 385, 387, 390, 393, 403, 417, 425, 443, 447, 470, 471, 483, 484, 487, 493, 494, 495, 498, 501, 570, 571, 609, 635, 643, 644, 650, 653, 656, 658, 700, 722, 725, 728, 744, 778, 810, 813, 816, 906, 909, 912]
 ];
 pack('pokemony', 'Pokémony', POKE.flatMap((ids, level) => ids.map((id) => item(pokemon.getName(id, 'en'), [], level, {
   type: 'image', pokemon: id, question: 'Jaki to Pokémon?',
@@ -161,6 +162,7 @@ const TV = {
 /** Kategorie pokazywane wyłącznie z obrazkiem — hasła bez źródła pomijamy. */
 const PICTURES_ONLY = new Set(['seriale', 'kreskowki', 'gry_komputerowe', 'superbohaterowie', 'internet_memy']);
 const SOURCES = {
+  wiki: { license: 'CC BY-SA 4.0', author: 'Mammonopedia', sourceUrl: 'https://mammonopedia.pl/' },
   tv: { license: 'CC BY-SA', author: 'TVmaze', sourceUrl: 'https://www.tvmaze.com/' },
   tmdb: { license: '© właściciele praw; dane TMDB', author: 'TMDB', sourceUrl: 'https://www.themoviedb.org/' },
   steam: { license: '© twórcy gry', author: 'Steam', sourceUrl: 'https://store.steampowered.com/' },
@@ -178,7 +180,7 @@ function picture(id, answer, aliases, src) {
   }
   return src ? { remote: src, ...SOURCES[src.split(':')[0]] } : {};
 }
-const ORDER = ['filmy_animowane', 'kreskowki', 'seriale', 'gry_komputerowe', 'gry_planszowe', 'komiksy', 'superbohaterowie', 'internet_memy', 'sport', 'owoce_warzywa'];
+const ORDER = ['filmy_animowane', 'kreskowki', 'seriale', 'gry_komputerowe', 'gry_planszowe', 'komiksy', 'superbohaterowie', 'internet_memy', 'sport', 'owoce_warzywa', 'mammonologia'];
 for (const id of ORDER) {
   const [head, ...lines] = readFileSync(`${root}scripts/popsauce/${id}.txt`, 'utf8').trim().split('\n');
   const [name, question] = head.slice(1).split('|');
@@ -199,6 +201,13 @@ for (const id of ORDER) {
       return item(answer, aliases, Number(level), {
         type: 'image', question, file: image('internet', src, logo(icon)),
         license: 'CC0 (znak towarowy należy do właściciela)', author: 'Simple Icons', sourceUrl: 'https://simpleicons.org/'
+      });
+    }
+    // Przy obrazku z wiki treść pytania jest nad zdjęciem, więc bez niej nie wiadomo, o co chodzi.
+    if (id === 'mammonologia') {
+      return item(answer, aliases, Number(level), {
+        type: 'quote', question: src ? text : question, text: src ? 'Obrazek się nie wczytał' : text,
+        ...(src ? { remote: src, ...SOURCES.wiki } : { ...SOURCES.wiki })
       });
     }
     return item(answer, aliases, Number(level), { type: 'quote', question, text, ...own, ...picture(id, answer, aliases, src) });
