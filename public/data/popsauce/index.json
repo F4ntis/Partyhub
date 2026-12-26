@@ -34,13 +34,13 @@
    "id": "filmy_animowane",
    "name": "Filmy animowane",
    "file": "popsauce/filmy_animowane.json",
-   "count": 44
+   "count": 93
   },
   {
    "id": "kreskowki",
    "name": "Kreskówki",
    "file": "popsauce/kreskowki.json",
-   "count": 22
+   "count": 62
   },
   {
    "id": "seriale",
@@ -52,7 +52,7 @@
    "id": "gry_komputerowe",
    "name": "Gry komputerowe",
    "file": "popsauce/gry_komputerowe.json",
-   "count": 87
+   "count": 156
   },
   {
    "id": "gry_planszowe",

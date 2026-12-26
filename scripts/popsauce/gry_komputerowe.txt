@@ -97,3 +97,72 @@
 1|Pokémon;Pokemon|Obrazek się nie wczytał — kliknij Pomiń|snap:gb/Pokemon - Red Version (USA, Europe) (SGB Enhanced)
 2|Kirby;Kirby's Dream Land|Obrazek się nie wczytał — kliknij Pomiń|snap:gb/Kirby's Dream Land (USA, Europe)
 3|Wario Land;Wario|Obrazek się nie wczytał — kliknij Pomiń|snap:gb/Wario Land - Super Mario Land 3 (World)
+1|Hogwarts Legacy;Dziedzictwo Hogwartu|🧙🏰🪄|steam:990080
+2|Sekiro|🥷🗡️🏯|steam:814380
+1|Dark Souls;Dark Souls III;Dark Souls 3|💀🔥⚔️|steam:374320
+1|Doom;DOOM Eternal|👹🔫🔥|steam:782330
+1|Resident Evil 4;Resident Evil|🧟🔫🌾|steam:2050650
+2|Resident Evil Village|🧛‍♀️🏰❄️|steam:1196590
+2|Monster Hunter World;Monster Hunter|🐉🗡️🍖|steam:582010
+2|Death Stranding|📦👶⛰️|steam:1190460
+2|Horizon Zero Dawn;Horizon|🏹🦖🤖|steam:1151640
+1|Assassin's Creed Odyssey;Assassin's Creed|🦅🗡️🏛️|steam:812140
+2|Assassin's Creed Origins|🦅🐪🔺|steam:582160
+1|Tomb Raider|🏹👩🗿|steam:203160
+1|Fallout 4;Fallout|☢️🐕🦾|steam:377160
+2|Fallout New Vegas;Fallout: New Vegas|☢️🎰🤠|steam:22380
+2|Mass Effect|🚀👽🌌|steam:1328670
+2|Dragon Age Inkwizycja;Dragon Age|🐲⚔️👁️|steam:1222690
+2|BioShock Infinite;BioShock|🎈🏙️🐦|steam:8870
+2|Dishonored|🗡️🐀🎭|steam:205100
+2|Metro Exodus;Metro|🚂☢️😷|steam:412020
+2|Satisfactory|🏭⚙️🪐|steam:526870
+2|RimWorld|🛖👨‍🌾🛸|steam:294100
+2|Slay the Spire|🃏🗼|steam:646570
+1|Vampire Survivors|🧛🧄💥|steam:1794680
+1|Balatro|🃏🤡💰|steam:2379780
+2|Inscryption|🃏🕯️🐿️|steam:1092790
+1|It Takes Two|👫🔨🧲|steam:1426210
+1|Overcooked;Overcooked 2|👨‍🍳🔥🍅|steam:728880
+2|Deep Rock Galactic|⛏️🪲🍺|steam:548430
+1|Helldivers 2;Helldivers|🪖🪲🚀|steam:553850
+1|Palworld|🐑🔫🌳|steam:1623730
+2|Sons of the Forest|🌲🪓👹|steam:1326470
+2|Don't Starve;Don't Starve Together|🎩🔥🌑|steam:322330
+2|Ori;Ori and the Will of the Wisps|✨🦉🌳|steam:1057090
+2|Little Nightmares|🧒🟡🕯️|steam:424840
+3|Inside|👦🔦🐖|steam:304430
+3|Limbo|⬛👦🕷️|steam:48000
+2|Firewatch|🔥🗼📻|steam:383870
+1|Ghost of Tsushima|🥷🌸🐎|steam:2215430
+1|Marvel's Spider-Man;Spider-Man|🕷️🏙️🎮|steam:1817070
+1|Black Myth: Wukong;Wukong;Black Myth Wukong|🐒🪄|steam:2358720
+1|Kingdom Come: Deliverance II;Kingdom Come;KCD2|⚔️🏰🇨🇿|steam:1771300
+2|Manor Lords|🏘️🌾⚔️|steam:1363080
+2|Age of Empires IV;Age of Empires|🏹🏰📜|steam:1466860
+2|Starfield|🚀🪐👨‍🚀|steam:1716740
+2|ARK;ARK Survival Evolved|🦖🏝️🪓|steam:346110
+2|No Man's Sky|🪐🚀🌈|steam:275850
+2|BeamNG.drive;BeamNG|🚗💥|steam:284160
+1|Farming Simulator;Farming Simulator 22|🚜🌾|steam:1248130
+2|House Flipper|🏠🖌️💸|steam:613100
+3|Car Mechanic Simulator|🔧🚗|steam:1190000
+3|Superhot|🔴⏱️🔫|steam:322500
+2|Dead Cells|🔥🗡️🏰|steam:588650
+3|Papers, Please;Papers Please|🛂📄|steam:239030
+2|Balloon Fight|Obrazek się nie wczytał — kliknij Pomiń|snap:nes/Balloon Fight (USA)
+2|Punch-Out;Punch Out|Obrazek się nie wczytał — kliknij Pomiń|snap:nes/Punch-Out!! (USA)
+2|Ninja Gaiden|Obrazek się nie wczytał — kliknij Pomiń|snap:nes/Ninja Gaiden (USA)
+2|Kirby's Adventure;Kirby|Obrazek się nie wczytał — kliknij Pomiń|snap:nes/Kirby's Adventure (USA)
+2|DuckTales;Kacze opowieści|Obrazek się nie wczytał — kliknij Pomiń|snap:nes/DuckTales (USA)
+2|Tiny Toon;Tiny Toon Adventures|Obrazek się nie wczytał — kliknij Pomiń|snap:nes/Tiny Toon Adventures (USA)
+3|Lode Runner|Obrazek się nie wczytał — kliknij Pomiń|snap:nes/Lode Runner (USA)
+1|Super Mario World|Obrazek się nie wczytał — kliknij Pomiń|snap:snes/Super Mario World (USA)
+2|Yoshi's Island;Super Mario World 2|Obrazek się nie wczytał — kliknij Pomiń|snap:snes/Super Mario World 2 - Yoshi's Island (USA)
+2|Zelda A Link to the Past;Zelda;The Legend of Zelda|Obrazek się nie wczytał — kliknij Pomiń|snap:snes/Legend of Zelda, The - A Link to the Past (USA)
+1|Król Lew;The Lion King;Lion King|Obrazek się nie wczytał — kliknij Pomiń|snap:snes/Lion King, The (USA)
+3|Harvest Moon|Obrazek się nie wczytał — kliknij Pomiń|snap:snes/Harvest Moon (USA)
+2|Sonic 2;Sonic the Hedgehog 2;Sonic|Obrazek się nie wczytał — kliknij Pomiń|snap:md/Sonic The Hedgehog 2 (World)
+2|Aladdin;Alladyn|Obrazek się nie wczytał — kliknij Pomiń|snap:md/Aladdin (USA)
+3|Vectorman|Obrazek się nie wczytał — kliknij Pomiń|snap:md/Vectorman (USA, Europe)
+2|Dr. Mario;Dr Mario|Obrazek się nie wczytał — kliknij Pomiń|snap:gb/Dr. Mario (World)
