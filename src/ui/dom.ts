@@ -1,4 +1,5 @@
 import type { PlayerPublic } from '../core/contracts';
+import { isMuted, toggleMuted } from '../core/sound';
 
 type Child = Node | string | number | null | undefined | false;
 
@@ -75,4 +76,22 @@ export function captureTyping(input: HTMLInputElement): () => void {
     document.removeEventListener('keydown', onKey);
     document.removeEventListener('click', onClick);
   };
+}
+
+/** Przycisk wyciszenia dźwięków (stan zapamiętany na urządzeniu). */
+export function muteButton(): HTMLButtonElement {
+  const label = () => (isMuted() ? '🔇 Dźwięk wyłączony' : '🔊 Dźwięk włączony');
+  const b = h('button', { type: 'button', class: 'small mute' }, label());
+  b.addEventListener('click', () => {
+    toggleMuted();
+    b.textContent = label();
+  });
+  return b;
+}
+
+/** Uruchamia animację CSS od nowa. */
+export function flash(el: HTMLElement, name: string): void {
+  el.classList.remove(name);
+  void el.offsetWidth;
+  el.classList.add(name);
 }

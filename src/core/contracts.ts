@@ -53,6 +53,7 @@ export interface RoomSettings {
   roundsCount: number;
   passwordRequired: boolean;
   // Opcje specyficzne dla gier:
+  czolkoMode: 'live' | 'online';
   impostorCount: 1 | 2 | 3;
   impostorPairMode: boolean;
   pmExcludedLetters: string[];

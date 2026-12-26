@@ -1,5 +1,7 @@
 import { normalizePL } from '../core/normalize';
 import { chip, h, keyed, textInput } from '../ui/dom';
+import { loadPool } from './bomba';
+import type { Dictionary } from './slownik';
 import { BasePlugin, fetchJson, playerOf, points, shuffle, type GameDef, type GameView } from './common';
 
 const TIMES = { preload: 3000, playing: 90_000, stop: 10_000, voting: 45_000, reveal: 8000 };
@@ -9,6 +11,8 @@ interface Entry {
   id: string;
   text: string;
   auto: boolean;
+  /** Wstępna ocena z list; gracze i tak głosują. */
+  check: 'found' | 'missing' | 'word' | null;
   yes: number;
   no: number;
 }
@@ -21,6 +25,24 @@ interface Pub {
   done: string[];
   points: [string, number][];
 }
+const LISTS: Record<string, string> = {
+  'Państwo': 'panstwa',
+  'Miasto': 'miasta',
+  'Polskie miasto': 'miasta_polskie',
+  'Zwierzę': 'zwierzeta',
+  'Roślina': 'rosliny',
+  'Imię': 'imiona'
+};
+/** „Rzecz”: można sprawdzić tylko, czy słowo istnieje. */
+const WORD_CATEGORY = 'Rzecz';
+
+interface Pool {
+  lists: Record<string, Set<string>>;
+  dict: Dictionary | null;
+}
+
+const key = (s: string) => normalizePL(s, true).replace(/-/g, ' ');
+
 interface Priv {
   answers: string[];
   votes: Record<string, boolean>;
@@ -36,8 +58,10 @@ class PanstwaMiasta extends BasePlugin<Pub, Priv> {
   private done = new Set<string>();
   private stopperId: string | null = null;
   private points = new Map<string, number>();
+  private pool: Pool = { lists: {}, dict: null };
 
-  protected setup(): void {
+  protected setup(pool: unknown): void {
+    this.pool = pool as Pool;
     this.categories = this.settings.selectedCategories;
     this.startRound(1);
   }
@@ -107,16 +131,28 @@ class PanstwaMiasta extends BasePlugin<Pub, Priv> {
     this.checkDone();
   }
 
+  private check(category: string, text: string): Entry['check'] {
+    const list = this.pool.lists[category];
+    if (list) return list.has(key(text)) ? 'found' : 'missing';
+    if (category === WORD_CATEGORY && this.pool.dict) {
+      const found = text.toLocaleLowerCase('pl-PL').split(/\s+/).every((w) => this.pool.dict!.find(w, true));
+      return found ? 'word' : 'missing';
+    }
+    return null;
+  }
+
   private entries(): Entry[][] {
     const prefix = normalizePL(this.letter);
-    return this.categories.map((_, cat) =>
+    return this.categories.map((category, cat) =>
       this.ids.map((id) => {
         const text = this.answers.get(id)?.[cat] ?? '';
         const votes = [...(this.votes.get(`${cat}:${id}`)?.values() ?? [])];
+        const auto = !text || !normalizePL(text).startsWith(prefix);
         return {
           id,
           text,
-          auto: !text || !normalizePL(text).startsWith(prefix),
+          auto,
+          check: auto ? null : this.check(category, text),
           yes: votes.filter(Boolean).length,
           no: votes.filter((v) => !v).length
         };
@@ -253,7 +289,9 @@ function view(): GameView {
                 const mine = priv.votes[`${cat}:${e.id}`];
                 return h('div', { class: `entry${e.auto ? ' rejected' : ''}` },
                   chip(playerOf(ctx.state, e.id)),
-                  h('strong', { class: 'grow' }, e.text || '—'),
+                  h('strong', { class: 'grow' }, e.text || '—',
+                    e.check && h('small', { class: `verdict ${e.check === 'missing' ? 'muted' : 'ok'}` },
+                      e.check === 'found' ? '✔ znalezione' : e.check === 'word' ? '✔ słowo istnieje' : '? nie znaleziono')),
                   e.auto
                     ? h('span', { class: 'muted' }, '0 pkt')
                     : h('span', { class: 'votes' },
@@ -288,15 +326,22 @@ export const panstwaMiasta: GameDef = {
   name: 'Państwa-Miasta',
   blurb: 'Litera, kategorie i wyścig z czasem.',
   score: points,
+  loadingText: 'Wczytuję listy…',
   icon: '🌍',
   theme: 'g-pm',
-  rules: ['Wypełnij kategorie słowami na wylosowaną literę.', 'Po wypełnieniu wszystkich możesz wcisnąć STOP — zostaje 10 s.', 'Unikalne 10 pkt, powtórzone 5, jedyne w kategorii 15.'],
+  rules: ['Wypełnij kategorie słowami na wylosowaną literę.', 'Po wypełnieniu wszystkich możesz wcisnąć STOP — zostaje 10 s.', 'Unikalne 10 pkt, powtórzone 5, jedyne w kategorii 15.', 'Oznaczenie „znalezione” to tylko podpowiedź — decyduje głosowanie.'],
   minPlayers: 2,
   defaultRounds: 3,
   defaultCategories: ['Państwo', 'Miasto', 'Imię', 'Zwierzę', 'Roślina', 'Rzecz'],
   load: async (s) => {
     if (!s.selectedCategories.length) throw new Error('Wybierz przynajmniej jedną kategorię.');
-    return fetchJson<PmSets>('kategorie_pm.json');
+    const lists: Pool['lists'] = {};
+    await Promise.all(s.selectedCategories.filter((c) => LISTS[c]).map(async (c) => {
+      const { words } = await fetchJson<{ words: string[] }>(`pm/${LISTS[c]}.json`);
+      lists[c] = new Set(words.map(key));
+    }));
+    const dict = s.selectedCategories.includes(WORD_CATEGORY) ? (await loadPool()).dict : null;
+    return { lists, dict } satisfies Pool;
   },
   create: () => new PanstwaMiasta(),
   view

@@ -260,3 +260,30 @@ input[type='range'] { padding: 0; border: 0; accent-color: var(--primary); }
 .hint { min-height: 1.5em; }
 .status { min-height: 2.6em; display: flex; align-items: center; justify-content: center; }
 input[readonly] { opacity: .55; }
+
+.mute { align-self: center; }
+.bombbox { position: relative; align-self: center; }
+.fuse { position: absolute; right: -22px; top: -10px; width: 40px; height: 36px; }
+.fuse i { position: absolute; font-style: normal; font-size: 1.2rem; animation: spark .45s infinite alternate; }
+.fuse i:nth-child(1) { left: 0; top: 0; }
+.fuse i:nth-child(2) { left: 20px; top: 16px; animation-delay: .2s; }
+.fuse i:nth-child(3) { left: 10px; top: 6px; animation-delay: .1s; }
+.boom { position: fixed; inset: 0; z-index: 8; display: grid; place-items: center; font-size: 9rem; pointer-events: none; opacity: 0; }
+.boom.go { animation: boom .8s ease-out; }
+.bombgame.quake { animation: shake .5s 2; }
+.bombgame.shake .answer { animation: shake .35s 2; }
+.bombgame.good .answer { animation: good .6s; }
+@keyframes spark { from { transform: scale(.6); opacity: .4; } to { transform: scale(1.2); opacity: 1; } }
+@keyframes boom { 0% { opacity: 1; transform: scale(.3); background: rgb(253 224 71 / .8); } 100% { opacity: 0; transform: scale(2); background: rgb(249 115 22 / 0); } }
+@keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+@keyframes good { 30% { box-shadow: 0 0 0 6px #22c55e; background: #dcfce7; } }
+@media (prefers-reduced-motion: reduce) {
+  .fuse i, .boom.go, .bombgame.quake, .bombgame.shake .answer, .bombgame.good .answer { animation: none; }
+}
+.verdict { display: block; font-weight: 600; font-size: .75rem; }
+.presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+button.armed { background: #b91c1c; color: #fff; border-color: #b91c1c; }
+input[type='number'] { text-align: center; font-weight: 800; }
+.ask { padding: 10px; gap: 6px; }
+.replies { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.replies button { padding: 4px; }

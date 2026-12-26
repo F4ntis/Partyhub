@@ -19,6 +19,7 @@ export const defaultSettings = (): RoomSettings => ({
   selectedCategories: [...GAMES.czolko.defaultCategories],
   roundsCount: GAMES.czolko.defaultRounds,
   passwordRequired: false,
+  czolkoMode: 'live',
   impostorCount: 1,
   impostorPairMode: false,
   pmExcludedLetters: ['Ą', 'Ć', 'Ę', 'Ń', 'Ó', 'Q', 'V', 'X', 'Y', 'Ź', 'Ż'],
@@ -276,6 +277,7 @@ export class RoomHost {
         .slice(0, 30);
     }
     if (Number.isInteger(patch.roundsCount)) s.roundsCount = Math.min(15, Math.max(1, patch.roundsCount!));
+    if (patch.czolkoMode === 'live' || patch.czolkoMode === 'online') s.czolkoMode = patch.czolkoMode;
     if ([1, 2, 3].includes(patch.impostorCount!)) {
       s.impostorCount = patch.impostorCount!;
       this.impostorCountTouched = true;

@@ -90,7 +90,11 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
       group(title, ...items.map((c) => choice('isSpecial' in c && c.isSpecial ? `⭐ ${c.name} (PL Specjalna)` : c.name, s.selectedCategories.includes(c.id), () => set({ selectedCategories: toggleIn(s.selectedCategories, c.id) }))));
     switch (s.gameId) {
       case 'czolko':
-        return [cats('Kategorie', catalog.categories)];
+        return [
+          group('Tryb', choice('Na żywo', s.czolkoMode === 'live', () => set({ czolkoMode: 'live' })),
+            choice('Online (pytania na ekranie)', s.czolkoMode === 'online', () => set({ czolkoMode: 'online' }))),
+          cats('Kategorie', catalog.categories)
+        ];
       case 'impostor':
         return [
           cats('Kategorie', catalog.categories),

@@ -9,13 +9,15 @@
     "preview": "vite preview",
     "data:bomb": "node --max-old-space-size=4096 scripts/build_bomb_dict.mjs",
     "data:images": "node scripts/build-images-pack.mjs",
-    "data:popsauce": "node scripts/build_popsauce.mjs"
+    "data:popsauce": "node scripts/build_popsauce.mjs",
+    "data:pm": "node scripts/build_pm.mjs"
   },
   "dependencies": {
     "peerjs": "^1.5.5"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "all-the-cities": "^3.1.0",
     "d3-geo": "^3.1.2",
     "flag-icons": "^7.10.0",
     "pokemon": "^3.3.1",

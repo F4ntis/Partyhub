@@ -153,20 +153,48 @@ function view(): GameView {
   const el = h('div', { class: 'stack' }, table, mine, actions);
   let ctx: ViewContext;
   let wasMyTurn = false;
+  // Wpisana kwota przetrwa odświeżenia ekranu w obrębie tego samego ruchu.
+  let draft = { key: '', to: 0 };
   const money = (n: number) => n.toLocaleString('pl-PL');
 
   function controls(legal: Legal, pot: number): HTMLElement[] {
     const clamp = (v: number) => Math.min(legal.maxTo, Math.max(legal.minTo, Math.round(v)));
-    let to = legal.minTo;
-    const raise = h('button', { type: 'button', onClick: () => ctx.action('raise', { to }) });
-    const slider = h('input', { type: 'range', min: legal.minTo, max: legal.maxTo, step: 1, value: to, 'aria-label': 'Kwota podbicia' });
-    const set = (v: number) => {
-      to = clamp(v);
-      slider.value = String(to);
-      raise.textContent = to === legal.maxTo ? `All-in ${money(to)}` : `Podbij do ${money(to)}`;
+    const turn = `${ctx.state.roundId}:${legal.toCall}:${legal.minTo}:${legal.maxTo}`;
+    if (draft.key !== turn) draft = { key: turn, to: legal.minTo };
+    let armed = 0;
+    const raise = h('button', { type: 'button' });
+    const slider = h('input', { type: 'range', min: legal.minTo, max: legal.maxTo, step: 1, value: draft.to, 'aria-label': 'Kwota podbicia' });
+    const amount = h('input', { type: 'number', inputmode: 'numeric', min: legal.minTo, max: legal.maxTo, value: draft.to, 'aria-label': 'Wpisz kwotę' });
+    const label = () => {
+      clearTimeout(armed);
+      armed = 0;
+      raise.classList.remove('armed');
+      raise.textContent = draft.to === legal.maxTo ? `All-in ${money(draft.to)}` : `Podbij do ${money(draft.to)}`;
     };
+    const set = (v: number) => {
+      draft.to = clamp(v);
+      slider.value = amount.value = String(draft.to);
+      label();
+    };
+    raise.addEventListener('click', () => {
+      // All-in wymaga drugiego stuknięcia.
+      if (draft.to === legal.maxTo && !armed) {
+        raise.classList.add('armed');
+        raise.textContent = 'Stuknij ponownie: All-in';
+        armed = window.setTimeout(label, 3000);
+        return;
+      }
+      ctx.action('raise', { to: draft.to });
+    });
     slider.addEventListener('input', () => set(Number(slider.value)));
-    set(legal.minTo);
+    // Podczas pisania nie poprawiamy pola; przycisk pokazuje kwotę już przyciętą do zakresu.
+    amount.addEventListener('input', () => {
+      draft.to = clamp(Number(amount.value) || legal.minTo);
+      slider.value = String(draft.to);
+      label();
+    });
+    amount.addEventListener('change', () => set(draft.to));
+    set(draft.to);
     const main = h('div', { class: 'row' },
       h('button', { type: 'button', onClick: () => ctx.action('fold') }, 'Pas'),
       legal.canCheck
@@ -174,9 +202,11 @@ function view(): GameView {
         : h('button', { type: 'button', class: 'primary', onClick: () => ctx.action('call') }, `Sprawdzam ${money(legal.toCall)}`),
       legal.canRaise && raise);
     if (!legal.canRaise) return [main];
-    const preset = (label: string, v: number) => h('button', { type: 'button', class: 'small', onClick: () => set(v) }, label);
-    return [main, h('div', { class: 'card stack' }, slider,
-      h('div', { class: 'row' }, preset('Min', legal.minTo), preset('½ puli', pot / 2 + legal.toCall), preset('Pula', pot + legal.toCall), preset('All-in', legal.maxTo)))];
+    const preset = (text: string, value: () => number) => h('button', { type: 'button', class: 'small', onClick: () => set(value()) }, text);
+    return [main, h('div', { class: 'card stack' }, slider, amount,
+      h('div', { class: 'presets' },
+        preset('+20', () => draft.to + 20), preset('+100', () => draft.to + 100), preset('+500', () => draft.to + 500),
+        preset('½ puli', () => pot / 2 + legal.toCall), preset('Pula', () => pot + legal.toCall), preset('Maks (All-in)', () => legal.maxTo)))];
   }
 
   return {

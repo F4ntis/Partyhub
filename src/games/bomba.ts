@@ -1,5 +1,6 @@
 import { normalizePL } from '../core/normalize';
-import { captureTyping, chip, h, keyed, textInput } from '../ui/dom';
+import { play } from '../core/sound';
+import { captureTyping, chip, flash, h, keyed, muteButton, textInput } from '../ui/dom';
 import { createDictionary, type Dictionary } from './slownik';
 import { BasePlugin, dataUrl, fetchJson, playerOf, shuffle, type GameDef, type GameView, type ViewContext } from './common';
 
@@ -194,7 +195,13 @@ function view(): GameView {
   const send = h('button', { class: 'primary', type: 'submit' }, 'Wyślij');
   const form = h('form', { class: 'row answer' }, input, send);
   const release = captureTyping(input);
-  const el = h('div', { class: 'stack' }, top, form);
+  const boom = h('div', { class: 'boom', 'aria-hidden': 'true' }, '💥');
+  const el = h('div', { class: 'stack bombgame' }, top, form, muteButton(), boom);
+  let seen: { explosions: number; word: string | null; reject: number; mine: boolean } | null = null;
+  // Tykanie w stałym rytmie — nie zdradza, ile zostało czasu.
+  const ticker = window.setInterval(() => {
+    if ((ctx?.state.gamePublic as Pub | undefined)?.stage === 'playing') play('tick');
+  }, 700);
   let ctx: ViewContext;
   let sentAt = 0;
   let pending = 0;
@@ -238,6 +245,9 @@ function view(): GameView {
           navigator.vibrate?.(200);
         }
       }
+      const now = { explosions: pub.explosions, word: pub.lastWord, reject: pub.reject?.n ?? 0, mine: myTurn };
+      const prev = seen;
+      seen = now;
       keyed(top, [pub, myTurn], () => {
         const lives = h('div', { class: 'roster' }, pub.lives.map(([id, n]) =>
           h('div', { class: `card seat${id === pub.activeId && pub.stage === 'playing' ? ' selected' : ''}` },
@@ -249,7 +259,9 @@ function view(): GameView {
         }
         return [
           h('div', { class: 'center' }, myTurn ? h('div', { class: 'your-turn' }, '🔥 Twoja kolej!') : ['Teraz: ', chip(playerOf(ctx.state, pub.activeId))]),
-          h('div', { class: 'bomb', 'aria-hidden': 'true' }, '💣'),
+          h('div', { class: 'bombbox', 'aria-hidden': 'true' },
+            h('span', { class: 'fuse' }, h('i', {}, '✨'), h('i', {}, '✨'), h('i', {}, '🔥')),
+            h('span', { class: 'bomb' }, '💣')),
           h('div', { class: 'letter' }, pub.sub.toLocaleUpperCase('pl-PL')),
           !myTurn && h('p', { class: 'center typing' }, pub.typing ? marked(pub.typing, pub.sub) : '…'),
           pub.reject && h('p', { class: 'center warn' }, `✖ ${pub.reject.reason}`),
@@ -257,9 +269,23 @@ function view(): GameView {
           lives
         ];
       });
+      if (!prev) return;
+      if (now.explosions > prev.explosions) {
+        play('boom');
+        flash(boom, 'go');
+        flash(el, 'quake');
+      } else if (now.word !== prev.word && now.word) {
+        play('good');
+        flash(el, 'good');
+      } else if (now.reject > prev.reject) {
+        play('bad');
+        flash(el, 'shake');
+      }
+      if (myTurn && !prev.mine) play('turn');
     },
     destroy: () => {
       clearTimeout(pending);
+      clearInterval(ticker);
       release();
     }
   };
@@ -267,7 +293,7 @@ function view(): GameView {
 
 let cached: Pool | null = null;
 
-async function loadPool(): Promise<Pool> {
+export async function loadPool(): Promise<Pool> {
   if (cached) return cached;
   const [res, pools] = await Promise.all([fetch(dataUrl('bomb/slownik_pl.dat')), fetchJson<Pools>('bomb/podciagi_pl.json')]);
   if (!res.ok) throw new Error('Nie udało się pobrać słownika.');
