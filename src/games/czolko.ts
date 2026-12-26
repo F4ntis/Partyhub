@@ -248,7 +248,7 @@ export const czolko: GameDef = {
   score: { value: (s) => s.guessed ?? 0, format: (s) => `${s.guessed ?? 0} zgadnięte` },
   icon: '🙈',
   theme: 'g-czolko',
-  rules: ['Jedna osoba zgaduje i nie widzi hasła.', 'Reszta podpowiada — bez wypowiadania hasła.', 'Online: pytania i strzały wpisuje się na ekranie, tura trwa 120 s.', 'Liczy się liczba zgadniętych haseł. Tura trwa 60 s. Zgadujący ma notatnik.'],
+  rules: ['Jedna osoba zgaduje i nie widzi hasła.', 'Reszta podpowiada — bez wypowiadania hasła.', 'Online: pytania i strzały wpisuje się na ekranie, tura trwa 120 s.', 'Liczy się liczba zgadniętych haseł. Tura trwa 60 s (online 120 s). Zgadujący ma notatnik.'],
   minPlayers: 2,
   defaultRounds: 1,
   defaultCategories: ['polskie_filmy_i_seriale', 'polska_popkultura_i_memy', 'polskie_jedzenie', 'gry_komputerowe', 'filmy_i_seriale_swiat', 'zwierzeta', 'postacie_z_gier', 'postacie_z_filmow', 'memy_i_powiedzonka'],

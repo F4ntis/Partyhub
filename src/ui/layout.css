@@ -220,7 +220,7 @@ input[type='range'] { padding: 0; border: 0; accent-color: var(--primary); }
 .pseat.out { opacity: .5; }
 .pseat.won { background: #fef3c7; outline: 3px solid #f59e0b; }
 .pseat .dot { width: 20px; height: 20px; font-size: .7rem; }
-.dealer { position: absolute; right: -6px; top: -6px; background: #facc15; border-radius: 50%; width: 18px; height: 18px; font-weight: 800; text-align: center; line-height: 18px; }
+.dealer { position: absolute; right: -3px; top: -6px; background: #facc15; border-radius: 50%; width: 18px; height: 18px; font-weight: 800; text-align: center; line-height: 18px; }
 .pbet { font-weight: 800; color: #6d28d9; min-height: 1em; white-space: nowrap; }
 .pcards { display: flex; gap: 2px; }
 .pcards .pcard { width: 26px; height: 36px; font-size: .75rem; border: 1px solid var(--line); }
@@ -291,7 +291,7 @@ input[type='number'] { text-align: center; font-weight: 800; }
 
 /* Szyfranci */
 .szgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
-.szcard { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; min-height: 60px; padding: 2px; font-size: clamp(.6rem, 2.7vw, .95rem); line-height: 1.1; overflow-wrap: anywhere; text-transform: uppercase; }
+.szcard { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; min-height: 60px; padding: 2px; font-size: clamp(.6rem, 2.6vw, .95rem); line-height: 1.1; overflow-wrap: anywhere; hyphens: auto; letter-spacing: -.01em; }
 .szcard:disabled { opacity: 1; }
 .szcard i { font-style: normal; }
 .szcard.open.k0 { background: #c2410c; color: #fff; }
