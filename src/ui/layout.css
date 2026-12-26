@@ -233,3 +233,6 @@ input[type='range'] { padding: 0; border: 0; accent-color: var(--primary); }
 }
 
 .quote blockquote.huge { font-size: clamp(2.4rem, 14vw, 4rem); line-height: 1.3; }
+
+/* Małe zrzuty ze starych gier: ostre piksele i pełna szerokość. */
+.quiz-img.pixel { image-rendering: pixelated; height: min(36dvh, 320px); }

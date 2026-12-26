@@ -21,7 +21,8 @@ W trybie dev (lub z `?devtab=1`) każda karta to osobny gracz.
 ## Ograniczenia
 - Brak serwera TURN: część sieci (LTE, VPN, uczelniane) może blokować połączenia.
 - Odpowiedzi PopSauce leżą w publicznych plikach JSON.
-- PopSauce: zdjęcia owoców i warzyw z Fruits-360 (CC BY-SA 4.0, Mihai Oltean), tła seriali i kreskówek z TVmaze (CC BY-SA), grafiki gier ze Steama (należą do twórców).
+- PopSauce, obrazki: owoce i warzywa z GroceryStoreDataset (MIT, Marcus Klasson); bohaterowie z akabab/superhero-api, memy z jacebrowning/memegen, stare gry z libretro-thumbnails, nowsze ze Steama, seriale z TVmaze (CC BY-SA). Poza zdjęciami owoców to materiały należące do ich właścicieli, wczytywane w trakcie gry.
+- Filmy animowane z obrazkami: załóż konto na themoviedb.org, weź „API Key” i wpisz go w `public/data/config.json`. Klucz będzie publicznie widoczny.
 - PopSauce: paczki buduje `npm run data:popsauce` (listy w `scripts/popsauce/`). Flagi: flag-icons (MIT), loga: Simple Icons (CC0, znaki towarowe należą do właścicieli), kontury: Natural Earth (domena publiczna), Pokémony: obrazki wczytywane z PokeAPI/sprites (© Nintendo / Game Freak).
 - Jedno Wi-Fi: gdy urządzenia nie widzą się bezpośrednio, ruch idzie przez darmowe przekaźniki TURN PeerJS (bez gwarancji dostępności).
 - Host widzi w narzędziach przeglądarki cały stan gry, także karty w pokerze.

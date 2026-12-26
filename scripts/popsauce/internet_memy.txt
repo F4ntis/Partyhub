@@ -1,36 +1,52 @@
-#Internet i memy|Co to za mem, serwis lub zjawisko?
-0|Rickroll;Rickrolling|🔗🕺 Klikasz link, a tam piosenka z 1987 roku
-0|Doge;Pieseł|🐕 Shiba inu i „much wow”
-0|YouTube|▶️📺🔴
-0|TikTok|🎵📱 Krótkie pionowe filmiki
-0|Discord|🎧💬 Serwery i kanały dla graczy
-0|Twitch|🟣🎮 Transmisje na żywo i czat
-0|Pepe;Żaba Pepe;Pepe the Frog|🐸😢
-0|Nosacz;Nosacz sundajski;Janusz|🐒👃 Typowy Polak w memach
-0|Grumpy Cat|🐱😾 Wiecznie naburmuszony kot
-1|Chuck Norris|🥋 Policzył do nieskończoności. Dwa razy
-1|Distracted Boyfriend;Niewierny chłopak|👫👀👩 Zdjęcie z chłopakiem oglądającym się na ulicy
-1|This is fine;To jest w porządku|🐶☕🔥
-1|Stonks|📈🧍‍♂️ Manekin w garniturze przed wykresem
-1|Trollface;Troll face|😏 Czarno-biała szczerząca się twarz
-1|Sigma;Sigma male|🐺😐 Samotny „typ” z poważną miną
-1|Skibidi Toilet;Skibidi|🚽🗣️
-1|NPC|🤖🚶 Ktoś, kto zachowuje się jak postać w tle gry
-1|Wikipedia|🌐📚 Encyklopedia, którą edytuje każdy
-1|Wykop|⛏️ Polski serwis z mikroblogiem i łopatą w logo
-1|Demotywator;Demotywatory|🖼️⬛ Obrazek w czarnej ramce z podpisem
-1|Gadu-Gadu;GG|☀️💬 Polski komunikator ze słoneczkiem
-2|Nyan Cat|🐱🌈🍞 Lecący kot z tęczą
-2|Harambe|🦍🕯️
-2|Keyboard Cat;Kot na klawiaturze|🐱🎹
-2|Success Kid;Dzieciak sukcesu|👶✊🏖️
-2|Hide the Pain Harold;Harold|👴🙂☕ Uśmiech przez łzy
-2|Wojak|🥲 Prosty rysunek smutnego łysego człowieka
-2|Nasza Klasa;Nasza-klasa|🏫👥 Polski portal od szukania znajomych ze szkoły
-2|Creepypasta|👻⌨️ Internetowa straszna historia do kopiowania
-2|ASMR|👂🎙️ Szepty i mrowienie
-2|Unboxing|📦✂️🎥
-3|Dancing Baby;Tańczące dziecko|👶💃 Trójwymiarowa animacja z lat dziewięćdziesiątych
-3|Badger Badger Badger|🦡🍄🐍 Zapętlona animacja z początku XXI wieku
-3|Leeroy Jenkins|🗣️🏃🐣 Okrzyk i szarża, która zniszczyła plan drużyny
-3|Prawo Godwina;Godwin|⏳ Im dłuższa dyskusja w sieci, tym pewniejsze porównanie do nazistów
+#Internet i memy|Jaki to mem, serwis lub aplikacja?
+0|Doge;Pieseł|Obrazek się nie wczytał — kliknij Pomiń|meme:doge/default.jpg
+0|Grumpy Cat;Zrzędliwy kot|Obrazek się nie wczytał — kliknij Pomiń|meme:grumpycat/default.jpg
+0|This Is Fine;To jest w porządku|Obrazek się nie wczytał — kliknij Pomiń|meme:fine/default.png
+0|Stonks|Obrazek się nie wczytał — kliknij Pomiń|meme:stonks/default.png
+0|Distracted Boyfriend;Niewierny chłopak|Obrazek się nie wczytał — kliknij Pomiń|meme:db/default.jpg
+0|Surprised Pikachu;Zdziwiony Pikachu;Pikachu|Obrazek się nie wczytał — kliknij Pomiń|meme:pikachu/default.jpg
+0|Pepe;Żaba Pepe;Sad Frog|Obrazek się nie wczytał — kliknij Pomiń|meme:sadfrog/default.jpg
+0|Drake;Drake Hotline Bling|Obrazek się nie wczytał — kliknij Pomiń|meme:drake/default.png
+1|Hide the Pain Harold;Harold|Obrazek się nie wczytał — kliknij Pomiń|meme:harold/default.jpg
+1|Success Kid;Dzieciak sukcesu|Obrazek się nie wczytał — kliknij Pomiń|meme:success/default.jpg
+1|Disaster Girl;Dziewczynka i pożar|Obrazek się nie wczytał — kliknij Pomiń|meme:disastergirl/default.jpg
+1|Woman Yelling at Cat;Kobieta krzyczy na kota;Smudge|Obrazek się nie wczytał — kliknij Pomiń|meme:woman-cat/default.jpg
+1|Spider-Man Pointing;Dwóch Spider-Manów|Obrazek się nie wczytał — kliknij Pomiń|meme:spiderman/default.jpg
+1|Change My Mind|Obrazek się nie wczytał — kliknij Pomiń|meme:cmm/default.png
+1|Cheems|Obrazek się nie wczytał — kliknij Pomiń|meme:cheems/default.jpg
+1|Two Buttons;Dwa przyciski;Daily Struggle|Obrazek się nie wczytał — kliknij Pomiń|meme:ds/default.jpg
+1|Buff Doge;Buff Doge vs Cheems|Obrazek się nie wczytał — kliknij Pomiń|meme:buff-doge/default.jpg
+1|Salt Bae|Obrazek się nie wczytał — kliknij Pomiń|meme:saltbae/default.jpg
+1|Kermit;But That's None of My Business|Obrazek się nie wczytał — kliknij Pomiń|meme:kermit/default.jpg
+1|Forever Alone|Obrazek się nie wczytał — kliknij Pomiń|meme:fa/default.jpg
+1|Y U No|Obrazek się nie wczytał — kliknij Pomiń|meme:yuno/default.jpg
+2|Roll Safe|Obrazek się nie wczytał — kliknij Pomiń|meme:rollsafe/default.jpg
+2|Gru's Plan;Plan Gru|Obrazek się nie wczytał — kliknij Pomiń|meme:gru/default.jpg
+2|Is This a Pigeon;Gołąb|Obrazek się nie wczytał — kliknij Pomiń|meme:pigeon/default.jpg
+2|Bad Luck Brian|Obrazek się nie wczytał — kliknij Pomiń|meme:blb/default.jpg
+2|First World Problems|Obrazek się nie wczytał — kliknij Pomiń|meme:fwp/default.jpg
+2|Ancient Aliens;Aliens|Obrazek się nie wczytał — kliknij Pomiń|meme:aag/default.jpg
+2|Epic Handshake;Uścisk dłoni|Obrazek się nie wczytał — kliknij Pomiń|meme:handshake/default.jpg
+2|Evil Kermit;Zły Kermit|Obrazek się nie wczytał — kliknij Pomiń|meme:evil-kermit/default.jpg
+2|Left Exit 12;Zjazd z autostrady|Obrazek się nie wczytał — kliknij Pomiń|meme:exit/default.png
+2|Panik Kalm Panik;Panik|Obrazek się nie wczytał — kliknij Pomiń|meme:panik-kalm-panik/default.png
+2|Tuxedo Pooh;Kubuś we fraku|Obrazek się nie wczytał — kliknij Pomiń|meme:pooh/default.png
+2|Philosoraptor|Obrazek się nie wczytał — kliknij Pomiń|meme:philosoraptor/default.jpg
+2|Futurama Fry;Not Sure If;Fry|Obrazek się nie wczytał — kliknij Pomiń|meme:fry/default.png
+3|One Does Not Simply;Boromir|Obrazek się nie wczytał — kliknij Pomiń|meme:mordor/default.jpg
+3|Feels Good Man;Feels Good|Obrazek się nie wczytał — kliknij Pomiń|meme:feelsgood/default.png
+3|X, X Everywhere;All the Things;X all the Y|Obrazek się nie wczytał — kliknij Pomiń|meme:xy/default.jpg
+3|Kombucha Girl|Obrazek się nie wczytał — kliknij Pomiń|meme:kombucha/default.png
+3|Socially Awkward Penguin;Niezręczny pingwin|Obrazek się nie wczytał — kliknij Pomiń|meme:awkward/default.jpg
+3|Yo Dawg;Xzibit|Obrazek się nie wczytał — kliknij Pomiń|meme:yodawg/default.jpg
+3|American Chopper;Chopper|Obrazek się nie wczytał — kliknij Pomiń|meme:chair/default.png
+0|YouTube|Obrazek się nie wczytał — kliknij Pomiń|logo:youtube
+0|TikTok|Obrazek się nie wczytał — kliknij Pomiń|logo:tiktok
+0|Discord|Obrazek się nie wczytał — kliknij Pomiń|logo:discord
+0|Twitch|Obrazek się nie wczytał — kliknij Pomiń|logo:twitch
+1|Wikipedia|Obrazek się nie wczytał — kliknij Pomiń|logo:wikipedia
+1|Reddit|Obrazek się nie wczytał — kliknij Pomiń|logo:reddit
+1|Snapchat|Obrazek się nie wczytał — kliknij Pomiń|logo:snapchat
+2|Pinterest|Obrazek się nie wczytał — kliknij Pomiń|logo:pinterest
+2|Telegram|Obrazek się nie wczytał — kliknij Pomiń|logo:telegram
+2|Kick|Obrazek się nie wczytał — kliknij Pomiń|logo:kick

@@ -172,30 +172,57 @@ class PopSauce extends BasePlugin<Pub, Priv> {
 }
 
 /** Host przesyła tylko ścieżkę; przyjmujemy wyłącznie lokalne pliki z data/images. */
-/** Zamienia opis obrazka na adres. Dozwolone są tylko znane źródła; null = pokaż sam opis. */
-async function imageUrl(file: string): Promise<string | null> {
-  const poke = /^pokemon:(\d{1,4})$/.exec(file);
-  if (poke) return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${poke[1]}.png`;
-  const steam = /^steam:(\d{1,8})$/.exec(file);
-  // „library_hero” to grafika bez tytułu gry.
-  if (steam) return `https://cdn.cloudflare.steamstatic.com/steam/apps/${steam[1]}/library_hero.jpg`;
-  if (file.startsWith('tv:')) {
-    try {
-      const get = async (path: string) => {
-        const res = await fetch(`https://api.tvmaze.com/${path}`, { signal: AbortSignal.timeout(3500) });
-        if (!res.ok) throw new Error(String(res.status));
-        return res.json();
-      };
-      const show = (await get(`singlesearch/shows?q=${encodeURIComponent(file.slice(3))}`)) as { id: number };
-      const images = (await get(`shows/${Number(show.id)}/images`)) as { type: string | null; resolutions?: { original?: { url?: string } } }[];
+const RAW = 'https://raw.githubusercontent.com';
+const RETRO: Record<string, string> = {
+  nes: 'Nintendo_-_Nintendo_Entertainment_System',
+  snes: 'Nintendo_-_Super_Nintendo_Entertainment_System',
+  gb: 'Nintendo_-_Game_Boy',
+  md: 'Sega_-_Mega_Drive_-_Genesis'
+};
+
+async function getJson(url: string): Promise<unknown> {
+  const res = await fetch(url, { signal: AbortSignal.timeout(3500) });
+  if (!res.ok) throw new Error(String(res.status));
+  return res.json();
+}
+
+/** Zamienia opis obrazka na adresy do wypróbowania. Tylko znane źródła; pusta lista = pokaż sam opis. */
+async function imageUrls(file: string): Promise<string[]> {
+  const [, kind, value] = /^(\w+):(.+)$/.exec(file) ?? [];
+  if (!kind) return /^images\/[\w-]+\/[\w-]+\.(webp|svg)$/.test(file) ? [dataUrl(file)] : [];
+  if (kind === 'pokemon' && /^\d{1,4}$/.test(value)) return [`${RAW}/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${value}.png`];
+  if (kind === 'hero' && /^[\w-]+\.jpg$/.test(value)) return [`${RAW}/akabab/superhero-api/master/api/images/md/${value}`];
+  if (kind === 'meme' && /^[\w-]+\/default\.(jpg|png)$/.test(value)) return [`${RAW}/jacebrowning/memegen/main/templates/${value}`];
+  if (kind === 'snap') {
+    const [system, name] = value.split('/');
+    return RETRO[system] && name ? [`${RAW}/libretro-thumbnails/${RETRO[system]}/master/Named_Snaps/${encodeURIComponent(name)}.png`] : [];
+  }
+  // „library_hero” to grafika bez tytułu gry; dwa adresy CDN na wszelki wypadek.
+  if (kind === 'steam' && /^\d{1,8}$/.test(value)) {
+    return [
+      `https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/${value}/library_hero.jpg`,
+      `https://cdn.cloudflare.steamstatic.com/steam/apps/${value}/library_hero.jpg`
+    ];
+  }
+  try {
+    if (kind === 'tv') {
+      const show = (await getJson(`https://api.tvmaze.com/singlesearch/shows?q=${encodeURIComponent(value)}`)) as { id: number };
+      const images = (await getJson(`https://api.tvmaze.com/shows/${Number(show.id)}/images`)) as { type: string | null; resolutions?: { original?: { url?: string } } }[];
       // Tylko tła: plakaty mają na sobie tytuł.
       const url = images.find((i) => i.type === 'background')?.resolutions?.original?.url;
-      return url && url.startsWith('https://static.tvmaze.com/') ? url : null;
-    } catch {
-      return null;
+      return url?.startsWith('https://static.tvmaze.com/') ? [url] : [];
     }
+    if (kind === 'tmdb') {
+      const { tmdbKey } = await fetchJson<{ tmdbKey: string }>('config.json');
+      if (!tmdbKey) return [];
+      const found = (await getJson(`https://api.themoviedb.org/3/search/movie?api_key=${encodeURIComponent(tmdbKey)}&query=${encodeURIComponent(value)}`)) as { results?: { backdrop_path?: string | null }[] };
+      const path = found.results?.[0]?.backdrop_path;
+      return path && /^\/[\w-]+\.jpg$/.test(path) ? [`https://image.tmdb.org/t/p/w780${path}`] : [];
+    }
+  } catch {
+    /* brak sieci albo zły klucz — zostaje opis */
   }
-  return /^images\/[\w-]+\/[\w-]+\.(webp|svg)$/.test(file) ? dataUrl(file) : null;
+  return [];
 }
 
 function view(): GameView {
@@ -244,12 +271,22 @@ function view(): GameView {
             if (text) text.hidden = false;
             ctx.imageReady(round);
           };
-          void imageUrl(pub.file).then((src) => {
-            if (loaded !== round) return;
-            if (!src) return fallback();
-            img.src = src;
-            img.hidden = false;
-            void img.decode().then(() => loaded === round && ctx.imageReady(round), fallback);
+          void imageUrls(pub.file).then(async (urls) => {
+            for (const src of urls) {
+              if (loaded !== round) return;
+              img.src = src;
+              try {
+                await img.decode();
+              } catch {
+                continue;
+              }
+              if (loaded !== round) return;
+              img.classList.toggle('pixel', src.includes('Named_Snaps'));
+              img.hidden = false;
+              ctx.imageReady(round);
+              return;
+            }
+            fallback();
           });
         }
       }

@@ -1,36 +1,57 @@
 #Superbohaterowie|Który to superbohater lub złoczyńca?
-0|Batman|🦇🌃💰
-0|Spider-Man;Spiderman|🕷️🕸️🧑‍🎓
-0|Superman|🦸‍♂️🔵🔴 Słaby punkt: kryptonit
-0|Iron Man;Ironman|🤖❤️💡 Tony Stark
-0|Hulk|🟢💪😡
-0|Kapitan Ameryka;Captain America|🛡️⭐🇺🇸
-0|Thor|🔨⚡
-0|Joker|🃏🤡💜
-1|Wonder Woman|👸⚔️🪢 Lasso prawdy
-1|Flash|⚡🏃🔴
-1|Czarna Pantera;Black Panther|🐆👑 Wakanda
-1|Wolverine;Rosomak|🔪🔪🔪 Szpony i regeneracja
-1|Deadpool|🔴⚔️🌮 Gada do widza
-1|Aquaman|🔱🌊👑
-1|Thanos|🟣🧤💎 Pstryknięcie palcami
-1|Czarna Wdowa;Black Widow|🕷️👩‍🦰 Natasza Romanow
-1|Loki|🐍👑 Bóg psot
-1|Venom|⚫👅🦷
-1|Doktor Strange;Doctor Strange|🧙‍♂️🧣⏳
-2|Zielona Latarnia;Green Lantern|💍🟢
-2|Catwoman;Kobieta Kot|🐈‍⬛👩💎
-2|Harley Quinn|🤡🔨👱‍♀️
-2|Ant-Man;Antman|🐜📏
-2|Groot|🌳 Zna tylko jedno zdanie o sobie
-2|Magneto|🧲🪖
-2|Daredevil|👨‍⚖️🕶️😈 Niewidomy prawnik
-2|Robin|🐦 Młody pomocnik w masce z Gotham
-2|Hawkeye;Sokole Oko|🏹👁️
-2|Cyborg|🦾👨 Pół człowiek, pół maszyna z Ligi Sprawiedliwości
-3|Rorschach|🎭⚫⚪ Maska z ruchomymi plamami
-3|Silver Surfer;Srebrny Surfer|🏄‍♂️🌌
-3|Shazam|⚡👦➡️🦸 Magiczne słowo zmienia chłopca
-3|Blade|🧛🗡️🕶️ Łowca wampirów
-3|Nightcrawler|🔵💨 Teleportujący się mutant z ogonem
-3|Green Arrow;Zielona Strzała|🏹🟢
+0|Batman|Obrazek się nie wczytał — kliknij Pomiń|hero:70-batman.jpg
+0|Spider-Man;Spiderman|Obrazek się nie wczytał — kliknij Pomiń|hero:620-spider-man.jpg
+0|Superman|Obrazek się nie wczytał — kliknij Pomiń|hero:644-superman.jpg
+0|Iron Man;Ironman|Obrazek się nie wczytał — kliknij Pomiń|hero:346-iron-man.jpg
+0|Hulk|Obrazek się nie wczytał — kliknij Pomiń|hero:332-hulk.jpg
+0|Kapitan Ameryka;Captain America|Obrazek się nie wczytał — kliknij Pomiń|hero:149-captain-america.jpg
+0|Thor|Obrazek się nie wczytał — kliknij Pomiń|hero:659-thor.jpg
+0|Joker|Obrazek się nie wczytał — kliknij Pomiń|hero:370-joker.jpg
+1|Wonder Woman|Obrazek się nie wczytał — kliknij Pomiń|hero:720-wonder-woman.jpg
+1|Flash|Obrazek się nie wczytał — kliknij Pomiń|hero:263-flash.jpg
+1|Czarna Pantera;Black Panther|Obrazek się nie wczytał — kliknij Pomiń|hero:106-black-panther.jpg
+1|Wolverine;Rosomak|Obrazek się nie wczytał — kliknij Pomiń|hero:717-wolverine.jpg
+1|Deadpool|Obrazek się nie wczytał — kliknij Pomiń|hero:213-deadpool.jpg
+1|Aquaman|Obrazek się nie wczytał — kliknij Pomiń|hero:38-aquaman.jpg
+1|Thanos|Obrazek się nie wczytał — kliknij Pomiń|hero:655-thanos.jpg
+1|Czarna Wdowa;Black Widow|Obrazek się nie wczytał — kliknij Pomiń|hero:107-black-widow.jpg
+1|Loki|Obrazek się nie wczytał — kliknij Pomiń|hero:414-loki.jpg
+1|Venom|Obrazek się nie wczytał — kliknij Pomiń|hero:687-venom.jpg
+1|Doktor Strange;Doctor Strange|Obrazek się nie wczytał — kliknij Pomiń|hero:226-doctor-strange.jpg
+1|Catwoman;Kobieta Kot|Obrazek się nie wczytał — kliknij Pomiń|hero:165-catwoman.jpg
+1|Harley Quinn|Obrazek się nie wczytał — kliknij Pomiń|hero:309-harley-quinn.jpg
+1|Groot|Obrazek się nie wczytał — kliknij Pomiń|hero:303-groot.jpg
+2|Ant-Man;Antman|Obrazek się nie wczytał — kliknij Pomiń|hero:30-ant-man.jpg
+2|Magneto|Obrazek się nie wczytał — kliknij Pomiń|hero:423-magneto.jpg
+2|Daredevil|Obrazek się nie wczytał — kliknij Pomiń|hero:201-daredevil.jpg
+2|Robin|Obrazek się nie wczytał — kliknij Pomiń|hero:561-robin.jpg
+2|Hawkeye;Sokole Oko|Obrazek się nie wczytał — kliknij Pomiń|hero:313-hawkeye.jpg
+2|Storm;Burza|Obrazek się nie wczytał — kliknij Pomiń|hero:638-storm.jpg
+2|Cyclops;Cyklop|Obrazek się nie wczytał — kliknij Pomiń|hero:196-cyclops.jpg
+2|Zielony Goblin;Green Goblin|Obrazek się nie wczytał — kliknij Pomiń|hero:299-green-goblin.jpg
+2|Doktor Octopus;Doctor Octopus;Doc Ock|Obrazek się nie wczytał — kliknij Pomiń|hero:225-doctor-octopus.jpg
+2|Bane|Obrazek się nie wczytał — kliknij Pomiń|hero:60-bane.jpg
+2|Pingwin;Penguin|Obrazek się nie wczytał — kliknij Pomiń|hero:514-penguin.jpg
+2|Człowiek Zagadka;Riddler|Obrazek się nie wczytał — kliknij Pomiń|hero:558-riddler.jpg
+2|Punisher|Obrazek się nie wczytał — kliknij Pomiń|hero:530-punisher.jpg
+2|Ghost Rider|Obrazek się nie wczytał — kliknij Pomiń|hero:280-ghost-rider.jpg
+2|Supergirl|Obrazek się nie wczytał — kliknij Pomiń|hero:643-supergirl.jpg
+2|Rocket;Rocket Raccoon|Obrazek się nie wczytał — kliknij Pomiń|hero:566-rocket-raccoon.jpg
+2|Ultron|Obrazek się nie wczytał — kliknij Pomiń|hero:680-ultron.jpg
+2|Carnage|Obrazek się nie wczytał — kliknij Pomiń|hero:162-carnage.jpg
+2|Star-Lord;Star Lord|Obrazek się nie wczytał — kliknij Pomiń|hero:630-star-lord.jpg
+3|Cyborg|Obrazek się nie wczytał — kliknij Pomiń|hero:194-cyborg.jpg
+3|Rorschach|Obrazek się nie wczytał — kliknij Pomiń|hero:569-rorschach.jpg
+3|Silver Surfer;Srebrny Surfer|Obrazek się nie wczytał — kliknij Pomiń|hero:598-silver-surfer.jpg
+3|Blade|Obrazek się nie wczytał — kliknij Pomiń|hero:112-blade.jpg
+3|Nightcrawler|Obrazek się nie wczytał — kliknij Pomiń|hero:490-nightcrawler.jpg
+3|Zielona Strzała;Green Arrow|Obrazek się nie wczytał — kliknij Pomiń|hero:298-green-arrow.jpg
+3|Rogue|Obrazek się nie wczytał — kliknij Pomiń|hero:567-rogue.jpg
+3|Gambit|Obrazek się nie wczytał — kliknij Pomiń|hero:274-gambit.jpg
+3|Deathstroke|Obrazek się nie wczytał — kliknij Pomiń|hero:216-deathstroke.jpg
+3|Hellboy|Obrazek się nie wczytał — kliknij Pomiń|hero:322-hellboy.jpg
+3|Mystique|Obrazek się nie wczytał — kliknij Pomiń|hero:480-mystique.jpg
+3|Vision|Obrazek się nie wczytał — kliknij Pomiń|hero:697-vision.jpg
+3|Szkarłatna Wiedźma;Scarlet Witch|Obrazek się nie wczytał — kliknij Pomiń|hero:579-scarlet-witch.jpg
+3|Gamora|Obrazek się nie wczytał — kliknij Pomiń|hero:275-gamora.jpg
+3|Zimowy Żołnierz;Winter Soldier|Obrazek się nie wczytał — kliknij Pomiń|hero:714-winter-soldier.jpg

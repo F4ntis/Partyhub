@@ -40,19 +40,19 @@
    "id": "kreskowki",
    "name": "Kreskówki",
    "file": "popsauce/kreskowki.json",
-   "count": 35
+   "count": 22
   },
   {
    "id": "seriale",
    "name": "Seriale i TV",
    "file": "popsauce/seriale.json",
-   "count": 40
+   "count": 24
   },
   {
    "id": "gry_komputerowe",
    "name": "Gry komputerowe",
    "file": "popsauce/gry_komputerowe.json",
-   "count": 41
+   "count": 62
   },
   {
    "id": "gry_planszowe",
@@ -70,13 +70,13 @@
    "id": "superbohaterowie",
    "name": "Superbohaterowie",
    "file": "popsauce/superbohaterowie.json",
-   "count": 35
+   "count": 56
   },
   {
    "id": "internet_memy",
    "name": "Internet i memy",
    "file": "popsauce/internet_memy.json",
-   "count": 35
+   "count": 51
   },
   {
    "id": "sport",
@@ -88,7 +88,7 @@
    "id": "owoce_warzywa",
    "name": "Owoce i warzywa",
    "file": "popsauce/owoce_warzywa.json",
-   "count": 37
+   "count": 36
   },
   {
    "id": "cytaty",

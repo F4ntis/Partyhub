@@ -1,42 +1,74 @@
 #Gry komputerowe|Jaka to gra?
 0|Minecraft|⛏️🟫🧟💥
 0|Fortnite|🪂🏗️🔫🌀
-0|The Sims;Simsy|💚💎🏠👨‍👩‍👧
-0|Tetris|🟦🟨🟥 Spadające klocki
-0|Super Mario;Mario;Super Mario Bros|🍄🧱🐢👨‍🔧
-0|Grand Theft Auto;GTA;GTA V|🚗💰👮🌴
-0|Counter-Strike;CS;CS2;Counter Strike|💣🔫 Terroryści kontra antyterroryści
+0|The Sims;Simsy|💚💎🏠👨‍👩‍👧|steam:1222670
+0|Tetris|🟦🟨🟥 Spadające klocki|snap:gb/Tetris (World) (Rev 1)
+0|Super Mario;Mario;Super Mario Bros|🍄🧱🐢👨‍🔧|snap:nes/Super Mario Bros. (World)
+0|Grand Theft Auto;GTA;GTA V|🚗💰👮🌴|steam:271590
+0|Counter-Strike;CS;CS2;Counter Strike|💣🔫 Terroryści kontra antyterroryści|steam:730
 0|League of Legends;LoL|🗺️⚔️ Pięciu na pięciu, Nexus i Baron
 0|Roblox|🧱👤 Platforma z grami tworzonymi przez graczy
-0|Wiedźmin 3;Wiedźmin;The Witcher 3|⚔️⚔️🐺 Szukanie Ciri
-0|Among Us|🚀🔪📢 Kto jest sus?
+0|Wiedźmin 3;Wiedźmin;The Witcher 3|⚔️⚔️🐺 Szukanie Ciri|steam:292030
+0|Among Us|🚀🔪📢 Kto jest sus?|steam:945360
 0|FIFA;EA FC;EA Sports FC|⚽🎮🏆
-1|Pac-Man;Pacman|🟡👻🍒
+1|Pac-Man;Pacman|🟡👻🍒|snap:nes/Pac-Man (USA) (Namco)
 1|Valorant|🎯🧙 Taktyczna strzelanka z agentami
-1|Cyberpunk 2077;Cyberpunk|🌃🦾 Night City i Johnny Silverhand
-1|Red Dead Redemption 2;RDR2;Red Dead Redemption|🤠🐎 Arthur Morgan
+1|Cyberpunk 2077;Cyberpunk|🌃🦾 Night City i Johnny Silverhand|steam:1091500
+1|Red Dead Redemption 2;RDR2;Red Dead Redemption|🤠🐎 Arthur Morgan|steam:1174180
 1|The Last of Us|🍄🧟👨‍👧
 1|Call of Duty;CoD|🎖️🔫 Modern Warfare i Black Ops
-1|Elden Ring|💍🌳⚔️ Zmatowieniec
-1|The Legend of Zelda;Zelda|🗡️🛡️🔺 Link ratuje księżniczkę
-1|Rocket League|🚗⚽
+1|Elden Ring|💍🌳⚔️ Zmatowieniec|steam:1245620
+1|The Legend of Zelda;Zelda|🗡️🛡️🔺 Link ratuje księżniczkę|snap:nes/Legend of Zelda, The (USA)
+1|Rocket League|🚗⚽|steam:252950
 1|Angry Birds|🐦😠🐷
-1|Skyrim;The Elder Scrolls V|🐲🏔️ Fus Ro Dah
+1|Skyrim;The Elder Scrolls V|🐲🏔️ Fus Ro Dah|steam:489830
 1|World of Warcraft;WoW|🐉 Horda i Przymierze online
-1|Stardew Valley|🌽🐔🎣 Farma po dziadku
-2|Portal;Portal 2|🔵🟠🍰
-2|Half-Life;Half Life|🔬🦀 Gordon Freeman
-2|Dying Light|🌆🧟🏃 Polska gra o parkourze nocą
-2|Gothic|⛏️🔮 Kolonia karna za magiczną barierą
+1|Stardew Valley|🌽🐔🎣 Farma po dziadku|steam:413150
+2|Portal;Portal 2|🔵🟠🍰|steam:620
+2|Half-Life;Half Life|🔬🦀 Gordon Freeman|steam:70
+2|Dying Light|🌆🧟🏃 Polska gra o parkourze nocą|steam:239140
+2|Gothic|⛏️🔮 Kolonia karna za magiczną barierą|steam:65540
 2|Heroes III;Heroes of Might and Magic III;Heroes 3|🏰🐉 Turowe bitwy na heksach i Erathia
-2|This War of Mine|🏚️🥫 Cywile próbują przetrwać oblężenie
-2|Hollow Knight|🐞⚔️ Robaczy rycerz w podziemnym królestwie
-2|Terraria|⛏️🌳👁️ Dwuwymiarowy sandbox z bossami
-2|Fall Guys|🫘🏃👑
-2|Hades|🔥💀 Zagreus ucieka z podziemi
-2|Dota 2;Dota|🗼 Roshan i Ancient
-3|Disco Elysium|🕵️🍾 Detektyw z amnezją i głosy w głowie
-3|Celeste|🏔️🍓👧 Trudna wspinaczka
-3|Outer Wilds|🪐⏰☀️ Układ słoneczny w pętli 22 minut
-3|Factorio|🏭⚙️ Fabryka musi rosnąć
-3|Frostpunk|❄️🔥🏙️ Miasto wokół generatora
+2|This War of Mine|🏚️🥫 Cywile próbują przetrwać oblężenie|steam:282070
+2|Hollow Knight|🐞⚔️ Robaczy rycerz w podziemnym królestwie|steam:367520
+2|Terraria|⛏️🌳👁️ Dwuwymiarowy sandbox z bossami|steam:105600
+2|Fall Guys|🫘🏃👑|steam:1097150
+2|Hades|🔥💀 Zagreus ucieka z podziemi|steam:1145360
+2|Dota 2;Dota|🗼 Roshan i Ancient|steam:570
+3|Disco Elysium|🕵️🍾 Detektyw z amnezją i głosy w głowie|steam:632470
+3|Celeste|🏔️🍓👧 Trudna wspinaczka|steam:504230
+3|Outer Wilds|🪐⏰☀️ Układ słoneczny w pętli 22 minut|steam:753640
+3|Factorio|🏭⚙️ Fabryka musi rosnąć|steam:427520
+3|Frostpunk|❄️🔥🏙️ Miasto wokół generatora|steam:323190
+0|Sonic|Obrazek się nie wczytał — kliknij Pomiń|snap:md/Sonic The Hedgehog (USA, Europe)
+1|Donkey Kong|Obrazek się nie wczytał — kliknij Pomiń|snap:nes/Donkey Kong (World) (Rev 1)
+1|Mortal Kombat|Obrazek się nie wczytał — kliknij Pomiń|snap:snes/Mortal Kombat (USA)
+1|Pokémon Red;Pokemon Red;Pokémon;Pokemon|Obrazek się nie wczytał — kliknij Pomiń|snap:gb/Pokemon - Red Version (USA, Europe) (SGB Enhanced)
+1|Duck Hunt|Obrazek się nie wczytał — kliknij Pomiń|snap:nes/Duck Hunt (World)
+2|Contra|Obrazek się nie wczytał — kliknij Pomiń|snap:nes/Contra (USA)
+2|Street Fighter;Street Fighter II;Street Fighter 2|Obrazek się nie wczytał — kliknij Pomiń|snap:snes/Street Fighter II Turbo (USA)
+2|Donkey Kong Country|Obrazek się nie wczytał — kliknij Pomiń|snap:snes/Donkey Kong Country (USA)
+3|Mega Man;Mega Man 2;Megaman|Obrazek się nie wczytał — kliknij Pomiń|snap:nes/Mega Man 2 (USA)
+0|Euro Truck Simulator 2;Euro Truck Simulator;ETS 2|Obrazek się nie wczytał — kliknij Pomiń|steam:227300
+1|PUBG;PUBG Battlegrounds|Obrazek się nie wczytał — kliknij Pomiń|steam:578080
+1|Apex Legends;Apex|Obrazek się nie wczytał — kliknij Pomiń|steam:1172470
+1|Rust|Obrazek się nie wczytał — kliknij Pomiń|steam:252490
+1|Phasmophobia|Obrazek się nie wczytał — kliknij Pomiń|steam:739630
+1|Baldur's Gate 3;Baldurs Gate 3|Obrazek się nie wczytał — kliknij Pomiń|steam:1086940
+1|Forza Horizon 5;Forza Horizon;Forza|Obrazek się nie wczytał — kliknij Pomiń|steam:1551360
+2|Left 4 Dead 2;L4D2|Obrazek się nie wczytał — kliknij Pomiń|steam:550
+2|Team Fortress 2;TF2|Obrazek się nie wczytał — kliknij Pomiń|steam:440
+2|Valheim|Obrazek się nie wczytał — kliknij Pomiń|steam:892970
+2|Lethal Company|Obrazek się nie wczytał — kliknij Pomiń|steam:1966720
+2|Cuphead|Obrazek się nie wczytał — kliknij Pomiń|steam:268910
+2|Subnautica|Obrazek się nie wczytał — kliknij Pomiń|steam:264710
+2|Sea of Thieves|Obrazek się nie wczytał — kliknij Pomiń|steam:1172620
+2|God of War|Obrazek się nie wczytał — kliknij Pomiń|steam:1593500
+2|Cities Skylines;Cities: Skylines|Obrazek się nie wczytał — kliknij Pomiń|steam:255710
+2|Civilization VI;Civilization;Cywilizacja|Obrazek się nie wczytał — kliknij Pomiń|steam:289070
+2|Human Fall Flat|Obrazek się nie wczytał — kliknij Pomiń|steam:477160
+2|Goat Simulator|Obrazek się nie wczytał — kliknij Pomiń|steam:265930
+2|Undertale|Obrazek się nie wczytał — kliknij Pomiń|steam:391540
+2|Dead by Daylight;DBD|Obrazek się nie wczytał — kliknij Pomiń|steam:381210
+3|Raft|Obrazek się nie wczytał — kliknij Pomiń|steam:648800
+3|Far Cry 5;Far Cry|Obrazek się nie wczytał — kliknij Pomiń|steam:552520

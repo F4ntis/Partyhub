@@ -122,14 +122,17 @@ const BRANDS = [
 ].join(';').split(';');
 const WORDMARKS = new Set(['javascript', 'epicgames', 'auchan', 'bmw', 'peugeot', 'porsche', 'nissan', 'volvo']); // znak zawiera nazwę — zdradzałby odpowiedź
 const icons = new Map(Object.values(simpleIcons).map((i) => [i.slug, i]));
+function logo(icon) {
+  const hex = parseInt(icon.hex, 16);
+  const light = 0.3 * (hex >> 16) + 0.6 * ((hex >> 8) & 255) + 0.1 * (hex & 255) > 200;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 36 36"><rect x="-6" y="-6" width="36" height="36" fill="${light ? '#1f2937' : '#fff'}"/><path fill="#${icon.hex}" d="${icon.path}"/></svg>`;
+}
 pack('marki', 'Marki', BRANDS.flatMap((entry) => {
   const [level, slug, ...rest] = entry.split(' ');
   const icon = icons.get(slug);
   if (!icon || WORDMARKS.has(slug)) return [];
   const [answer, ...aliases] = rest.join(' ').split(',');
-  const hex = parseInt(icon.hex, 16);
-  const light = 0.3 * (hex >> 16) + 0.6 * ((hex >> 8) & 255) + 0.1 * (hex & 255) > 200;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 36 36"><rect x="-6" y="-6" width="36" height="36" fill="${light ? '#1f2937' : '#fff'}"/><path fill="#${icon.hex}" d="${icon.path}"/></svg>`;
+  const svg = logo(icon);
   return [item(answer, aliases, Number(level), {
     type: 'image', file: image('marki', slug, svg), question: 'Jaka to marka?',
     license: 'CC0 (znak towarowy należy do właściciela)', author: 'Simple Icons', sourceUrl: 'https://simpleicons.org/'
@@ -155,32 +158,52 @@ const TV = {
   seriale: ['Gra o tron=Game of Thrones', 'Stranger Things', 'Breaking Bad', 'Squid Game', 'Przyjaciele=Friends', 'Dom z papieru=Money Heist', 'Wednesday', 'The Office', 'The Walking Dead', 'Sherlock', 'Czarnobyl=Chernobyl', 'Wiedźmin=The Witcher', 'Dr House=House', 'Jak poznałem waszą matkę=How I Met Your Mother', 'Teoria wielkiego podrywu=The Big Bang Theory', '1670', 'Narcos', 'Peaky Blinders', 'Dark', 'Czarne lustro=Black Mirror', 'Lost', 'Skazany na śmierć=Prison Break', 'Twin Peaks', 'Severance'],
   kreskowki: ['SpongeBob Kanciastoporty=SpongeBob SquarePants', 'Tom i Jerry=The Tom and Jerry Show', 'Scooby-Doo=Scooby-Doo, Where Are You!', 'Smerfy=The Smurfs', 'Świnka Peppa=Peppa Pig', 'Psi Patrol=PAW Patrol', 'Simpsonowie=The Simpsons', 'Pingwiny z Madagaskaru=The Penguins of Madagascar', 'Phineas i Ferb=Phineas and Ferb', 'Pora na przygodę=Adventure Time', 'Atomówki=The Powerpuff Girls', 'Johnny Bravo', "Laboratorium Dextera=Dexter's Laboratory", 'Wodogrzmoty Małe=Gravity Falls', 'Rick i Morty=Rick and Morty', 'Kaczor Donald=DuckTales', 'Wojownicze Żółwie Ninja=Teenage Mutant Ninja Turtles', 'Chojrak tchórzliwy pies=Courage the Cowardly Dog', 'Niesamowity świat Gumballa=The Amazing World of Gumball', 'Steven Universe', 'Ed Edd i Eddy=Ed, Edd n Eddy', 'Muminki=Moomin']
 };
-const STEAM = { 'Counter-Strike': 730, 'Wiedźmin 3': 292030, 'Grand Theft Auto': 271590, 'Cyberpunk 2077': 1091500, 'Red Dead Redemption 2': 1174180, 'Elden Ring': 1245620, 'Skyrim': 489830, 'Stardew Valley': 413150, 'Portal': 620, 'Half-Life': 70, 'Dying Light': 239140, 'Gothic': 65540, 'This War of Mine': 282070, 'Hollow Knight': 367520, 'Terraria': 105600, 'Fall Guys': 1097150, 'Hades': 1145360, 'Dota 2': 570, 'Disco Elysium': 632470, 'Celeste': 504230, 'Outer Wilds': 753640, 'Factorio': 427520, 'Frostpunk': 323190, 'Rocket League': 252950, 'Among Us': 945360, 'The Sims': 1222670 };
-function picture(id, answer) {
-  if (id === 'gry_komputerowe' && STEAM[answer]) {
-    return { remote: `steam:${STEAM[answer]}`, license: '© twórcy gry', author: 'Steam', sourceUrl: `https://store.steampowered.com/app/${STEAM[answer]}/` };
+/** Kategorie pokazywane wyłącznie z obrazkiem — hasła bez źródła pomijamy. */
+const PICTURES_ONLY = new Set(['seriale', 'kreskowki', 'gry_komputerowe', 'superbohaterowie', 'internet_memy']);
+const SOURCES = {
+  tv: { license: 'CC BY-SA', author: 'TVmaze', sourceUrl: 'https://www.tvmaze.com/' },
+  tmdb: { license: '© właściciele praw; dane TMDB', author: 'TMDB', sourceUrl: 'https://www.themoviedb.org/' },
+  steam: { license: '© twórcy gry', author: 'Steam', sourceUrl: 'https://store.steampowered.com/' },
+  snap: { license: '© twórcy gry', author: 'libretro-thumbnails', sourceUrl: 'https://github.com/libretro-thumbnails' },
+  hero: { license: '© Marvel / DC / Dark Horse', author: 'superhero-api', sourceUrl: 'https://github.com/akabab/superhero-api' },
+  meme: { license: '© autorzy zdjęć', author: 'memegen', sourceUrl: 'https://github.com/jacebrowning/memegen' }
+};
+/** Obrazek pobierany przez przeglądarkę w trakcie gry; dopisany w liście albo wyszukiwany po tytule. */
+function picture(id, answer, aliases, src) {
+  if (!src) {
+    const found = TV[id]?.map((e) => e.split('=')).find(([pl]) => pl === answer);
+    if (found) src = `tv:${found[1] ?? found[0]}`;
+    // Filmy: tytuł angielski z listy odpowiedzi; działa po wpisaniu klucza TMDB w data/config.json.
+    else if (id === 'filmy_animowane') src = `tmdb:${aliases.find((a) => /^[\x20-\x7e]+$/.test(a)) ?? answer}`;
   }
-  const found = TV[id]?.map((e) => e.split('=')).find(([pl]) => pl === answer);
-  return found ? { remote: `tv:${found[1] ?? found[0]}`, license: 'CC BY-SA', author: 'TVmaze', sourceUrl: 'https://www.tvmaze.com/' } : {};
+  return src ? { remote: src, ...SOURCES[src.split(':')[0]] } : {};
 }
 const ORDER = ['filmy_animowane', 'kreskowki', 'seriale', 'gry_komputerowe', 'gry_planszowe', 'komiksy', 'superbohaterowie', 'internet_memy', 'sport', 'owoce_warzywa'];
 for (const id of ORDER) {
   const [head, ...lines] = readFileSync(`${root}scripts/popsauce/${id}.txt`, 'utf8').trim().split('\n');
   const [name, question] = head.slice(1).split('|');
-  pack(id, name, lines.map((line) => {
-    const [level, answers, text] = line.split('|');
+  const items = lines.map((line) => {
+    const [level, answers, text, src] = line.split('|');
     const [answer, ...aliases] = answers.split(';');
     if (!answer || !text || !(level >= 0 && level <= 3)) throw new Error(`${id}: ${line}`);
-    if (text.toLocaleLowerCase('pl-PL').includes(answer.toLocaleLowerCase('pl-PL'))) console.warn('podpowiedź zdradza:', id, answer);
     if (id === 'owoce_warzywa') {
       const data = readFileSync(`${root}scripts/popsauce/foto/${text}.webp`);
       return item(answer, aliases, Number(level), {
         type: 'image', question, file: image('owoce', text, data, 'webp'),
-        license: 'CC BY-SA 4.0 (przycięte na białym tle)', author: 'Fruits-360, Mihai Oltean', sourceUrl: 'https://github.com/fruits-360/fruits-360-original-size'
+        license: 'MIT', author: 'GroceryStoreDataset, Marcus Klasson', sourceUrl: 'https://github.com/marcusklasson/GroceryStoreDataset'
       });
     }
-    return item(answer, aliases, Number(level), { type: 'quote', question, text, ...own, ...picture(id, answer) });
-  }));
+    if (src?.startsWith('logo:')) {
+      const icon = icons.get(src.slice(5));
+      if (!icon) throw new Error(`brak logo: ${src}`);
+      return item(answer, aliases, Number(level), {
+        type: 'image', question, file: image('internet', src, logo(icon)),
+        license: 'CC0 (znak towarowy należy do właściciela)', author: 'Simple Icons', sourceUrl: 'https://simpleicons.org/'
+      });
+    }
+    return item(answer, aliases, Number(level), { type: 'quote', question, text, ...own, ...picture(id, answer, aliases, src) });
+  });
+  pack(id, name, PICTURES_ONLY.has(id) ? items.filter((i) => i.remote || i.file) : items);
 }
 
 const quotes = JSON.parse(readFileSync(`${root}scripts/popsauce/cytaty.json`, 'utf8')).items;
