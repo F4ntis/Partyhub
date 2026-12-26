@@ -1,4 +1,4 @@
-import { PROTOCOL_VERSION, type ClientMessage, type ErrorCode, type PrivatePlayerState, type PublicRoomState, type ServerMessage } from './contracts';
+import { PROTOCOL_VERSION, type ClientMessage, type DrawOp, type ErrorCode, type PrivatePlayerState, type PublicRoomState, type ServerMessage } from './contracts';
 import { ConnectError, type ConnectFailure, type ConnectionHandlers, type Link } from './network';
 import { identity, load, save } from './storage';
 import { ClockSync, Deadline } from './timer';
@@ -23,6 +23,8 @@ export class Session {
   private closed = false;
   private retries = 0;
   private syncRequested = false;
+  private drawing: { roundId: string; ops: DrawOp[] } = { roundId: '', ops: [] };
+  private drawListener: ((ops: DrawOp[], reset: boolean) => void) | null = null;
 
   constructor(
     readonly roomCode: string,
@@ -70,6 +72,16 @@ export class Session {
 
   action(action: string, payload?: unknown): void {
     if (this.state) this.send({ type: 'GAME_ACTION', roundId: this.state.roundId, action, payload });
+  }
+
+  sendDraw(op: DrawOp): void {
+    if (this.state) this.send({ type: 'DRAW', roundId: this.state.roundId, op });
+  }
+
+  onDraw(listener: (ops: DrawOp[], reset: boolean) => void): () => void {
+    this.drawListener = listener;
+    if (this.drawing.roundId === this.state?.roundId) listener(this.drawing.ops, true);
+    return () => (this.drawListener = null);
   }
 
   remainingMs(): number {
@@ -163,6 +175,14 @@ export class Session {
       case 'PRIVATE_STATE':
         this.privateState = msg.privateState;
         break;
+      case 'DRAW': {
+        const reset = !!msg.reset || msg.roundId !== this.drawing.roundId;
+        if (reset) this.drawing = { roundId: msg.roundId, ops: [] };
+        this.drawing.ops.push(...msg.ops);
+        // Widok czyści tablicę sam przy nowej rundzie; `reset` tylko przy pełnej historii.
+        this.drawListener?.(msg.ops, !!msg.reset);
+        return;
+      }
       case 'PONG':
         this.clock.sample(msg.clientSentAt, msg.hostNow);
         return;

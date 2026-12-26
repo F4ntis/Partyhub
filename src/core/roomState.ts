@@ -1,7 +1,7 @@
-import { MAX_PLAYERS, PROTOCOL_VERSION, type ClientMessage, type ErrorCode, type GameId, type GameStat, type PlayerPublic, type PrivatePlayerState, type PublicRoomState, type RoomPhase, type RoomSettings, type ServerMessage } from './contracts';
+import { MAX_PLAYERS, PROTOCOL_VERSION, type ClientMessage, type DrawOp, type ErrorCode, type GameId, type GameStat, type PlayerPublic, type PrivatePlayerState, type PublicRoomState, type RoomPhase, type RoomSettings, type ServerMessage } from './contracts';
 import { MAX_PACKET_BYTES, type ConnectionHandlers, type Link } from './network';
 import { GAMES } from '../games';
-import type { BasePlugin } from '../games/common';
+import { shuffle, type BasePlugin } from '../games/common';
 
 const RECONNECT_GRACE_MS = 90_000;
 const SILENCE_LIMIT_MS = 20_000;
@@ -20,6 +20,9 @@ export const defaultSettings = (): RoomSettings => ({
   roundsCount: GAMES.czolko.defaultRounds,
   passwordRequired: false,
   czolkoMode: 'live',
+  szTeams: {},
+  szBosses: ['', ''],
+  szTurnSec: 90,
   impostorCount: 1,
   impostorPairMode: false,
   pmExcludedLetters: ['Ą', 'Ć', 'Ę', 'Ń', 'Ó', 'Q', 'V', 'X', 'Y', 'Ź', 'Ż'],
@@ -170,6 +173,7 @@ export class RoomHost {
 
     this.stateVersion++;
     link.send({ type: 'WELCOME', playerId: id, publicState: this.publicState(), privateState: this.privateState(id) } satisfies ServerMessage);
+    this.sendDrawing(link);
     this.broadcast(id);
     return id;
   }
@@ -209,6 +213,7 @@ export class RoomHost {
         return;
       case 'REQUEST_SYNC':
         link.send({ type: 'SYNC_FULL', publicState: this.publicState(), privateState: this.privateState(id) } satisfies ServerMessage);
+        this.sendDrawing(link);
         return;
       case 'SET_PROFILE':
         me.nick = this.uniqueNick(cleanNick(msg.nick), id);
@@ -249,6 +254,30 @@ export class RoomHost {
         this.remove(id);
         break;
       }
+      case 'SET_TEAM': {
+        const target = msg.targetPlayerId;
+        const team = msg.team;
+        if (this.plugin || (team !== 0 && team !== 1) || !this.player(target) || (target !== id && !me.isHost)) return;
+        const s = this.settings;
+        for (const t of [0, 1] as const) if (s.szBosses[t] === target && (t !== team || !msg.boss)) s.szBosses[t] = '';
+        s.szTeams[target] = team;
+        if (msg.boss) s.szBosses[team] = target;
+        break;
+      }
+      case 'SHUFFLE_TEAMS': {
+        if (!hostOnly() || this.plugin) return;
+        const ids = shuffle(this.players.map((p) => p.id));
+        this.settings.szTeams = Object.fromEntries(ids.map((p, i) => [p, (i % 2) as 0 | 1]));
+        this.settings.szBosses = [ids[0] ?? '', ids[1] ?? ''];
+        break;
+      }
+      case 'DRAW': {
+        // Bez zmiany stanu gry: ruch pędzla idzie tylko dalej do pozostałych.
+        if (!this.plugin || msg.roundId !== this.roundId()) return;
+        const op = this.plugin.onDraw(id, msg.op);
+        if (op) this.relay(id, [op]);
+        return;
+      }
       case 'IMAGE_READY':
         if (!this.plugin || msg.roundId !== this.roundId()) return;
         me.ready = true;
@@ -277,6 +306,7 @@ export class RoomHost {
         .slice(0, 30);
     }
     if (Number.isInteger(patch.roundsCount)) s.roundsCount = Math.min(15, Math.max(1, patch.roundsCount!));
+    if ([0, 60, 90, 120].includes(patch.szTurnSec!)) s.szTurnSec = patch.szTurnSec!;
     if (patch.czolkoMode === 'live' || patch.czolkoMode === 'online') s.czolkoMode = patch.czolkoMode;
     if ([1, 2, 3].includes(patch.impostorCount!)) {
       s.impostorCount = patch.impostorCount!;
@@ -307,6 +337,8 @@ export class RoomHost {
     const def = GAMES[this.settings.gameId];
     const ready = () => this.players.filter((p) => p.connected);
     if (ready().length < def.minPlayers) return this.notice(`Ta gra wymaga co najmniej ${def.minPlayers} graczy.`);
+    const problem = def.canStart?.(ready().map((p) => p.id), this.settings);
+    if (problem) return this.notice(problem);
     this.starting = true;
     if (def.loadingText) this.notice(def.loadingText);
     try {
@@ -318,7 +350,7 @@ export class RoomHost {
       this.plugin = plugin;
       this.activeGame = def.id;
       // Żetony i PopSauce (gra do celu) zaczynają od zera; pozostałe wyniki sumują się w sesji.
-      if (def.id === 'poker-holdem' || def.id === 'popsauce-jklm') this.stats.delete(def.id);
+      if (def.id === 'poker-holdem' || def.id === 'popsauce-jklm' || def.id === 'teleturniej') this.stats.delete(def.id);
       this.players.forEach((p) => (p.ready = false));
       this.commit();
     } catch (e) {
@@ -400,6 +432,35 @@ export class RoomHost {
 
   private privateState(id: string): PrivatePlayerState {
     return { roundId: this.roundId(), stateVersion: this.stateVersion, gamePrivate: this.plugin?.getPrivateView(id) ?? null };
+  }
+
+  private relay(from: string, ops: DrawOp[]): void {
+    for (const [id, seat] of this.seats) {
+      if (id !== from) seat.link?.send({ type: 'DRAW', roundId: this.roundId(), ops } satisfies ServerMessage);
+    }
+  }
+
+  /** Po wejściu lub synchronizacji: historia rysunku w kawałkach. */
+  private sendDrawing(link: Link): void {
+    const history = this.plugin?.drawHistory() ?? [];
+    let ops: DrawOp[] = [];
+    let size = 0;
+    let reset = true;
+    const flush = () => {
+      link.send({ type: 'DRAW', roundId: this.roundId(), ops, reset } satisfies ServerMessage);
+      ops = [];
+      size = 0;
+      reset = false;
+    };
+    for (const op of history) {
+      const points = op.t === 'line' ? op.p : [];
+      for (let i = 0; i === 0 || i < points.length; i += 600) {
+        ops.push(op.t === 'line' ? { ...op, p: points.slice(i, i + 600) } : op);
+        size += Math.min(600, points.length - i);
+        if (size >= 1200) flush();
+      }
+    }
+    if (ops.length) flush();
   }
 
   private commit(): void {

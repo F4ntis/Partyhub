@@ -1,4 +1,4 @@
-export const PROTOCOL_VERSION = 1;
+export const PROTOCOL_VERSION = 2;
 export const MAX_PLAYERS = 15;
 
 export type GameId =
@@ -7,7 +7,10 @@ export type GameId =
   | 'panstwa-miasta'
   | 'bomba-jklm'
   | 'popsauce-jklm'
-  | 'poker-holdem';
+  | 'poker-holdem'
+  | 'szyfranci'
+  | 'bazgroly'
+  | 'teleturniej';
 
 /** Osobna metryka na każdą grę (spec 2.1). */
 export interface GameStat {
@@ -54,6 +57,10 @@ export interface RoomSettings {
   passwordRequired: boolean;
   // Opcje specyficzne dla gier:
   czolkoMode: 'live' | 'online';
+  /** Szyfranci: kto w której drużynie i kto jest szefem. */
+  szTeams: Record<string, 0 | 1>;
+  szBosses: [string, string];
+  szTurnSec: 0 | 60 | 90 | 120;
   impostorCount: 1 | 2 | 3;
   impostorPairMode: boolean;
   pmExcludedLetters: string[];
@@ -91,6 +98,12 @@ export interface PrivatePlayerState {
   gamePrivate: unknown;    // np. rola w Impostorze, null dla zgadującego w Czołku
 }
 
+/** Rysunek: współrzędne 0–1000 niezależne od rozmiaru ekranu. */
+export type DrawOp =
+  | { t: 'line'; id: number; c: number; w: number; p: number[] }
+  | { t: 'undo' }
+  | { t: 'clear' };
+
 // ===== CLIENT -> HOST =====
 export type ClientMessage =
   | {
@@ -108,6 +121,9 @@ export type ClientMessage =
   | { type: 'START_GAME' }
   | { type: 'BACK_TO_LOBBY' }
   | { type: 'LEAVE' }
+  | { type: 'SET_TEAM'; targetPlayerId: string; team: 0 | 1; boss: boolean }
+  | { type: 'SHUFFLE_TEAMS' }
+  | { type: 'DRAW'; roundId: string; op: DrawOp }
   | { type: 'KICK_PLAYER'; targetPlayerId: string }
   | { type: 'IMAGE_READY'; roundId: string }
   | { type: 'GAME_ACTION'; roundId: string; action: string; payload?: unknown }
@@ -137,7 +153,8 @@ export type ServerMessage =
   | { type: 'PRIVATE_STATE'; privateState: PrivatePlayerState }
   | { type: 'ERROR'; code: ErrorCode; message: string }
   | { type: 'PONG'; clientSentAt: number; hostNow: number }
-  | { type: 'ROOM_CLOSED'; reason: string };
+  | { type: 'ROOM_CLOSED'; reason: string }
+  | { type: 'DRAW'; roundId: string; ops: DrawOp[]; reset?: boolean };
 
 // ===== KONTRAKT PLUGINA GRY =====
 export interface ScoreDelta {

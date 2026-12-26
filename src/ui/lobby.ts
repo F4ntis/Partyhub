@@ -3,6 +3,7 @@ import type { Session } from '../core/session';
 import { dataUrl } from '../games/common';
 import { GAMES } from '../games';
 import type { PackIndex } from '../games/popsauce';
+import { TEAM_NAMES, teamsOf } from '../games/teams';
 import { ALPHABET, type PmSets } from '../games/panstwaMiasta';
 import { chip, h, keyed, textInput } from './dom';
 
@@ -139,6 +140,29 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
           group('Odpowiedzi', choice('Wpisywanie', s.imageMode === 'text', () => set({ imageMode: 'text' })),
             choice('ABCD', s.imageMode === 'abcd', () => set({ imageMode: 'abcd' })))
         ];
+      case 'szyfranci': {
+        const ids = state.players.map((p) => p.id);
+        const { teams, bosses } = teamsOf(ids, s);
+        const mine = teams[1].includes(session.playerId) ? 1 : 0;
+        const join = (team: 0 | 1, boss: boolean, target = session.playerId) => session.send({ type: 'SET_TEAM', targetPlayerId: target, team, boss });
+        return [
+          h('div', { class: 'teams' }, ([0, 1] as const).map((t) =>
+            h('div', { class: 'card stack center' },
+              h('strong', {}, TEAM_NAMES[t]),
+              teams[t].map((id) => h('div', { class: 'row member' },
+                chip(state.players.find((p) => p.id === id), id === bosses[t] ? '🔑' : null),
+                isHost && h('button', { type: 'button', class: 'small', title: 'Przenieś do drugiej drużyny', 'aria-label': 'Przenieś', onClick: () => join((1 - t) as 0 | 1, false, id) }, '⇄'))),
+              h('button', { type: 'button', class: 'small', disabled: teams[t].includes(session.playerId), onClick: () => join(t, false) }, 'Dołączam')))),
+          h('div', { class: 'wrap middle' },
+            h('button', { type: 'button', disabled: bosses[mine] === session.playerId, onClick: () => join(mine, true) }, '🔑 Zostaję szefem'),
+            isHost && h('button', { type: 'button', onClick: () => session.send({ type: 'SHUFFLE_TEAMS' }) }, '🎲 Losuj drużyny')),
+          group('Czas na ruch', ...([60, 90, 120, 0] as const).map((n) => choice(n ? `${n} s` : 'Bez limitu', s.szTurnSec === n, () => set({ szTurnSec: n }))))
+        ];
+      }
+      case 'bazgroly':
+        return [group('Ile razy każdy rysuje', ...[1, 2, 3].map((n) => choice(String(n), s.roundsCount === n, () => set({ roundsCount: n }))))];
+      case 'teleturniej':
+        return [group('Pytań w każdej z 3 rund', ...[3, 5, 8].map((n) => choice(String(n), s.roundsCount === n, () => set({ roundsCount: n }))))];
       case 'poker-holdem':
         return [
           group('Żetony na start', ...([500, 1000, 2000] as const).map((n) => choice(n.toLocaleString('pl-PL'), s.pokerStack === n, () => set({ pokerStack: n })))),
@@ -171,7 +195,7 @@ export function lobbyView(session: Session, exit: () => void): { el: HTMLElement
         h('span', { class: 'game-icon emoji', 'aria-hidden': 'true' }, GAMES[id].icon),
         h('span', { class: 'game-text' }, h('strong', {}, GAMES[id].name), h('span', {}, GAMES[id].blurb)))));
     keyed(rules, s.gameId, () => [h('ul', {}, GAMES[s.gameId].rules.map((r) => h('li', {}, r)))]);
-    keyed(options, [s, catalog], () => settingsControls(s));
+    keyed(options, [s, catalog, s.gameId === 'szyfranci' ? state.players.map((p) => [p.id, p.nick]) : null], () => settingsControls(s));
     customForm.hidden = !(isHost && s.gameId === 'panstwa-miasta');
     const def = GAMES[s.gameId];
     el.className = `page stack ${def.theme}`;

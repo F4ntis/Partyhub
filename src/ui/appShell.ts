@@ -242,7 +242,7 @@ export function startApp(root: HTMLElement): void {
 
     const g = game!;
     keyed(g.head, [state.roundIndex, state.totalRounds], () => [
-      h('strong', {}, h('span', { class: 'emoji', 'aria-hidden': 'true' }, GAMES[id].icon), GAMES[id].name), h('div', { class: 'muted' }, state.totalRounds ? `Runda ${state.roundIndex}/${state.totalRounds}` : `${id === 'popsauce-jklm' ? 'Pytanie' : 'Rozdanie'} ${state.roundIndex}`),
+      h('strong', {}, h('span', { class: 'emoji', 'aria-hidden': 'true' }, GAMES[id].icon), GAMES[id].name), h('div', { class: 'muted' }, state.totalRounds ? `${id === 'teleturniej' ? 'Pytanie' : id === 'bazgroly' ? 'Tura' : 'Runda'} ${state.roundIndex}/${state.totalRounds}` : id === 'szyfranci' ? 'Gra drużynowa' : `${id === 'popsauce-jklm' ? 'Pytanie' : 'Rozdanie'} ${state.roundIndex}`),
       s.isHost && h('button', { class: 'small', onClick: () => { if (confirm('Przerwać grę i wrócić do lobby?')) s.send({ type: 'BACK_TO_LOBBY' }); } }, 'Zakończ')
     ]);
     g.board.update(state.players, s.playerId, id);
@@ -255,7 +255,8 @@ export function startApp(root: HTMLElement): void {
       priv: s.privateState.gamePrivate,
       remainingMs: () => s.remainingMs(),
       action: (a, p) => s.action(a, p),
-      imageReady: (roundId) => s.send({ type: 'IMAGE_READY', roundId })
+      imageReady: (roundId) => s.send({ type: 'IMAGE_READY', roundId }),
+      draw: { send: (op) => s.sendDraw(op), subscribe: (listener) => s.onDraw(listener) }
     };
     g.view.update(ctx);
   }

@@ -1,11 +1,13 @@
-import type { GameId, GamePlugin, GameStat, PlayerPublic, PublicRoomState, RoomPhase, RoomSettings, ScoreDelta } from '../core/contracts';
+import type { DrawOp, GameId, GamePlugin, GameStat, PlayerPublic, PublicRoomState, RoomPhase, RoomSettings, ScoreDelta } from '../core/contracts';
 import { Deadline } from '../core/timer';
+
+export type { DrawOp };
 
 export interface BaseView {
   stage: string;
 }
 
-export abstract class BasePlugin<TPublic extends BaseView = BaseView, TPrivate = unknown> implements GamePlugin<TPublic, TPrivate> {
+export abstract class BasePlugin<TPublic extends { stage: string } = BaseView, TPrivate = unknown> implements GamePlugin<TPublic, TPrivate> {
   abstract id: GameId;
   protected settings!: RoomSettings;
   protected ids: string[] = [];
@@ -39,6 +41,13 @@ export abstract class BasePlugin<TPublic extends BaseView = BaseView, TPrivate =
   /** Zdarzenia zależne od czasu wewnątrz fazy; `true` = stan się zmienił. */
   tick(): boolean {
     return false;
+  }
+  /** Gry z rysowaniem: zwraca operację do rozesłania albo null. */
+  onDraw(_playerId: string, _op: DrawOp): DrawOp | null {
+    return null;
+  }
+  drawHistory(): DrawOp[] {
+    return [];
   }
   hidesTimer(): boolean {
     return false;
@@ -83,6 +92,11 @@ export interface ViewContext {
   remainingMs(): number;
   action(action: string, payload?: unknown): void;
   imageReady(roundId: string): void;
+  draw: {
+    send(op: DrawOp): void;
+    /** Najpierw dostajemy zaległe operacje, potem kolejne na bieżąco. */
+    subscribe(listener: (ops: DrawOp[], reset: boolean) => void): () => void;
+  };
 }
 
 export interface GameView {
@@ -107,6 +121,8 @@ export interface GameDef {
   defaultCategories: string[];
   /** Tylko Host: wczytuje dane potrzebne do rozgrywki. */
   load(settings: RoomSettings): Promise<unknown>;
+  /** Dodatkowy warunek startu; tekst = powód, dla którego nie można zacząć. */
+  canStart?(ids: string[], settings: RoomSettings): string | null;
   create(): BasePlugin;
   view(): GameView;
 }
