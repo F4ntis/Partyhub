@@ -287,3 +287,4 @@ input[type='number'] { text-align: center; font-weight: 800; }
 .ask { padding: 10px; gap: 6px; }
 .replies { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
 .replies button { padding: 4px; }
+.source { align-self: center; font-size: .8rem; margin-top: -8px; }

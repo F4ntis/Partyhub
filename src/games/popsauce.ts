@@ -190,6 +190,7 @@ async function getJson(url: string): Promise<unknown> {
 async function imageUrls(file: string): Promise<string[]> {
   const [, kind, value] = /^(\w+):(.+)$/.exec(file) ?? [];
   if (!kind) return /^images\/[\w-]+\/[\w-]+\.(webp|svg)$/.test(file) ? [dataUrl(file)] : [];
+  if (kind === 'rawg' && /^[\w-]+(\/[\w-]+)*\.(jpg|jpeg|png|webp)$/.test(value)) return [`https://media.rawg.io/media/${value}`];
   if (kind === 'pokemon' && /^\d{1,4}$/.test(value)) return [`${RAW}/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${value}.png`];
   if (kind === 'hero' && /^[\w-]+\.jpg$/.test(value)) return [`${RAW}/akabab/superhero-api/master/api/images/md/${value}`];
   if (kind === 'meme' && /^[\w-]+\/default\.(jpg|png)$/.test(value)) return [`${RAW}/jacebrowning/memegen/main/templates/${value}`];
@@ -237,7 +238,9 @@ function view(): GameView {
   const send = h('button', { class: 'primary', type: 'submit' }, 'Zgaduję');
   const form = h('form', { class: 'row answer' }, input, send);
   const media = h('div', { class: 'media' }, img, quote);
-  const el = h('div', { class: 'stack' }, media, form, choices, hint, status, skip, extra);
+  // Regulamin RAWG wymaga aktywnego linku tam, gdzie pokazujemy ich dane.
+  const source = h('a', { class: 'source', href: 'https://rawg.io/', target: '_blank', rel: 'noopener' }, 'Źródło: RAWG');
+  const el = h('div', { class: 'stack' }, media, source, form, choices, hint, status, skip, extra);
   const release = captureTyping(input);
   skip.addEventListener('click', () => ctx.action('skip'));
   let ctx: ViewContext;
@@ -298,6 +301,7 @@ function view(): GameView {
           });
         }
       }
+      source.hidden = !pub.file?.startsWith('rawg:');
       img.classList.toggle('veiled', pub.stage === 'preload');
       quote.classList.toggle('veiled', pub.stage === 'preload');
       const typing = pub.stage === 'playing' && !pub.options && !priv.solved;

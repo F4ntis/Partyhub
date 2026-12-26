@@ -2,7 +2,7 @@
 //   flag-icons (MIT), simple-icons (CC0), Natural Earth przez world-atlas (domena publiczna),
 //   Pokémony: tylko numer — obrazek pobiera przeglądarka z repozytorium PokeAPI/sprites.
 // Uruchomienie: npm run data:popsauce
-import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { geoArea, geoCentroid, geoDistance, geoMercator, geoPath } from 'd3-geo';
@@ -208,6 +208,18 @@ for (const id of ORDER) {
 
 const quotes = JSON.parse(readFileSync(`${root}scripts/popsauce/cytaty.json`, 'utf8')).items;
 pack('cytaty', 'Cytaty i przysłowia', quotes.map((q, i) => ({ level: i % 3 + 1, ...q })));
+
+// --- Screeny z gier: tylko adresy wybrane ręcznie (patrz scripts/rawg_screeny.mjs) ---
+const screens = `${root}scripts/popsauce/screeny.json`;
+if (existsSync(screens)) {
+  const RAWG = 'https://media.rawg.io/media/';
+  pack('screeny_z_gier', 'Screeny z gier', JSON.parse(readFileSync(screens, 'utf8'))
+    .filter((s) => s.url.startsWith(RAWG))
+    .map((s) => item(s.answer, s.aliases ?? [], 2, {
+      type: 'image', question: 'Z jakiej gry to scena?', remote: `rawg:${s.url.slice(RAWG.length)}`,
+      license: '© wydawcy gry', author: 'RAWG', sourceUrl: 'https://rawg.io/'
+    })));
+}
 
 writeFileSync(`${root}public/data/popsauce/index.json`, JSON.stringify({ packs }, null, 1));
 console.log(packs.map((p) => `${p.id}: ${p.count}`).join(', '), '| razem', packs.reduce((s, p) => s + p.count, 0));

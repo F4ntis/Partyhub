@@ -1,0 +1,430 @@
+{
+ "id": "postacie_z_gier",
+ "name": "Postacie z gier",
+ "words": [
+  {
+   "word": "Geralt z Rivii",
+   "pair": "Ciri"
+  },
+  {
+   "word": "Ciri",
+   "pair": "Yennefer"
+  },
+  {
+   "word": "Yennefer",
+   "pair": "Triss Merigold"
+  },
+  {
+   "word": "Triss Merigold",
+   "pair": "Keira Metz"
+  },
+  {
+   "word": "Jaskier",
+   "pair": "Zoltan Chivay"
+  },
+  {
+   "word": "Vesemir",
+   "pair": "Lambert"
+  },
+  {
+   "word": "Mario",
+   "pair": "Luigi"
+  },
+  {
+   "word": "Luigi",
+   "pair": "Wario"
+  },
+  {
+   "word": "Wario",
+   "pair": "Waluigi"
+  },
+  {
+   "word": "Księżniczka Peach",
+   "pair": "Księżniczka Daisy"
+  },
+  {
+   "word": "Bowser",
+   "pair": "Donkey Kong"
+  },
+  {
+   "word": "Yoshi",
+   "pair": "Toad"
+  },
+  {
+   "word": "Donkey Kong",
+   "pair": "Diddy Kong"
+  },
+  {
+   "word": "Link",
+   "pair": "Zelda"
+  },
+  {
+   "word": "Zelda",
+   "pair": "Księżniczka Peach"
+  },
+  {
+   "word": "Ganondorf",
+   "pair": "Bowser"
+  },
+  {
+   "word": "Samus Aran",
+   "pair": "Master Chief"
+  },
+  {
+   "word": "Kirby",
+   "pair": "Jigglypuff"
+  },
+  {
+   "word": "Pikachu",
+   "pair": "Eevee"
+  },
+  {
+   "word": "Charizard",
+   "pair": "Blastoise"
+  },
+  {
+   "word": "Mewtwo",
+   "pair": "Mew"
+  },
+  {
+   "word": "Sonic",
+   "pair": "Shadow"
+  },
+  {
+   "word": "Tails",
+   "pair": "Knuckles"
+  },
+  {
+   "word": "Doktor Eggman",
+   "pair": "Doktor Neo Cortex"
+  },
+  {
+   "word": "Crash Bandicoot",
+   "pair": "Spyro"
+  },
+  {
+   "word": "Lara Croft",
+   "pair": "Nathan Drake"
+  },
+  {
+   "word": "Kratos",
+   "pair": "Atreus"
+  },
+  {
+   "word": "Joel",
+   "pair": "Ellie"
+  },
+  {
+   "word": "Ellie",
+   "pair": "Abby"
+  },
+  {
+   "word": "Nathan Drake",
+   "pair": "Sully"
+  },
+  {
+   "word": "Arthur Morgan",
+   "pair": "John Marston"
+  },
+  {
+   "word": "John Marston",
+   "pair": "Dutch van der Linde"
+  },
+  {
+   "word": "CJ",
+   "pair": "Franklin Clinton"
+  },
+  {
+   "word": "Trevor Philips",
+   "pair": "Michael De Santa"
+  },
+  {
+   "word": "Niko Bellic",
+   "pair": "Tommy Vercetti"
+  },
+  {
+   "word": "Master Chief",
+   "pair": "Doom Slayer"
+  },
+  {
+   "word": "Doom Slayer",
+   "pair": "Duke Nukem"
+  },
+  {
+   "word": "Gordon Freeman",
+   "pair": "Alyx Vance"
+  },
+  {
+   "word": "GLaDOS",
+   "pair": "Wheatley"
+  },
+  {
+   "word": "Chell",
+   "pair": "Alyx Vance"
+  },
+  {
+   "word": "Steve",
+   "pair": "Alex"
+  },
+  {
+   "word": "Creeper",
+   "pair": "Enderman"
+  },
+  {
+   "word": "Herobrine",
+   "pair": "Ender Dragon"
+  },
+  {
+   "word": "Sans",
+   "pair": "Papyrus"
+  },
+  {
+   "word": "Frisk",
+   "pair": "Chara"
+  },
+  {
+   "word": "Scorpion",
+   "pair": "Sub-Zero"
+  },
+  {
+   "word": "Liu Kang",
+   "pair": "Kung Lao"
+  },
+  {
+   "word": "Raiden",
+   "pair": "Fujin"
+  },
+  {
+   "word": "Ryu",
+   "pair": "Ken"
+  },
+  {
+   "word": "Chun-Li",
+   "pair": "Cammy"
+  },
+  {
+   "word": "M. Bison",
+   "pair": "Akuma"
+  },
+  {
+   "word": "Kazuya Mishima",
+   "pair": "Jin Kazama"
+  },
+  {
+   "word": "Heihachi Mishima",
+   "pair": "Akuma"
+  },
+  {
+   "word": "Solid Snake",
+   "pair": "Sam Fisher"
+  },
+  {
+   "word": "Big Boss",
+   "pair": "Solid Snake"
+  },
+  {
+   "word": "Cloud Strife",
+   "pair": "Squall Leonhart"
+  },
+  {
+   "word": "Sephiroth",
+   "pair": "Vergil"
+  },
+  {
+   "word": "Tifa Lockhart",
+   "pair": "Aerith Gainsborough"
+  },
+  {
+   "word": "Dante",
+   "pair": "Vergil"
+  },
+  {
+   "word": "Bayonetta",
+   "pair": "2B"
+  },
+  {
+   "word": "Leon S. Kennedy",
+   "pair": "Chris Redfield"
+  },
+  {
+   "word": "Jill Valentine",
+   "pair": "Claire Redfield"
+  },
+  {
+   "word": "Albert Wesker",
+   "pair": "Nemesis"
+  },
+  {
+   "word": "Lady Dimitrescu",
+   "pair": "Ada Wong"
+  },
+  {
+   "word": "Piramidogłowy",
+   "pair": "Nemesis"
+  },
+  {
+   "word": "Ezio Auditore",
+   "pair": "Altaïr"
+  },
+  {
+   "word": "Edward Kenway",
+   "pair": "Connor Kenway"
+  },
+  {
+   "word": "Aiden Pearce",
+   "pair": "Marcus Holloway"
+  },
+  {
+   "word": "Max Payne",
+   "pair": "Alan Wake"
+  },
+  {
+   "word": "Agent 47",
+   "pair": "Sam Fisher"
+  },
+  {
+   "word": "Kapitan Price",
+   "pair": "Soap MacTavish"
+  },
+  {
+   "word": "Komandor Shepard",
+   "pair": "Garrus Vakarian"
+  },
+  {
+   "word": "V",
+   "pair": "Johnny Silverhand"
+  },
+  {
+   "word": "Johnny Silverhand",
+   "pair": "Adam Jensen"
+  },
+  {
+   "word": "Dovahkiin",
+   "pair": "Bezimienny"
+  },
+  {
+   "word": "Bezimienny",
+   "pair": "Diego"
+  },
+  {
+   "word": "Diego",
+   "pair": "Gorn"
+  },
+  {
+   "word": "Arthas",
+   "pair": "Illidan"
+  },
+  {
+   "word": "Thrall",
+   "pair": "Garrosh"
+  },
+  {
+   "word": "Sylvanas",
+   "pair": "Jaina Proudmoore"
+  },
+  {
+   "word": "Diablo",
+   "pair": "Mefisto"
+  },
+  {
+   "word": "Tracer",
+   "pair": "Widowmaker"
+  },
+  {
+   "word": "Mercy",
+   "pair": "Ana"
+  },
+  {
+   "word": "Reinhardt",
+   "pair": "Brigitte"
+  },
+  {
+   "word": "Teemo",
+   "pair": "Ziggs"
+  },
+  {
+   "word": "Jinx",
+   "pair": "Vi"
+  },
+  {
+   "word": "Yasuo",
+   "pair": "Yone"
+  },
+  {
+   "word": "Pudge",
+   "pair": "Rzeźnik z Diablo"
+  },
+  {
+   "word": "Freddy Fazbear",
+   "pair": "Bonnie"
+  },
+  {
+   "word": "Huggy Wuggy",
+   "pair": "Kissy Missy"
+  },
+  {
+   "word": "Pac-Man",
+   "pair": "Ms. Pac-Man"
+  },
+  {
+   "word": "Rayman",
+   "pair": "Globox"
+  },
+  {
+   "word": "Mega Man",
+   "pair": "Astro Boy"
+  },
+  {
+   "word": "Ratchet",
+   "pair": "Clank"
+  },
+  {
+   "word": "Jak",
+   "pair": "Daxter"
+  },
+  {
+   "word": "Banjo",
+   "pair": "Kazooie"
+  },
+  {
+   "word": "Aloy",
+   "pair": "Lara Croft"
+  },
+  {
+   "word": "Jin Sakai",
+   "pair": "Sekiro"
+  },
+  {
+   "word": "Senua",
+   "pair": "Kassandra"
+  },
+  {
+   "word": "Kassandra",
+   "pair": "Alexios"
+  },
+  {
+   "word": "Cuphead",
+   "pair": "Mugman"
+  },
+  {
+   "word": "Hollow Knight",
+   "pair": "Hornet"
+  },
+  {
+   "word": "Madeline",
+   "pair": "Theo"
+  },
+  {
+   "word": "Zagreus",
+   "pair": "Melinoe"
+  },
+  {
+   "word": "Red",
+   "pair": "Ash Ketchum"
+  },
+  {
+   "word": "Amaterasu",
+   "pair": "Issun"
+  }
+ ]
+}

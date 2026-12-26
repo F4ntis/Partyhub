@@ -1,0 +1,402 @@
+{
+ "id": "postacie_z_filmow",
+ "name": "Postacie z filmów i bajek",
+ "words": [
+  {
+   "word": "Shrek",
+   "pair": "Fiona"
+  },
+  {
+   "word": "Osioł",
+   "pair": "Kot w Butach"
+  },
+  {
+   "word": "Kot w Butach",
+   "pair": "Puszek Okruszek"
+  },
+  {
+   "word": "Kubuś Puchatek",
+   "pair": "Miś Uszatek"
+  },
+  {
+   "word": "Prosiaczek",
+   "pair": "Świnka Peppa"
+  },
+  {
+   "word": "Tygrysek",
+   "pair": "Kłapouchy"
+  },
+  {
+   "word": "Myszka Miki",
+   "pair": "Myszka Minnie"
+  },
+  {
+   "word": "Kaczor Donald",
+   "pair": "Kaczor Daffy"
+  },
+  {
+   "word": "Goofy",
+   "pair": "Pluto"
+  },
+  {
+   "word": "Sknerus McKwacz",
+   "pair": "Ebenezer Scrooge"
+  },
+  {
+   "word": "Królik Bugs",
+   "pair": "Roger Rabbit"
+  },
+  {
+   "word": "Tom",
+   "pair": "Sylwester"
+  },
+  {
+   "word": "Jerry",
+   "pair": "Speedy Gonzales"
+  },
+  {
+   "word": "Scooby-Doo",
+   "pair": "Kudłaty"
+  },
+  {
+   "word": "Fred Flintstone",
+   "pair": "Barney Rubble"
+  },
+  {
+   "word": "Homer Simpson",
+   "pair": "Peter Griffin"
+  },
+  {
+   "word": "Bart Simpson",
+   "pair": "Eric Cartman"
+  },
+  {
+   "word": "SpongeBob Kanciastoporty",
+   "pair": "Patryk Rozgwiazda"
+  },
+  {
+   "word": "Skalmar",
+   "pair": "Pan Krab"
+  },
+  {
+   "word": "Smerf Maruda",
+   "pair": "Ważniak"
+  },
+  {
+   "word": "Smerfetka",
+   "pair": "Dzwoneczek"
+  },
+  {
+   "word": "Gargamel",
+   "pair": "Klakier"
+  },
+  {
+   "word": "Bolek",
+   "pair": "Lolek"
+  },
+  {
+   "word": "Reksio",
+   "pair": "Pankracy"
+  },
+  {
+   "word": "Miś Colargol",
+   "pair": "Miś Yogi"
+  },
+  {
+   "word": "Koziołek Matołek",
+   "pair": "Małpka Fiki-Miki"
+  },
+  {
+   "word": "Pszczółka Maja",
+   "pair": "Gucio"
+  },
+  {
+   "word": "Krecik",
+   "pair": "Żwirek"
+  },
+  {
+   "word": "Żwirek",
+   "pair": "Muchomorek"
+  },
+  {
+   "word": "Rumcajs",
+   "pair": "Janosik"
+  },
+  {
+   "word": "Baltazar Gąbka",
+   "pair": "Profesor Filutek"
+  },
+  {
+   "word": "Smok Wawelski",
+   "pair": "Smok Dratewka"
+  },
+  {
+   "word": "Pan Kleks",
+   "pair": "Akademik Ambroży"
+  },
+  {
+   "word": "Simba",
+   "pair": "Mufasa"
+  },
+  {
+   "word": "Skaza",
+   "pair": "Shere Khan"
+  },
+  {
+   "word": "Timon",
+   "pair": "Pumba"
+  },
+  {
+   "word": "Mowgli",
+   "pair": "Tarzan"
+  },
+  {
+   "word": "Baloo",
+   "pair": "Bagheera"
+  },
+  {
+   "word": "Elsa",
+   "pair": "Anna"
+  },
+  {
+   "word": "Olaf",
+   "pair": "Sven"
+  },
+  {
+   "word": "Roszpunka",
+   "pair": "Merida"
+  },
+  {
+   "word": "Kopciuszek",
+   "pair": "Królewna Śnieżka"
+  },
+  {
+   "word": "Śpiąca Królewna",
+   "pair": "Bella"
+  },
+  {
+   "word": "Arielka",
+   "pair": "Vaiana"
+  },
+  {
+   "word": "Urszula",
+   "pair": "Diabolina"
+  },
+  {
+   "word": "Dżasmina",
+   "pair": "Pocahontas"
+  },
+  {
+   "word": "Aladyn",
+   "pair": "Flynn Rider"
+  },
+  {
+   "word": "Dżin",
+   "pair": "Mushu"
+  },
+  {
+   "word": "Mulan",
+   "pair": "Merida"
+  },
+  {
+   "word": "Piotruś Pan",
+   "pair": "Pinokio"
+  },
+  {
+   "word": "Kapitan Hak",
+   "pair": "Kapitan Jack Sparrow"
+  },
+  {
+   "word": "Buzz Astral",
+   "pair": "Chudy"
+  },
+  {
+   "word": "Zygzak McQueen",
+   "pair": "Złomek"
+  },
+  {
+   "word": "Nemo",
+   "pair": "Dory"
+  },
+  {
+   "word": "Sulley",
+   "pair": "Mike Wazowski"
+  },
+  {
+   "word": "Iniemamocny",
+   "pair": "Elastyna"
+  },
+  {
+   "word": "WALL-E",
+   "pair": "R2-D2"
+  },
+  {
+   "word": "R2-D2",
+   "pair": "C-3PO"
+  },
+  {
+   "word": "Remy",
+   "pair": "Stuart Malutki"
+  },
+  {
+   "word": "Sid",
+   "pair": "Maniek"
+  },
+  {
+   "word": "Diego",
+   "pair": "Scrat"
+  },
+  {
+   "word": "Po",
+   "pair": "Mistrz Shifu"
+  },
+  {
+   "word": "Alex",
+   "pair": "Marty"
+  },
+  {
+   "word": "Król Julian",
+   "pair": "Mort"
+  },
+  {
+   "word": "Gru",
+   "pair": "Megamocny"
+  },
+  {
+   "word": "Minionek",
+   "pair": "Umpa Lumpa"
+  },
+  {
+   "word": "Szczerbatek",
+   "pair": "Czkawka"
+  },
+  {
+   "word": "Stitch",
+   "pair": "Lilo"
+  },
+  {
+   "word": "Garfield",
+   "pair": "Filemon"
+  },
+  {
+   "word": "Harry Potter",
+   "pair": "Ron Weasley"
+  },
+  {
+   "word": "Hermiona Granger",
+   "pair": "Luna Lovegood"
+  },
+  {
+   "word": "Albus Dumbledore",
+   "pair": "Gandalf"
+  },
+  {
+   "word": "Lord Voldemort",
+   "pair": "Sauron"
+  },
+  {
+   "word": "Severus Snape",
+   "pair": "Draco Malfoy"
+  },
+  {
+   "word": "Frodo Baggins",
+   "pair": "Bilbo Baggins"
+  },
+  {
+   "word": "Aragorn",
+   "pair": "Boromir"
+  },
+  {
+   "word": "Legolas",
+   "pair": "Gimli"
+  },
+  {
+   "word": "Gollum",
+   "pair": "Zgredek"
+  },
+  {
+   "word": "Darth Vader",
+   "pair": "Kylo Ren"
+  },
+  {
+   "word": "Luke Skywalker",
+   "pair": "Anakin Skywalker"
+  },
+  {
+   "word": "Han Solo",
+   "pair": "Indiana Jones"
+  },
+  {
+   "word": "Yoda",
+   "pair": "Grogu"
+  },
+  {
+   "word": "James Bond",
+   "pair": "Ethan Hunt"
+  },
+  {
+   "word": "Batman",
+   "pair": "Iron Man"
+  },
+  {
+   "word": "Superman",
+   "pair": "Kapitan Ameryka"
+  },
+  {
+   "word": "Spider-Man",
+   "pair": "Venom"
+  },
+  {
+   "word": "Joker",
+   "pair": "Zielony Goblin"
+  },
+  {
+   "word": "Hulk",
+   "pair": "Thor"
+  },
+  {
+   "word": "Deadpool",
+   "pair": "Wolverine"
+  },
+  {
+   "word": "Terminator",
+   "pair": "RoboCop"
+  },
+  {
+   "word": "Rocky Balboa",
+   "pair": "Rambo"
+  },
+  {
+   "word": "Forrest Gump",
+   "pair": "Jaś Fasola"
+  },
+  {
+   "word": "Hannibal Lecter",
+   "pair": "Norman Bates"
+  },
+  {
+   "word": "Neo",
+   "pair": "Morfeusz"
+  },
+  {
+   "word": "Kevin McCallister",
+   "pair": "Dennis Rozrabiaka"
+  },
+  {
+   "word": "E.T.",
+   "pair": "Alf"
+  },
+  {
+   "word": "King Kong",
+   "pair": "Godzilla"
+  },
+  {
+   "word": "Franz Maurer",
+   "pair": "Adaś Miauczyński"
+  },
+  {
+   "word": "Ferdynand Kiepski",
+   "pair": "Marian Paździoch"
+  }
+ ]
+}

@@ -1,0 +1,366 @@
+{
+ "id": "memy_i_powiedzonka",
+ "name": "Memy i powiedzonka",
+ "words": [
+  {
+   "word": "Nosacz sundajski",
+   "pair": "Pieseł"
+  },
+  {
+   "word": "Pieseł",
+   "pair": "Cheems"
+  },
+  {
+   "word": "Janusz biznesu",
+   "pair": "Cebulak"
+  },
+  {
+   "word": "Grażyna",
+   "pair": "Karyna"
+  },
+  {
+   "word": "Sebix w dresie",
+   "pair": "Brajanek"
+  },
+  {
+   "word": "Typowy Janusz",
+   "pair": "Typowa Grażyna"
+  },
+  {
+   "word": "Sad Pepe",
+   "pair": "Wojak"
+  },
+  {
+   "word": "Trollface",
+   "pair": "Forever Alone"
+  },
+  {
+   "word": "Grumpy Cat",
+   "pair": "Nyan Cat"
+  },
+  {
+   "word": "Rickroll",
+   "pair": "Trolololo"
+  },
+  {
+   "word": "Distracted boyfriend",
+   "pair": "Dwa przyciski"
+  },
+  {
+   "word": "Kapitan Oczywisty",
+   "pair": "Kapitan Bomba"
+  },
+  {
+   "word": "Mam tę moc",
+   "pair": "Jestem zwycięzcą"
+  },
+  {
+   "word": "Stonks",
+   "pair": "Bitcoin do Księżyca"
+  },
+  {
+   "word": "Kot przy stole",
+   "pair": "Kot w pudełku"
+  },
+  {
+   "word": "This is fine",
+   "pair": "Wszystko pod kontrolą"
+  },
+  {
+   "word": "Jak żyć, panie premierze?",
+   "pair": "Co pan zrobi, jak nic pan nie zrobi"
+  },
+  {
+   "word": "Sorry, taki mamy klimat",
+   "pair": "Nie mamy pańskiego płaszcza"
+  },
+  {
+   "word": "Ale urwał!",
+   "pair": "O kurczę blade"
+  },
+  {
+   "word": "Jestem hardkorem",
+   "pair": "Jestem zwycięzcą"
+  },
+  {
+   "word": "Łubu dubu",
+   "pair": "Hip hip hura"
+  },
+  {
+   "word": "Mów mi wujku",
+   "pair": "Mów mi mistrzu"
+  },
+  {
+   "word": "No i fajrant",
+   "pair": "No i pozamiatane"
+  },
+  {
+   "word": "XD",
+   "pair": "LOL"
+  },
+  {
+   "word": "Bez kitu",
+   "pair": "Serio serio"
+  },
+  {
+   "word": "Sztos",
+   "pair": "Sztosik"
+  },
+  {
+   "word": "Masakra",
+   "pair": "Tragedia"
+  },
+  {
+   "word": "Dzban",
+   "pair": "Ameba"
+  },
+  {
+   "word": "Sigma",
+   "pair": "Alfa"
+  },
+  {
+   "word": "Rel",
+   "pair": "Fakt"
+  },
+  {
+   "word": "Essa",
+   "pair": "Luzik"
+  },
+  {
+   "word": "Czaisz bazę",
+   "pair": "Kumasz czaczę"
+  },
+  {
+   "word": "Spoko luz",
+   "pair": "Spoko maroko"
+  },
+  {
+   "word": "Nara",
+   "pair": "Siema"
+  },
+  {
+   "word": "Do zobaczyska",
+   "pair": "Trzymaj się ciepło"
+  },
+  {
+   "word": "Pozdro 600",
+   "pair": "Pozdrawiam serdecznie"
+  },
+  {
+   "word": "Masz babo placek",
+   "pair": "Tu cię mam"
+  },
+  {
+   "word": "Bułka z masłem",
+   "pair": "Małe piwo"
+  },
+  {
+   "word": "Nie mój cyrk, nie moje małpy",
+   "pair": "Umywam ręce"
+  },
+  {
+   "word": "Raz kozie śmierć",
+   "pair": "Kto nie ryzykuje, nie pije szampana"
+  },
+  {
+   "word": "Gdzie kucharek sześć",
+   "pair": "Co dwie głowy to nie jedna"
+  },
+  {
+   "word": "Lepszy wróbel w garści",
+   "pair": "Darowanemu koniowi nie patrzy się w zęby"
+  },
+  {
+   "word": "Co ma piernik do wiatraka",
+   "pair": "Gdzie Rzym, gdzie Krym"
+  },
+  {
+   "word": "Musztarda po obiedzie",
+   "pair": "Po ptakach"
+  },
+  {
+   "word": "Rzucać grochem o ścianę",
+   "pair": "Walić głową w mur"
+  },
+  {
+   "word": "Robić z igły widły",
+   "pair": "Burza w szklance wody"
+  },
+  {
+   "word": "Mieć muchy w nosie",
+   "pair": "Wstać lewą nogą"
+  },
+  {
+   "word": "Kupić kota w worku",
+   "pair": "Dać się nabić w butelkę"
+  },
+  {
+   "word": "Spaść z byka",
+   "pair": "Urwać się z choinki"
+  },
+  {
+   "word": "Ni z gruszki, ni z pietruszki",
+   "pair": "Jak filip z konopi"
+  },
+  {
+   "word": "Lać wodę",
+   "pair": "Owijać w bawełnę"
+  },
+  {
+   "word": "Wpaść jak śliwka w kompot",
+   "pair": "Mieć przechlapane"
+  },
+  {
+   "word": "Nie zawracaj gitary",
+   "pair": "Nie truj"
+  },
+  {
+   "word": "Mieć węża w kieszeni",
+   "pair": "Liczyć każdy grosz"
+  },
+  {
+   "word": "Siedzieć jak na szpilkach",
+   "pair": "Mieć duszę na ramieniu"
+  },
+  {
+   "word": "Wziąć nogi za pas",
+   "pair": "Dać drapaka"
+  },
+  {
+   "word": "Pleść trzy po trzy",
+   "pair": "Gadać od rzeczy"
+  },
+  {
+   "word": "Mieć dwie lewe ręce",
+   "pair": "Mieć słomiany zapał"
+  },
+  {
+   "word": "Nie ma to jak w domu",
+   "pair": "Wszędzie dobrze, ale w domu najlepiej"
+  },
+  {
+   "word": "Baba z wozu, koniom lżej",
+   "pair": "Krzyżyk na drogę"
+  },
+  {
+   "word": "Cicha woda brzegi rwie",
+   "pair": "Pozory mylą"
+  },
+  {
+   "word": "Apetyt rośnie w miarę jedzenia",
+   "pair": "Chytry dwa razy traci"
+  },
+  {
+   "word": "Kto rano wstaje, temu Pan Bóg daje",
+   "pair": "Ranny ptaszek"
+  },
+  {
+   "word": "Bez pracy nie ma kołaczy",
+   "pair": "Praca nie zając"
+  },
+  {
+   "word": "Co nagle, to po diable",
+   "pair": "Spiesz się powoli"
+  },
+  {
+   "word": "Czym skorupka za młodu nasiąknie",
+   "pair": "Niedaleko pada jabłko od jabłoni"
+  },
+  {
+   "word": "Darmo to uczciwa cena",
+   "pair": "Za darmo i ocet słodki"
+  },
+  {
+   "word": "Jeszcze jak",
+   "pair": "A jak inaczej"
+  },
+  {
+   "word": "Tak było, nie zmyślam",
+   "pair": "Źródło: zaufaj mi"
+  },
+  {
+   "word": "Nie wiem, choć się domyślam",
+   "pair": "Być może, być może"
+  },
+  {
+   "word": "Zjadłbym coś",
+   "pair": "Mały głód"
+  },
+  {
+   "word": "To nie są tanie rzeczy",
+   "pair": "Tanio skóry nie sprzedam"
+  },
+  {
+   "word": "Halo, policja?",
+   "pair": "Proszę przyjechać na fejsbuka"
+  },
+  {
+   "word": "Dzień dobry, fotowoltaika",
+   "pair": "Dzień dobry, garnki"
+  },
+  {
+   "word": "Za moich czasów",
+   "pair": "Dzisiejsza młodzież"
+  },
+  {
+   "word": "Załóż czapkę",
+   "pair": "Ubierz kapcie"
+  },
+  {
+   "word": "Zjedz mięso, zostaw ziemniaki",
+   "pair": "Za mamusię, za tatusia"
+  },
+  {
+   "word": "Jak ci wszyscy skoczą z mostu, to też skoczysz?",
+   "pair": "A pieniądze to myślisz, że rosną na drzewach?"
+  },
+  {
+   "word": "W domu mamy jedzenie",
+   "pair": "Zobaczymy w drodze powrotnej"
+  },
+  {
+   "word": "Zamykaj drzwi, bo grzejesz dwór",
+   "pair": "Zgaś światło, to nie elektrownia"
+  },
+  {
+   "word": "Zobaczymy",
+   "pair": "Może kiedyś"
+  },
+  {
+   "word": "Bo tak",
+   "pair": "Bo ja tak mówię"
+  },
+  {
+   "word": "Kiedyś to było",
+   "pair": "Teraz to nie ma"
+  },
+  {
+   "word": "Polak potrafi",
+   "pair": "Jakoś to będzie"
+  },
+  {
+   "word": "Sto lat!",
+   "pair": "Na zdrowie!"
+  },
+  {
+   "word": "Smacznej kawusi",
+   "pair": "Miłego dzionka"
+  },
+  {
+   "word": "Paragon grozy",
+   "pair": "Ceny nad Bałtykiem"
+  },
+  {
+   "word": "Parawaning",
+   "pair": "Grillowanie na balkonie"
+  },
+  {
+   "word": "Skarpety do sandałów",
+   "pair": "Reklamówka w reklamówce"
+  },
+  {
+   "word": "Pudełko po lodach z koperkiem",
+   "pair": "Puszka po ciastkach z nićmi"
+  }
+ ]
+}

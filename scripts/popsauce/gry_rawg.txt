@@ -1,0 +1,157 @@
+# Wyszukiwanie w RAWG|Odpowiedź po polsku|aliasy;po;średniku
+The Witcher 3 Wild Hunt|Wiedźmin 3|W3;The Witcher 3;Wiedźmin 3 Dziki Gon;Wiedźmin
+The Witcher 2|Wiedźmin 2|W2;The Witcher 2
+The Witcher|Wiedźmin 1|The Witcher
+Cyberpunk 2077|Cyberpunk 2077|Cyberpunk;CP2077
+Grand Theft Auto V|GTA V|GTA 5;GTA;Grand Theft Auto V
+Grand Theft Auto San Andreas|GTA San Andreas|San Andreas;GTA SA
+Grand Theft Auto Vice City|GTA Vice City|Vice City
+Grand Theft Auto IV|GTA IV|GTA 4
+Red Dead Redemption 2|Red Dead Redemption 2|RDR2;RDR 2
+Minecraft|Minecraft|
+Terraria|Terraria|
+Stardew Valley|Stardew Valley|Stardew
+The Elder Scrolls V Skyrim|Skyrim|The Elder Scrolls V;TES V
+The Elder Scrolls IV Oblivion|Oblivion|TES IV
+The Elder Scrolls III Morrowind|Morrowind|
+Fallout 4|Fallout 4|
+Fallout New Vegas|Fallout New Vegas|New Vegas;FNV
+Fallout 3|Fallout 3|
+Mass Effect 2|Mass Effect 2|ME2;Mass Effect
+Dragon Age Origins|Dragon Age Początek|Dragon Age;Dragon Age Origins
+Baldur's Gate III|Baldur's Gate 3|BG3
+Elden Ring|Elden Ring|
+Dark Souls|Dark Souls|
+Dark Souls III|Dark Souls 3|
+Bloodborne|Bloodborne|
+Sekiro Shadows Die Twice|Sekiro|
+Hollow Knight|Hollow Knight|
+Celeste|Celeste|
+Hades|Hades|
+Disco Elysium|Disco Elysium|
+Portal 2|Portal 2|
+Portal|Portal|
+Half-Life 2|Half-Life 2|HL2
+Half-Life|Half-Life|
+Left 4 Dead 2|Left 4 Dead 2|L4D2
+Team Fortress 2|Team Fortress 2|TF2
+Counter-Strike Global Offensive|Counter-Strike|CS;CS GO;CSGO;CS2
+Valorant|Valorant|
+League of Legends|League of Legends|LoL
+Dota 2|Dota 2|Dota
+Overwatch|Overwatch|
+Fortnite|Fortnite|
+PUBG BATTLEGROUNDS|PUBG|
+Apex Legends|Apex Legends|Apex
+Rocket League|Rocket League|
+Among Us|Among Us|
+Fall Guys|Fall Guys|
+Rust|Rust|
+ARK Survival Evolved|ARK|ARK Survival Evolved
+Valheim|Valheim|
+Subnautica|Subnautica|
+The Forest|The Forest|
+No Man's Sky|No Man's Sky|
+Sea of Thieves|Sea of Thieves|
+Phasmophobia|Phasmophobia|
+Lethal Company|Lethal Company|
+Palworld|Palworld|
+Euro Truck Simulator 2|Euro Truck Simulator 2|ETS2;ETS
+Farming Simulator 19|Farming Simulator|Symulator farmy
+Cities Skylines|Cities Skylines|
+SimCity 4|SimCity|
+The Sims 4|The Sims 4|Simsy;The Sims
+RollerCoaster Tycoon 3|RollerCoaster Tycoon|RCT
+Planet Coaster|Planet Coaster|
+Civilization VI|Civilization VI|Civilization 6;Civ 6;Cywilizacja
+Age of Empires II|Age of Empires II|AoE2;Age of Empires
+StarCraft II|StarCraft II|StarCraft 2;StarCraft
+Warcraft III|Warcraft III|Warcraft 3
+World of Warcraft|World of Warcraft|WoW
+Diablo III|Diablo III|Diablo 3;Diablo
+Diablo II|Diablo II|Diablo 2
+Path of Exile|Path of Exile|PoE
+Heroes of Might and Magic III|Heroes III|Heroes 3;HoMM3;Heroes of Might and Magic 3
+Gothic II|Gothic II|Gothic 2
+Gothic|Gothic|Gothic 1
+Risen|Risen|
+Kingdom Come Deliverance|Kingdom Come Deliverance|KCD;Kingdom Come
+Dying Light|Dying Light|
+Dead Island|Dead Island|
+This War of Mine|This War of Mine|
+Frostpunk|Frostpunk|
+Call of Juarez Gunslinger|Call of Juarez|
+Superhot|Superhot|
+The Vanishing of Ethan Carter|Zaginięcie Ethana Cartera|The Vanishing of Ethan Carter
+Call of Duty 4 Modern Warfare|Call of Duty Modern Warfare|CoD 4;Modern Warfare;Call of Duty
+Call of Duty Black Ops|Call of Duty Black Ops|Black Ops
+Battlefield 1|Battlefield 1|BF1;Battlefield
+Battlefield 4|Battlefield 4|BF4
+Medal of Honor Allied Assault|Medal of Honor|
+DOOM (2016)|DOOM|
+Wolfenstein The New Order|Wolfenstein|
+Far Cry 3|Far Cry 3|
+Far Cry 5|Far Cry 5|
+Crysis|Crysis|
+Metro 2033|Metro 2033|Metro
+S.T.A.L.K.E.R. Shadow of Chernobyl|STALKER|S.T.A.L.K.E.R.
+BioShock|BioShock|
+BioShock Infinite|BioShock Infinite|
+Borderlands 2|Borderlands 2|Borderlands
+Destiny 2|Destiny 2|
+Halo Combat Evolved|Halo|
+Gears of War|Gears of War|
+Tom Clancy's Rainbow Six Siege|Rainbow Six Siege|R6;Siege
+Hitman 3|Hitman|
+Metal Gear Solid V The Phantom Pain|Metal Gear Solid V|MGS V;MGS
+Assassin's Creed II|Assassin's Creed II|AC2;Assassin's Creed 2
+Assassin's Creed IV Black Flag|Assassin's Creed Black Flag|Black Flag;AC4
+Assassin's Creed Odyssey|Assassin's Creed Odyssey|Odyssey
+Assassin's Creed Valhalla|Assassin's Creed Valhalla|Valhalla
+Watch Dogs 2|Watch Dogs 2|Watch Dogs
+Tomb Raider (2013)|Tomb Raider|
+Uncharted 4|Uncharted 4|Uncharted
+The Last of Us Remastered|The Last of Us|TLOU
+God of War (2018)|God of War|
+Horizon Zero Dawn|Horizon Zero Dawn|Horizon
+Ghost of Tsushima|Ghost of Tsushima|
+Marvel's Spider-Man|Spider-Man|
+Batman Arkham City|Batman Arkham City|Arkham City
+Mafia The City of Lost Heaven|Mafia|
+Mafia II|Mafia II|Mafia 2
+L.A. Noire|L.A. Noire|LA Noire
+Sleeping Dogs|Sleeping Dogs|
+Resident Evil 4|Resident Evil 4|RE4
+Resident Evil 7 Biohazard|Resident Evil 7|RE7
+Silent Hill 2|Silent Hill 2|Silent Hill
+Outlast|Outlast|
+Amnesia The Dark Descent|Amnesia|
+Alien Isolation|Alien Isolation|
+Five Nights at Freddy's|Five Nights at Freddy's|FNAF
+Little Nightmares|Little Nightmares|
+Limbo|Limbo|
+Inside|Inside|
+Ori and the Blind Forest|Ori|Ori and the Blind Forest
+Cuphead|Cuphead|
+Undertale|Undertale|
+It Takes Two|It Takes Two|
+Super Mario Odyssey|Super Mario Odyssey|Mario
+The Legend of Zelda Breath of the Wild|Zelda Breath of the Wild|Zelda;BotW
+Animal Crossing New Horizons|Animal Crossing|
+Mario Kart 8|Mario Kart|
+Sonic Mania|Sonic|
+Crash Bandicoot N. Sane Trilogy|Crash Bandicoot|Crash
+Rayman Legends|Rayman|
+Need for Speed Most Wanted|Need for Speed Most Wanted|NFS Most Wanted;Need for Speed;NFS
+Forza Horizon 5|Forza Horizon 5|Forza
+Gran Turismo 7|Gran Turismo|
+FlatOut 2|FlatOut 2|FlatOut
+Trackmania|Trackmania|
+FIFA 19|FIFA|EA FC
+Tony Hawk's Pro Skater 2|Tony Hawk|
+Guitar Hero III|Guitar Hero|
+Beat Saber|Beat Saber|
+Plants vs. Zombies|Plants vs Zombies|Rośliny kontra zombie;PvZ
+Angry Birds|Angry Birds|
+Geometry Dash|Geometry Dash|
+Roblox|Roblox|
